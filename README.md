@@ -30,13 +30,13 @@ The development process included **[key phases, such as preproduction, productio
 ---
 
 ## Team
-This game was brought to life by **[Team Name or "a group of X developers/artists"]**:
-- **[Zach]**: [Role and contributions]
-- **[Kilian]**: [Role and contributions]
-- **[Abigael]**: [Role and contributions]
-- **[Rafael]**: [Role and contributions]
-- **[Igor]**: [Role and contributions]
-- **[Rayan]**: [Role and contributions]
+This game was brought to life by **Les Nouilles**:
+- **[Kilian]**: [Product Owner and contributions]
+- **[Igor]**: [Scrum Master and contributions]
+- **[Zach]**: [Lead Art and contributions]
+- **[Rafael]**: [Lead Dev and contributions]
+- **[Abigael]**: [Artist and contributions]
+- **[Rayan]**: [Dev and contributions]
 
 
 
