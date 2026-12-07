@@ -32,7 +32,7 @@ The development process included **[key phases, such as preproduction, productio
 ## Team
 This game was brought to life by **[Team Name or "a group of X developers/artists"]**:
 - **[Zach]**: [Role and contributions]
-- **[Killian]**: [Role and contributions]
+- **[Kilian]**: [Role and contributions]
 - **[Abigael]**: [Role and contributions]
 - **[Rafael]**: [Role and contributions]
 - **[Igor]**: [Role and contributions]
