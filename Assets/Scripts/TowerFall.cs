@@ -1,0 +1,26 @@
+using UnityEngine;
+
+public class TowerFall : MonoBehaviour
+{
+    [SerializeField] private float _rumbleMagnitude;
+    [SerializeField] private float _rumbleSpeed;
+    private Vector2 _startingPosition;
+    private float _rumbleDuration;
+    void Start()
+    {
+        _startingPosition = transform.position;
+        _rumbleDuration = 5f;
+    }
+
+    void Update()
+    {
+        if(_rumbleDuration > 0) _rumbleDuration -= Time.deltaTime;
+        if(transform.position.y >= -3 && _rumbleDuration <= 3)
+            gameObject.transform.Translate(Random.Range(_startingPosition.x - _rumbleMagnitude,_startingPosition.x + _rumbleMagnitude), 
+                (transform.position.y - _rumbleSpeed) * Time.deltaTime,0 );
+        if(transform.position.y >= -3 && _rumbleDuration > 3)
+            gameObject.transform.Translate(Random.Range(_startingPosition.x - _rumbleMagnitude,_startingPosition.x + _rumbleMagnitude), 
+                0,0 );
+        
+    }
+}
