@@ -23,7 +23,7 @@
 ---
 
 ## Introduction
-**[Project Name]** is a [genre of the game] developed by **[Team/Organization Name]** during **[timeframe]**.  
+**Frog's Flies** is a platform fighter developed by **Les Nouilles** during **07/12/2026 - 22/01/2026**.  
 This project was created as part of **[context, e.g., a school project, game jam, or indie initiative]**.  
 The development process included **[key phases, such as preproduction, production, etc.]**.
 
