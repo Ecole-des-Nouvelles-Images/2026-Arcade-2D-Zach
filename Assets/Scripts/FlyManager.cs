@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Splines;
 using Random = UnityEngine.Random;
@@ -9,35 +10,38 @@ public class FlyManager : MonoBehaviour
     private Vector3 _lastPosition;
     private SpriteRenderer _spriteRenderer;
     private SplineAnimate _splineAnimate;
+    [SerializeField] private float _contactCooldown;
+    [SerializeField] private bool _onRestingPoint;
     [SerializeField] private bool _flyIsResting;
     [SerializeField] private float _flyRestCooldown;
     [SerializeField] private float _flyRestDuration;
-    [SerializeField] private SplineContainer[]  _splineList;
+    [SerializeField] private List<SplineContainer>  _splineList;
     [SerializeField] private SplineContainer _currentSpline;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        _currentSpline = _splineList[Random.Range(0, _splineList.Length)];
+        _currentSpline = _splineList[Random.Range(0, _splineList.Count)];
         _spriteRenderer = GetComponent<SpriteRenderer>();
         _splineAnimate = GetComponent<SplineAnimate>();
         StartFlight(_currentSpline);
+        _currentPosition = transform.position;
+        _lastPosition = transform.position;
     }
 
-    // Update is called once per frame
     void Update()
     {
         _currentPosition = transform.position;
+        if (_contactCooldown > 0) _contactCooldown -= Time.deltaTime;
         if (_lastPosition != _currentPosition)
         {
             if (_currentPosition.x > _lastPosition.x) _spriteRenderer.flipX = true;
             else if (_currentPosition.x < _lastPosition.x) _spriteRenderer.flipX = false;
         }
         if (_flyIsResting && _flyRestCooldown > 0) _flyRestCooldown -= Time.deltaTime;
-        else if(_flyIsResting &&  _flyRestCooldown <= 0)
+        else if(_flyIsResting &&  _flyRestCooldown <= 0 && _onRestingPoint)
         {
             _flyIsResting = false;
-            _currentSpline = _splineList[Random.Range(0, _splineList.Length)];
+            _currentSpline = _splineList[Random.Range(0, _splineList.Count)];
             StartFlight(_currentSpline);
         }
         _lastPosition = _currentPosition;
@@ -53,10 +57,25 @@ public class FlyManager : MonoBehaviour
     private void OnTriggerEnter2D (Collider2D other)
     {
         Debug.Log("Contact with : "  + other.gameObject.tag);
-        if (other.gameObject.CompareTag("FlyRestingPoint"))
+        if (other.gameObject.CompareTag("FlyRestingPoint") && _contactCooldown <= 0 && !_flyIsResting)
         {
+            _contactCooldown = 2;
+            _onRestingPoint = true;
+            _splineList.Clear();
             _flyIsResting = true;
             _flyRestCooldown = _flyRestDuration;
+            for (int i = 0; i <= other.transform.childCount; i++)
+            {
+                _splineList.Add(other.transform.GetChild(i).GetComponent<SplineContainer>());
+            }
+        }
+    }
+
+    private void OnTriggerExit2D(Collider2D other)
+    {
+        if (other.gameObject.CompareTag("FlyRestingPoint"))
+        {
+            _onRestingPoint = false;
         }
     }
 }
