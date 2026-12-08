@@ -41,6 +41,7 @@ public class MainMenuManager : MonoBehaviour
     public Slider soundsSlider;
     public Slider musicSlider;
     public TMPro.TMP_Dropdown languageDropdown;
+    public Button returnAudioAndLanguageButton;
     
     
     [Header("Credits")]
@@ -61,10 +62,13 @@ public class MainMenuManager : MonoBehaviour
         closeCreditsButton?.onClick.AddListener(CloseCredits);
         
         openDisplayButton?.onClick.AddListener(OpenDisplay);
+        returnDisplayButton?.onClick.AddListener(CloseDisplay);
         
         openInputButton?.onClick.AddListener(OpenInput);
+        returnInputButton?.onClick.AddListener(CloseInput);
         
         openAudioAndLanguageButton?.onClick.AddListener(AudioAndLanguage);
+        returnAudioAndLanguageButton?.onClick.AddListener(CloseAudioAndLanguage);
         
         quitButton?.onClick.AddListener(QuitGame);
         toggleFullscreen?.onValueChanged.AddListener(SetFullscreen);
@@ -77,11 +81,35 @@ public class MainMenuManager : MonoBehaviour
     private void AudioAndLanguage() => audioAndLanguageSettingsPanel.SetActive(true);
 
     //Close🚀🔥🔥🔥🔥🔥🔥🔥
-    private void CloseSettings() => settingsPanel.SetActive(false);
-    private void CloseCredits() => creditsPanel.SetActive(false);
-    private void CloseDisplay() => displaySettingsPanel.SetActive(false);
-    private void CloseInput() => inputSettingsPanel.SetActive(false);
-    private void CloseAudioAndLanguage() => audioAndLanguageSettingsPanel.SetActive(false);
+    private void CloseSettings()
+    {
+        settingsPanel.SetActive(false);
+        mainPanel.SetActive(true);
+    }
+
+    private void CloseCredits()
+    {
+        creditsPanel.SetActive(false);
+        mainPanel.SetActive(true);
+    }
+
+    private void CloseDisplay()
+    {
+        displaySettingsPanel.SetActive(false);
+        settingsPanel.SetActive(true);
+    }
+
+    private void CloseInput()
+    {
+        inputSettingsPanel.SetActive(false);
+        settingsPanel.SetActive(true);
+    }
+
+    private void CloseAudioAndLanguage()
+    {
+        audioAndLanguageSettingsPanel.SetActive(false);
+        settingsPanel.SetActive(true);
+    } 
 
     //Other Actions🚀🔥🔥🔥🚀
     
@@ -89,16 +117,21 @@ public class MainMenuManager : MonoBehaviour
     private void QuitGame() => Application.Quit();
     private void SetFullscreen(bool isFullscreen) => Screen.fullScreen = isFullscreen;
 
-    private void CloseMainPanel()
+    private void ClosePanel()
     {
-        if(settingsPanel.activeInHierarchy)
+        if(settingsPanel.activeInHierarchy || creditsPanel.activeInHierarchy)
         {
             mainPanel.SetActive(false);
+        }
+
+        if (displaySettingsPanel.activeInHierarchy || inputSettingsPanel.activeInHierarchy || audioAndLanguageSettingsPanel.activeInHierarchy)
+        {
+            settingsPanel.SetActive(false);
         }
     }
 
     private void Update()
     {
-        CloseMainPanel();
+        ClosePanel();
     }
 }

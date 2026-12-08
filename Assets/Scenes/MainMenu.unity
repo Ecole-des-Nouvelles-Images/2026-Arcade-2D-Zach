@@ -130,6 +130,7 @@ GameObject:
   - component: {fileID: 1716847}
   - component: {fileID: 1716849}
   - component: {fileID: 1716848}
+  - component: {fileID: 1716851}
   m_Layer: 5
   m_Name: 'SettingsPanel '
   m_TagString: Untagged
@@ -199,6 +200,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1716846}
   m_CullTransparentMesh: 1
+--- !u!114 &1716851
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1716846}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d445fad7c0f98947ab18e7debe9a517, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  offsetX: -500
+  slideDuration: 0.6
+  defaultSelected: {fileID: 502810583}
 --- !u!1 &14661687
 GameObject:
   m_ObjectHideFlags: 0
@@ -1795,6 +1811,7 @@ GameObject:
   - component: {fileID: 267710032}
   - component: {fileID: 267710034}
   - component: {fileID: 267710033}
+  - component: {fileID: 267710035}
   m_Layer: 5
   m_Name: 'AudioAndLanguagePanel  '
   m_TagString: Untagged
@@ -1826,7 +1843,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -480.14, y: -0.3028}
+  m_AnchoredPosition: {x: -480.14, y: -0.3027954}
   m_SizeDelta: {x: -1361.971, y: -559.7064}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &267710033
@@ -1867,6 +1884,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 267710031}
   m_CullTransparentMesh: 1
+--- !u!114 &267710035
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 267710031}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d445fad7c0f98947ab18e7debe9a517, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIPanelController
+  offsetX: -500
+  slideDuration: 0.6
+  defaultSelected: {fileID: 1497827091}
 --- !u!1 &296150495
 GameObject:
   m_ObjectHideFlags: 0
@@ -4971,6 +5003,7 @@ GameObject:
   - component: {fileID: 1097503176}
   - component: {fileID: 1097503178}
   - component: {fileID: 1097503177}
+  - component: {fileID: 1097503179}
   m_Layer: 5
   m_Name: 'CreditsPanel '
   m_TagString: Untagged
@@ -5039,6 +5072,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1097503175}
   m_CullTransparentMesh: 1
+--- !u!114 &1097503179
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1097503175}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d445fad7c0f98947ab18e7debe9a517, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIPanelController
+  offsetX: -500
+  slideDuration: 0.6
+  defaultSelected: {fileID: 1160413356}
 --- !u!1 &1126816233
 GameObject:
   m_ObjectHideFlags: 0
@@ -6651,6 +6699,7 @@ GameObject:
   - component: {fileID: 1500339580}
   - component: {fileID: 1500339582}
   - component: {fileID: 1500339581}
+  - component: {fileID: 1500339583}
   m_Layer: 5
   m_Name: MainMenuPanel
   m_TagString: Untagged
@@ -6720,6 +6769,26 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1500339579}
   m_CullTransparentMesh: 1
+--- !u!114 &1500339583
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1500339579}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7eda38715e2abad4da8456ded6f820cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  buttons:
+  - {fileID: 135395514}
+  - {fileID: 296150496}
+  - {fileID: 821476014}
+  - {fileID: 61604010}
+  defaultButton: {fileID: 135395515}
+  slideDuration: 0.6
+  delayBetweenButtons: 0.2
 --- !u!1 &1530351086
 GameObject:
   m_ObjectHideFlags: 0
@@ -6868,6 +6937,7 @@ GameObject:
   - component: {fileID: 1581365512}
   - component: {fileID: 1581365514}
   - component: {fileID: 1581365513}
+  - component: {fileID: 1581365515}
   m_Layer: 5
   m_Name: 'InputsPanel '
   m_TagString: Untagged
@@ -6935,6 +7005,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1581365511}
   m_CullTransparentMesh: 1
+--- !u!114 &1581365515
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1581365511}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d445fad7c0f98947ab18e7debe9a517, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIPanelController
+  offsetX: -500
+  slideDuration: 0.6
+  defaultSelected: {fileID: 860328494}
 --- !u!1 &1582159297
 GameObject:
   m_ObjectHideFlags: 0
@@ -8305,6 +8390,7 @@ GameObject:
   - component: {fileID: 1921342142}
   - component: {fileID: 1921342144}
   - component: {fileID: 1921342143}
+  - component: {fileID: 1921342145}
   m_Layer: 5
   m_Name: DisplaySettingsPanel
   m_TagString: Untagged
@@ -8374,6 +8460,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1921342141}
   m_CullTransparentMesh: 1
+--- !u!114 &1921342145
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1921342141}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d445fad7c0f98947ab18e7debe9a517, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIPanelController
+  offsetX: -500
+  slideDuration: 0.6
+  defaultSelected: {fileID: 1825499089}
 --- !u!1 &1931266438
 GameObject:
   m_ObjectHideFlags: 0
@@ -9114,21 +9215,25 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &2063402638
-Transform:
+--- !u!224 &2063402638
+RectTransform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2063402637}
-  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 315.79852, y: 214.54, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 315.79852, y: 214.54}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2063402639
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9150,17 +9255,18 @@ MonoBehaviour:
   audioAndLanguageSettingsPanel: {fileID: 267710031}
   startButton: {fileID: 135395515}
   openSettingsButton: {fileID: 296150497}
-  openDisplayButton: {fileID: 0}
-  openInputButton: {fileID: 0}
-  openAudioAndLanguageButton: {fileID: 0}
-  closeSettingsButton: {fileID: 1160413356}
+  openDisplayButton: {fileID: 502810583}
+  openInputButton: {fileID: 1207219534}
+  openAudioAndLanguageButton: {fileID: 519053690}
+  closeSettingsButton: {fileID: 85679756}
   toggleFullscreen: {fileID: 1825499089}
   resolutionDropdown: {fileID: 2090269328}
   returnDisplayButton: {fileID: 2072972091}
-  returnInputButton: {fileID: 85679756}
+  returnInputButton: {fileID: 860328494}
   soundsSlider: {fileID: 1497827091}
   musicSlider: {fileID: 1768915031}
   languageDropdown: {fileID: 752709692}
+  returnAudioAndLanguageButton: {fileID: 1463869748}
   openCreditsButton: {fileID: 821476015}
   closeCreditsButton: {fileID: 1160413356}
   quitButton: {fileID: 61604011}
@@ -9683,5 +9789,5 @@ SceneRoots:
   - {fileID: 1149211958}
   - {fileID: 724509055}
   - {fileID: 777761248}
-  - {fileID: 2063402638}
   - {fileID: 1241454286}
+  - {fileID: 2063402638}
