@@ -12,12 +12,12 @@
 
 ## Table of Contents
 1. [Introduction](#introduction)
-2. [Team](#team)
+2. [Équipe](#team)
 3. [Gameplay](#gameplay)
-4. [Universe](#universe)
-5. [Release](#release)
-6. [Development](#development)
-7. [Special Thanks](#special-thanks)
+4. [Univers](#universe)
+5. [Sortie](#release)
+6. [Developement](#development)
+7. [Remerciement](#special-thanks)
 8. [Recommendations](#recommendations)
 
 ---
