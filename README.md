@@ -1,7 +1,13 @@
 
 # Frog's Flies
 
-[A brief and engaging tagline or description of the game]
+Les grenouilles sont affamées dans cette mare !
+
+Heureusement qu'un essaim de mouches se situe juste au dessus.
+
+Il n’y en aura malheureusement pas assez pour tout le monde..
+
+Les grenouilles décident donc de s’affronter pour manger le plus de mouches possible !
 
 [![Unity Version](https://img.shields.io/badge/Unity-6006.6.12f1-blue?style=flat&logo=unity)](https://unity.com/)
 [![GitHub Release](https://img.shields.io/github/v/release/Ecole-des-Nouvelles-Images/Unity-Template)](https://github.com/Ecole-des-Nouvelles-Images/Unity-Template/releases)
@@ -23,7 +29,7 @@
 ---
 
 ## Introduction
-**Frog's Flies** is a platform fighter developed by **Les Nouilles** during **07/12/2026 - 22/01/2026**.  
+**Frog's Flies** est un platform fighter développé par **Les Nouilles** entre **07/12/2026 - 22/01/2026**.  
 This project was created as part of **[context, e.g., a school project, game jam, or indie initiative]**.  
 The development process included **[key phases, such as preproduction, production, etc.]**.
 
