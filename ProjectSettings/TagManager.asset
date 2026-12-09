@@ -42,6 +42,9 @@ TagManager:
   - name: Background
     uniqueID: 3907386897
     locked: 0
+  - name: Terrain Background
+    uniqueID: 1432434509
+    locked: 0
   - name: Default
     uniqueID: 0
     locked: 0

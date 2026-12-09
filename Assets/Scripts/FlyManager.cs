@@ -76,6 +76,7 @@ public class FlyManager : MonoBehaviour
         if (other.gameObject.CompareTag("FlyRestingPoint"))
         {
             _onRestingPoint = false;
+            _flyIsResting = false;
         }
     }
 }
