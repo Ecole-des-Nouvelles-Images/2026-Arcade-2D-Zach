@@ -31,12 +31,12 @@ The development process included **[key phases, such as preproduction, productio
 
 ## Équipe
 This game was brought to life by **Les Nouilles**:
-- **[Kilian]**: [Product Owner and contributions]
-- **[Igor]**: [Scrum Master and contributions]
-- **[Zach]**: [Lead Art and contributions]
-- **[Rafael]**: [Lead Dev and contributions]
-- **[Abigael]**: [Artist and contributions]
-- **[Rayan]**: [Dev and contributions]
+- **Kilian**: Product Owner and contributions
+- **Igor**: Scrum Master and contributions
+- **Zach**: Lead Art and contributions
+- **Rafael**: Lead Dev and contributions
+- **Abigael**: Artist and contributions
+- **Rayan**: Dev and contributions
 
 
 
