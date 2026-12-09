@@ -38,8 +38,10 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private ParticleSystem jumpParticles;
     [SerializeField] private ParticleSystem landingParticles;
 
+    [Space(30)] [Header("Ne touches pas au miel...")] 
+    [SerializeField] private TongueController TongueController;
+
     private Vector2 Move;
-    private float currentSpeed;
     private int facingDirection = 1;
     private bool isStunned;
     private float coyoteTimer;
@@ -47,8 +49,8 @@ public class PlayerController : MonoBehaviour
     private bool isWet;
     private bool wasGrounded;
     private float wallStickTimer;
-    private bool stickingToWall => canWallJump;
-
+    public bool isTonguePulled;
+    
     private Rigidbody2D rb;
     private Animator anim;
     private SpriteRenderer sr;
@@ -67,6 +69,8 @@ public class PlayerController : MonoBehaviour
     }
 
     private bool canWallJump => Physics2D.OverlapCircle(wallCheckPoint.position, wallCheckRadius, groundLayer) && !isGrounded;
+    
+    private float currentSpeed => isWet ? wetTime * waterSpeedPenalty : moveSpeed;
 
     private void Awake()
     {
@@ -78,27 +82,28 @@ public class PlayerController : MonoBehaviour
     private void Start()
     {
         rb.gravityScale = gravity;
-        currentSpeed = moveSpeed;
     }
     
     private void Update()
     {
         if (isGrounded && rb.linearVelocity.y <= 0.01f) coyoteTimer = coyoteTime;
         else coyoteTimer -= Time.deltaTime;
+        
         jumpBufferTimer -= Time.deltaTime;
-        if (Move.x != 0 && (int)Mathf.Sign(Move.x) != facingDirection && !isStunned && isGrounded) Flip();
+        
+        if (Move.x != 0 && (int)Mathf.Sign(Move.x) != facingDirection && !isStunned && isGrounded) 
+            Flip();
+        
         if (rb.linearVelocity.y <= maxFallSpeed) rb.linearVelocity = new Vector2(rb.linearVelocity.x, maxFallSpeed);
-        if (Mathf.Abs(rb.linearVelocity.x) > 0.01f && isGrounded && !walkingParticles.isPlaying) walkingParticles.Play(); else if (rb.linearVelocity.x == 0f || !isGrounded) walkingParticles.Stop();
+        
         if (isGrounded && !wasGrounded)
         {
             landingParticles.Play();
             anim.SetTrigger("HasLanded");
         }
-        if (stickingToWall) wallStickTimer -= Time.deltaTime;
-        else if (!stickingToWall) wallStickTimer = wallStickTime;
-        if (stickingToWall && wallStickTimer > 0f) rb.linearVelocity = new Vector2(rb.linearVelocityX, 0);
-
-        UpdateAnimator();
+        StickToWall();
+        UpdateWalkingParticles();
+        if (anim != null) UpdateAnimator();
     }
 
     private void LateUpdate()
@@ -113,6 +118,10 @@ public class PlayerController : MonoBehaviour
             rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
             return;
         }
+
+        if (isTonguePulled) return;
+
+        if (TongueController != null && TongueController.IsGrappling) return;
         
         float desiredAcceleration = isGrounded ? acceleration : airborneAcceleration;
         float newXVelocity = Mathf.MoveTowards(rb.linearVelocity.x, Move.x * currentSpeed, desiredAcceleration * Time.fixedDeltaTime);
@@ -120,16 +129,37 @@ public class PlayerController : MonoBehaviour
         HandleJump();
 
     }
+    
+    private void UpdateWalkingParticles()
+    {
+        bool shouldPlay = Mathf.Abs(rb.linearVelocity.x) > 0.01f && isGrounded;
 
+        if (shouldPlay && !walkingParticles.isPlaying)
+            walkingParticles.Play();
+        else if (!shouldPlay && walkingParticles.isPlaying)
+            walkingParticles.Stop();
+    }
+
+    private void StickToWall()
+    {
+        if (TongueController != null && TongueController.IsGrappling) return;
+        if (canWallJump) wallStickTimer -= Time.deltaTime;
+        else wallStickTimer = wallStickTime;
+
+        if (canWallJump && wallStickTimer > 0f)
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
+    }
+
+    
     private void UpdateAnimator()
     {
-        anim.SetFloat("Speed", Mathf.Clamp01(rb.linearVelocity.x / moveSpeed));
+        anim.SetFloat("Speed", Mathf.Clamp01(Mathf.Abs(rb.linearVelocity.x) / moveSpeed));
         anim.SetBool("IsWalking", Mathf.Abs(rb.linearVelocity.x) > 0.1f && isGrounded);
         anim.SetBool("IsFalling", rb.linearVelocity.y <= -0.01f && !isGrounded);
         anim.SetBool("IsGrounded", isGrounded);
         anim.SetBool("IsStunned", isStunned);
         anim.SetBool("IsJumping", rb.linearVelocity.y >= 0.01f && !isGrounded);
-        anim.SetBool("IsStickingToWall", stickingToWall);
+        anim.SetBool("IsStickingToWall", canWallJump);
     }
     
     private void OnMove(InputValue value)
@@ -139,9 +169,11 @@ public class PlayerController : MonoBehaviour
 
     private void OnJump(InputValue value)
     {
+        Debug.Log($"{gameObject.name} OnJump pressed: {value.isPressed}");
         if (!value.isPressed || isStunned) return;
         jumpBufferTimer = jumpBufferTime;
     }
+
     
     private void Flip()
     {
@@ -209,12 +241,13 @@ public class PlayerController : MonoBehaviour
     {
        isWet = true;
        sr.material.color = Color.cornflowerBlue;
-       currentSpeed *= waterSpeedPenalty;
        yield return new WaitForSeconds(wetTime);
        sr.material.color = Color.white;
-       currentSpeed = moveSpeed;
        isWet = false;
     }
-    
-    
+
+    public void SetTonguePulled(bool pulled)
+    {
+        isTonguePulled = pulled;
+    }
 }

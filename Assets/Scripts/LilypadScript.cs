@@ -1,12 +1,13 @@
+using System.Collections;
 using UnityEngine;
 
 public class LilypadScript : MonoBehaviour
 {
-    [SerializeField] private float timeToBreak;
-    [SerializeField] private float timeToRegenerate;
+    [SerializeField] private float timeToBreak = 1.5f;
+    [SerializeField] private float timeToRegenerate = 3f;
 
-    private float timerToBreak;
-    private float timerToRegenerate;
+    private float breakTimer;
+    private int playersOnPad;
     private bool isBroken;
 
     private SpriteRenderer sr;
@@ -16,38 +17,52 @@ public class LilypadScript : MonoBehaviour
     {
         sr = GetComponent<SpriteRenderer>();
         bc = GetComponent<BoxCollider2D>();
-    }
-    
-    private void OnTriggerStay2D(Collider2D collision)
-    {
-        if (collision.CompareTag("Player"))
-        {
-            timerToBreak -= Time.deltaTime;
-            Debug.Log(timerToBreak);
-        }
+        breakTimer = timeToBreak;
     }
 
     private void Update()
     {
-        if (isBroken)
-        {
-            sr.color = Color.gray3;
-            bc.enabled = false;
-            timerToRegenerate -= Time.deltaTime;
-            timerToBreak = timeToBreak;
-        }
+        if (isBroken) return;
 
-        if (timerToRegenerate <= 0)
+        if (playersOnPad > 0)
         {
-            isBroken = false;
-            sr.color = Color.white;
-            bc.enabled = true;
-            timerToRegenerate = timeToRegenerate;
-        }
+            breakTimer -= Time.deltaTime;
 
-        if (timerToBreak <= 0)
-        {
-            isBroken = true;
+            if (breakTimer <= 0f)
+            {
+                StartCoroutine(BreakAndRegenerate());
+            }
         }
+        else
+        {
+            breakTimer = timeToBreak;
+        }
+    }
+
+    private IEnumerator BreakAndRegenerate()
+    {
+        isBroken = true;
+        playersOnPad = 0; 
+        sr.color = Color.gray3;
+        bc.enabled = false;
+
+        yield return new WaitForSeconds(timeToRegenerate);
+
+        breakTimer = timeToBreak;
+        sr.color = Color.white;
+        bc.enabled = true;
+        isBroken = false;
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.CompareTag("Player"))
+            playersOnPad++;
+    }
+
+    private void OnTriggerExit2D(Collider2D collision)
+    {
+        if (collision.CompareTag("Player"))
+            playersOnPad = Mathf.Max(0, playersOnPad - 1);
     }
 }

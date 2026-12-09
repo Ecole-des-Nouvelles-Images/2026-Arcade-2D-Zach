@@ -1,0 +1,286 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class TongueController : MonoBehaviour
+{
+    [Header("Tongue parameters")]
+    [SerializeField] private Transform tongueOrigin;
+    [SerializeField] private LineRenderer tongueRenderer;
+    [SerializeField] private float tongueRange;
+    [SerializeField] private float extensionSpeed;
+    [SerializeField] private float retractionSpeed;
+    [SerializeField] private float tongueRadius;
+    [SerializeField] private float aimDeadzone;
+    [SerializeField] private float tongueStartOffset;
+    [SerializeField] private LayerMask tongueHitLayers;
+
+    [Header("Grappling parameters")] 
+    [SerializeField] private float grappleDistance;
+    [SerializeField] private float grappleFrequency;
+    [SerializeField] private float grappleDamping;
+
+    private SpringJoint2D grappleJoint;
+    private SpringJoint2D victimJoint;
+    private PlayerController grabbedPlayer;
+    private PlayerInput playerInput;
+    private InputAction tongueAction;
+    private InputAction aimAction;
+
+    
+    public bool IsGrappling => grappleJoint != null;
+
+    private enum TongueState
+    {
+        Idle,
+        Extending,
+        Attached,
+        Retracting
+    }
+
+    private TongueState tongueState = TongueState.Idle;
+    
+    private Rigidbody2D rb;
+    private Vector2 tongueDirection;
+    private Vector2 tongueEndPosition;
+    private Transform attachedTransform;
+    private Vector2 attachedLocalPoint;
+
+    private void OnEnable()
+    {
+        tongueAction.performed += OnTonguePressed;
+        tongueAction.canceled += OnTongueReleased;
+    }
+
+    private void OnDisable()
+    {
+        tongueAction.performed -= OnTonguePressed;
+        tongueAction.canceled -= OnTongueReleased;
+    }
+    
+    private void Awake()
+    {
+        rb = GetComponent<Rigidbody2D>();
+        playerInput = GetComponent<PlayerInput>(); // Or GetComponentInParent<PlayerInput>()
+
+        tongueAction = playerInput.actions["Tongue"];
+        aimAction = playerInput.actions["Move"];
+
+        tongueRenderer.useWorldSpace = true;
+        tongueRenderer.positionCount = 2;
+        tongueRenderer.enabled = false;
+    }    
+    
+    public void SetTongueButton(bool isPressed, Vector2 aimInput)
+    {
+        if (isPressed)
+        {
+            if (tongueState != TongueState.Idle)
+                return;
+
+            if (aimInput.magnitude < aimDeadzone)
+                return;
+
+            tongueDirection = aimInput.normalized;
+            tongueEndPosition = (Vector2)tongueOrigin.position + tongueDirection * tongueStartOffset;
+
+            tongueRenderer.enabled = true;
+            tongueState = TongueState.Extending;
+        }
+        else
+        {
+            if (tongueState != TongueState.Idle)
+                StartRetracting();
+        }
+    }
+
+    private void Update()
+    {
+        switch (tongueState)
+        {
+            case TongueState.Extending:
+                ExtendTongue();
+                break;
+
+            case TongueState.Retracting:
+                RetractTongue();
+                break;
+        }
+    }
+
+    private void ExtendTongue()
+    {
+        float remainingRange = tongueRange - Vector2.Distance(tongueOrigin.position, tongueEndPosition);
+
+        float stepDistance = Mathf.Min(extensionSpeed * Time.deltaTime, remainingRange);
+
+        if (stepDistance <= 0f)
+        {
+            StartRetracting();
+            return;
+        }
+
+        Debug.DrawRay(tongueEndPosition, tongueDirection * stepDistance, Color.green);
+
+        RaycastHit2D hit = FindTongueHit(stepDistance);
+
+        if (hit.collider != null)
+        {
+            tongueEndPosition = hit.point;
+            attachedTransform = hit.collider.transform;
+            attachedLocalPoint = attachedTransform.InverseTransformPoint(hit.point);
+
+            PlayerController targetPlayer = hit.collider.GetComponentInParent<PlayerController>();
+
+            if (targetPlayer != null && targetPlayer != GetComponent<PlayerController>())
+            {
+                Rigidbody2D victimRb = targetPlayer.GetComponent<Rigidbody2D>();
+
+                if (victimRb != null)
+                {
+                    victimJoint = victimRb.gameObject.AddComponent<SpringJoint2D>();
+                    victimJoint.autoConfigureDistance = false;
+                    victimJoint.enableCollision = true;
+                    victimJoint.frequency = grappleFrequency;
+                    victimJoint.dampingRatio = grappleDamping;
+                    victimJoint.distance = grappleDistance;
+
+                    victimJoint.anchor = victimRb.transform.InverseTransformPoint(hit.point);
+                    victimJoint.connectedBody = null;
+                    victimJoint.autoConfigureConnectedAnchor = false;
+                    victimJoint.connectedAnchor = tongueOrigin.position;
+
+                    grabbedPlayer = targetPlayer;
+                    grabbedPlayer.SetTonguePulled(true);
+                }
+            }
+            else
+            {
+                CreateGrappleJoint(hit);
+            }
+
+            tongueState = TongueState.Attached;
+            return;
+        }
+
+        tongueEndPosition += tongueDirection * stepDistance;
+
+        if (stepDistance >= remainingRange)
+            StartRetracting();
+    }
+
+    private RaycastHit2D FindTongueHit(float distance)
+    {
+        Collider2D[] overlappingColliders = Physics2D.OverlapCircleAll(tongueEndPosition, tongueRadius, tongueHitLayers);
+
+        RaycastHit2D[] hits = Physics2D.CircleCastAll(tongueEndPosition, tongueRadius, tongueDirection, distance, tongueHitLayers);
+
+        RaycastHit2D closestHit = default;
+        float closestDistance = float.MaxValue;
+
+        foreach (RaycastHit2D hit in hits)
+        {
+            if (hit.collider == null) continue;
+            if (hit.collider.attachedRigidbody == rb) continue;
+            if (hit.collider.transform == transform || hit.collider.transform.IsChildOf(transform)) continue;
+
+            bool alreadyOverlapping = false;
+
+            foreach (Collider2D overlappingCollider in overlappingColliders)
+            {
+                if (overlappingCollider == hit.collider)
+                {
+                    alreadyOverlapping = true;
+                    break;
+                }
+            }
+
+            if (alreadyOverlapping) continue;
+
+            if (hit.distance < closestDistance)
+            {
+                closestDistance = hit.distance;
+                closestHit = hit;
+            }
+        }
+
+        return closestHit;
+    }
+
+    private void StartRetracting()
+    {
+        if (grappleJoint != null)
+        {
+            Destroy(grappleJoint);
+            grappleJoint = null;
+        }
+
+        if (victimJoint != null)
+        {
+            Destroy(victimJoint);
+            victimJoint = null;
+        }
+
+        if (grabbedPlayer != null)
+        {
+            grabbedPlayer.SetTonguePulled(false);
+            grabbedPlayer = null;
+        }
+
+        attachedTransform = null;
+        tongueState = TongueState.Retracting;
+    }
+
+
+    private void RetractTongue()
+    {
+        tongueEndPosition = Vector2.MoveTowards(tongueEndPosition, tongueOrigin.position, retractionSpeed * Time.deltaTime);
+
+        if (Vector2.Distance(tongueEndPosition, tongueOrigin.position) < 0.05f)
+        {
+            tongueEndPosition = tongueOrigin.position;
+            tongueState = TongueState.Idle;
+            tongueRenderer.enabled = false;
+        }
+    }
+
+    private void LateUpdate()
+    {
+        if (tongueState == TongueState.Attached && attachedTransform != null)
+            tongueEndPosition = attachedTransform.TransformPoint(attachedLocalPoint);
+
+        if (tongueState == TongueState.Idle) return;
+
+        tongueRenderer.SetPosition(0, tongueOrigin.position);
+        tongueRenderer.SetPosition(1, tongueEndPosition);
+        if (victimJoint != null) victimJoint.connectedAnchor = tongueOrigin.position;
+
+    }
+
+    private void CreateGrappleJoint(RaycastHit2D hit)
+    {
+        if (grappleJoint != null)
+            Destroy(grappleJoint);
+
+        grappleJoint = gameObject.AddComponent<SpringJoint2D>();
+        grappleJoint.autoConfigureDistance = false;
+        grappleJoint.enableCollision = true;
+        grappleJoint.distance = grappleDistance;
+        grappleJoint.frequency = grappleFrequency;
+        grappleJoint.dampingRatio = grappleDamping;
+        grappleJoint.connectedBody = hit.rigidbody;
+        grappleJoint.autoConfigureConnectedAnchor = false;
+        grappleJoint.anchor = transform.InverseTransformPoint(tongueOrigin.position);
+        grappleJoint.connectedAnchor = hit.rigidbody != null ? hit.rigidbody.transform.InverseTransformPoint(hit.point) : hit.point;
+    }
+    
+    private void OnTonguePressed(InputAction.CallbackContext ctx)
+    {
+        SetTongueButton(true, aimAction.ReadValue<Vector2>());
+    }
+    
+    private void OnTongueReleased(InputAction.CallbackContext ctx)
+    {
+        SetTongueButton(false, Vector2.zero);
+    }
+    
+}
