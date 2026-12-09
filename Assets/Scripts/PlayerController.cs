@@ -26,7 +26,8 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float groundCheckRadius;
     [SerializeField] private Transform[] groundCheckPoints; // uses multiple points for accuracy, whereas wall checking only has one point
     
-    [Space(30)] [Header("Wall check parameters")] // checks the Ground layer also, might be subject to change. if wall jumping breaks, this is most likely the culprit
+    [Space(30)] [Header("Wall check parameters")]
+    [SerializeField] private LayerMask wallLayer;// checks the Ground layer also, might be subject to change. if wall jumping breaks, this is most likely the culprit
     [SerializeField] private float wallCheckRadius;
     [SerializeField] private Transform wallCheckPoint;
     
@@ -68,9 +69,9 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    private bool canWallJump => Physics2D.OverlapCircle(wallCheckPoint.position, wallCheckRadius, groundLayer) && !isGrounded;
+    private bool canWallJump => Physics2D.OverlapCircle(wallCheckPoint.position, wallCheckRadius, wallLayer) && !isGrounded;
     
-    private float currentSpeed => isWet ? wetTime * waterSpeedPenalty : moveSpeed;
+    private float currentSpeed => isWet ? moveSpeed * waterSpeedPenalty : moveSpeed;
 
     private void Awake()
     {
@@ -146,7 +147,7 @@ public class PlayerController : MonoBehaviour
         if (canWallJump) wallStickTimer -= Time.deltaTime;
         else wallStickTimer = wallStickTime;
 
-        if (canWallJump && wallStickTimer > 0f)
+        if (canWallJump && wallStickTimer > 0f && rb.linearVelocity.y < 4f)
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
     }
 
@@ -169,7 +170,6 @@ public class PlayerController : MonoBehaviour
 
     private void OnJump(InputValue value)
     {
-        Debug.Log($"{gameObject.name} OnJump pressed: {value.isPressed}");
         if (!value.isPressed || isStunned) return;
         jumpBufferTimer = jumpBufferTime;
     }

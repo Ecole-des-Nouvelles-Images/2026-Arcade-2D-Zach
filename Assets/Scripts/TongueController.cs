@@ -13,12 +13,15 @@ public class TongueController : MonoBehaviour
     [SerializeField] private float aimDeadzone;
     [SerializeField] private float tongueStartOffset;
     [SerializeField] private LayerMask tongueHitLayers;
+    [SerializeField] private LayerMask lotusHitLayer;
 
     [Header("Grappling parameters")] 
     [SerializeField] private float grappleDistance;
     [SerializeField] private float grappleFrequency;
     [SerializeField] private float grappleDamping;
+    [SerializeField] private float lotusGrappleFrequencyBonus;
 
+    private float desiredGrappleFrequency;
     private SpringJoint2D grappleJoint;
     private SpringJoint2D victimJoint;
     private PlayerController grabbedPlayer;
@@ -60,7 +63,7 @@ public class TongueController : MonoBehaviour
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
-        playerInput = GetComponent<PlayerInput>(); // Or GetComponentInParent<PlayerInput>()
+        playerInput = GetComponent<PlayerInput>();
 
         tongueAction = playerInput.actions["Tongue"];
         aimAction = playerInput.actions["Move"];
@@ -125,6 +128,7 @@ public class TongueController : MonoBehaviour
 
         if (hit.collider != null)
         {
+            desiredGrappleFrequency = hit.collider.CompareTag("Lotus") ? grappleFrequency + lotusGrappleFrequencyBonus : grappleFrequency;
             tongueEndPosition = hit.point;
             attachedTransform = hit.collider.transform;
             attachedLocalPoint = attachedTransform.InverseTransformPoint(hit.point);
@@ -170,8 +174,6 @@ public class TongueController : MonoBehaviour
 
     private RaycastHit2D FindTongueHit(float distance)
     {
-        Collider2D[] overlappingColliders = Physics2D.OverlapCircleAll(tongueEndPosition, tongueRadius, tongueHitLayers);
-
         RaycastHit2D[] hits = Physics2D.CircleCastAll(tongueEndPosition, tongueRadius, tongueDirection, distance, tongueHitLayers);
 
         RaycastHit2D closestHit = default;
@@ -182,19 +184,6 @@ public class TongueController : MonoBehaviour
             if (hit.collider == null) continue;
             if (hit.collider.attachedRigidbody == rb) continue;
             if (hit.collider.transform == transform || hit.collider.transform.IsChildOf(transform)) continue;
-
-            bool alreadyOverlapping = false;
-
-            foreach (Collider2D overlappingCollider in overlappingColliders)
-            {
-                if (overlappingCollider == hit.collider)
-                {
-                    alreadyOverlapping = true;
-                    break;
-                }
-            }
-
-            if (alreadyOverlapping) continue;
 
             if (hit.distance < closestDistance)
             {
@@ -265,7 +254,7 @@ public class TongueController : MonoBehaviour
         grappleJoint.autoConfigureDistance = false;
         grappleJoint.enableCollision = true;
         grappleJoint.distance = grappleDistance;
-        grappleJoint.frequency = grappleFrequency;
+        grappleJoint.frequency = desiredGrappleFrequency;
         grappleJoint.dampingRatio = grappleDamping;
         grappleJoint.connectedBody = hit.rigidbody;
         grappleJoint.autoConfigureConnectedAnchor = false;
