@@ -1,13 +1,7 @@
 
 # Frog's Flies
 
-Les grenouilles sont affamées dans cette mare !
-
-Heureusement qu'un essaim de mouches se situe juste au dessus.
-
-Il n’y en aura malheureusement pas assez pour tout le monde..
-
-Les grenouilles décident donc de s’affronter pour manger le plus de mouches possible !
+Frog's Flies est un platform fighter 2D en multijoueur local basé sur le déplacement.
 
 [![Unity Version](https://img.shields.io/badge/Unity-6006.6.12f1-blue?style=flat&logo=unity)](https://unity.com/)
 [![GitHub Release](https://img.shields.io/github/v/release/Ecole-des-Nouvelles-Images/Unity-Template)](https://github.com/Ecole-des-Nouvelles-Images/Unity-Template/releases)
