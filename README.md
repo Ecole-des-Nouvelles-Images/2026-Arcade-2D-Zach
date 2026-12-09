@@ -23,20 +23,20 @@ Frog's Flies est un platform fighter 2D en multijoueur local basé sur le dépla
 ---
 
 ## Introduction
-**Frog's Flies** est un platform fighter développé par **Les Nouilles** entre **07/12/2026 - 22/01/2026**.  
-This project was created as part of **[context, e.g., a school project, game jam, or indie initiative]**.  
-The development process included **[key phases, such as preproduction, production, etc.]**.
+**Frog's Flies** est un platform fighter développé par **Les Nouilles** entre le **07/12/2026 et 22/01/2026**.  
+Ce projet est développé dans le cadre d'un projet scolaire sur 5 semaines.
+Le développement inclus des phases de préproduction et de production.
 
 ---
 
 ## Équipe
-This game was brought to life by **Les Nouilles**:
-- **Kilian**: Product Owner and contributions
-- **Igor**: Scrum Master and contributions
-- **Zach**: Lead Art and contributions
-- **Rafael**: Lead Dev and contributions
-- **Abigael**: Artist and contributions
-- **Rayan**: Dev and contributions
+Ce jeu est développé par **Les Nouilles**:
+- **Kilian**: Product Owner et artiste tilemap
+- **Igor**: Scrum Master et développeur (level design & ia des mobs)
+- **Zach**: Lead Art et artiste character design
+- **Rafael**: Lead Dev et développeur UI 
+- **Abigael**: Artist UI
+- **Rayan**: Développeur Player Movements 
 
 
 
@@ -46,6 +46,8 @@ This game was brought to life by **Les Nouilles**:
 
 ## Gameplay
 [Describe the core gameplay loop, mechanics, and objectives of the game. Include details like number of players, perspective, and unique gameplay features.]
+
+Dans Frog's Flies, l'objectif est de manger plus de mouches que son adversaire en utilisant sa langue comme une arme ainsi qu'un moyen de déplacement.
 
 ### Phase 1: [Phase Name]
 [Describe the first phase of gameplay, objectives, and player actions.]
