@@ -17,8 +17,8 @@
 4. [Univers](#universe)
 5. [Sortie](#release)
 6. [Developement](#development)
-7. [Remerciement](#special-thanks)
-8. [Recommendations](#recommendations)
+7. [Remerciements](#special-thanks)
+8. [Recommandations](#recommendations)
 
 ---
 
@@ -29,7 +29,7 @@ The development process included **[key phases, such as preproduction, productio
 
 ---
 
-## Team
+## Équipe
 This game was brought to life by **Les Nouilles**:
 - **[Kilian]**: [Product Owner and contributions]
 - **[Igor]**: [Scrum Master and contributions]
@@ -57,26 +57,26 @@ This game was brought to life by **Les Nouilles**:
 
 ---
 
-## Universe
+## Univers
 [Provide a brief story or lore for the game world, highlighting key characters, locations, or events. Explain how the story ties into the gameplay.]
 
 ---
 
-## Release
+## Sortie
 [Provide details about the platform, availability, and installation instructions. Mention if the game is available on PC, console, or mobile, and provide links to download or install.]
 
 This game supports **[platform requirements, e.g., Android 5.1+]**.
 
 ---
 
-## Development
+## Developement
 This project is currently **[status: finished, in development, etc.]**. Future updates might include **[examples of planned features or fixes]**.  
 
 If you encounter any bugs or have suggestions, please open an **[issue ticket](https://github.com/Ecole-des-Nouvelles-Images/Unity-Template/issues/new)**.
 
 ---
 
-## Special Thanks
+## Remerciements
 We would like to thank:
 - **[Name 1]**: [Contribution, e.g., mentorship, inspiration]
 - **[Name 2]**: [Contribution]
@@ -84,6 +84,6 @@ We would like to thank:
 
 ---
 
-## Recommendations
+## Recommandations
 For the best experience, we recommend playing with **[optimal player setup, equipment, or difficulty settings]**.  
 [Additional recommendations, such as tutorials or preparation tips.]
