@@ -334,6 +334,7 @@ GameObject:
   - component: {fileID: 61604013}
   - component: {fileID: 61604012}
   - component: {fileID: 61604011}
+  - component: {fileID: 61604014}
   m_Layer: 5
   m_Name: 'QuitButton '
   m_TagString: Untagged
@@ -443,6 +444,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 61604009}
   m_CullTransparentMesh: 1
+--- !u!114 &61604014
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 61604009}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e74b428bc977ab4897d2a829a6197e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SelectedUI
+  endSize: 1.08
+  time: 0.35
 --- !u!1 &85679754
 GameObject:
   m_ObjectHideFlags: 0
@@ -455,6 +470,7 @@ GameObject:
   - component: {fileID: 85679758}
   - component: {fileID: 85679757}
   - component: {fileID: 85679756}
+  - component: {fileID: 85679759}
   m_Layer: 5
   m_Name: 'ReturnSettingsButton '
   m_TagString: Untagged
@@ -564,6 +580,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 85679754}
   m_CullTransparentMesh: 1
+--- !u!114 &85679759
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 85679754}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e74b428bc977ab4897d2a829a6197e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SelectedUI
+  endSize: 1.08
+  time: 0.35
 --- !u!1 &89201440
 GameObject:
   m_ObjectHideFlags: 0
@@ -950,6 +980,7 @@ GameObject:
   - component: {fileID: 135395517}
   - component: {fileID: 135395516}
   - component: {fileID: 135395515}
+  - component: {fileID: 135395518}
   m_Layer: 5
   m_Name: StartButton
   m_TagString: Untagged
@@ -1071,6 +1102,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 135395513}
   m_CullTransparentMesh: 1
+--- !u!114 &135395518
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 135395513}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e74b428bc977ab4897d2a829a6197e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SelectedUI
+  endSize: 1.08
+  time: 0.35
 --- !u!1 &182339118
 GameObject:
   m_ObjectHideFlags: 0
@@ -1843,7 +1888,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -480.14, y: -0.3027954}
+  m_AnchoredPosition: {x: -480.14014, y: -0.30273438}
   m_SizeDelta: {x: -1361.971, y: -559.7064}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &267710033
@@ -1911,6 +1956,7 @@ GameObject:
   - component: {fileID: 296150499}
   - component: {fileID: 296150498}
   - component: {fileID: 296150497}
+  - component: {fileID: 296150500}
   m_Layer: 5
   m_Name: 'SettingsButton '
   m_TagString: Untagged
@@ -2020,6 +2066,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 296150495}
   m_CullTransparentMesh: 1
+--- !u!114 &296150500
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 296150495}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e74b428bc977ab4897d2a829a6197e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SelectedUI
+  endSize: 1.08
+  time: 0.35
 --- !u!1 &316308284
 GameObject:
   m_ObjectHideFlags: 0
@@ -3206,6 +3266,7 @@ GameObject:
   - component: {fileID: 502810585}
   - component: {fileID: 502810584}
   - component: {fileID: 502810583}
+  - component: {fileID: 502810587}
   m_Layer: 5
   m_Name: DisplayButton
   m_TagString: Untagged
@@ -3327,6 +3388,20 @@ RectTransform:
   m_AnchoredPosition: {x: 309.795, y: 131.863}
   m_SizeDelta: {x: 488.858, y: 94.22}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &502810587
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 502810582}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e74b428bc977ab4897d2a829a6197e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SelectedUI
+  endSize: 1.08
+  time: 0.35
 --- !u!1 &519053689
 GameObject:
   m_ObjectHideFlags: 0
@@ -3339,6 +3414,7 @@ GameObject:
   - component: {fileID: 519053692}
   - component: {fileID: 519053691}
   - component: {fileID: 519053690}
+  - component: {fileID: 519053694}
   m_Layer: 5
   m_Name: 'AudioLanguageButton '
   m_TagString: Untagged
@@ -3448,6 +3524,20 @@ RectTransform:
   m_AnchoredPosition: {x: 309.79, y: -86.29199}
   m_SizeDelta: {x: 488.86, y: 84.985}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &519053694
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 519053689}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e74b428bc977ab4897d2a829a6197e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SelectedUI
+  endSize: 1.08
+  time: 0.35
 --- !u!1 &699915129
 GameObject:
   m_ObjectHideFlags: 0
@@ -4230,6 +4320,7 @@ GameObject:
   - component: {fileID: 821476017}
   - component: {fileID: 821476016}
   - component: {fileID: 821476015}
+  - component: {fileID: 821476018}
   m_Layer: 5
   m_Name: 'CreditsButton '
   m_TagString: Untagged
@@ -4339,6 +4430,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 821476013}
   m_CullTransparentMesh: 1
+--- !u!114 &821476018
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 821476013}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e74b428bc977ab4897d2a829a6197e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SelectedUI
+  endSize: 1.08
+  time: 0.35
 --- !u!1 &860328492
 GameObject:
   m_ObjectHideFlags: 0
@@ -5031,7 +5136,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -482, y: 7}
+  m_AnchoredPosition: {x: -482, y: 0.012023926}
   m_SizeDelta: {x: -1385.5, y: -616.34}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1097503177
@@ -5631,6 +5736,7 @@ GameObject:
   - component: {fileID: 1207219536}
   - component: {fileID: 1207219535}
   - component: {fileID: 1207219534}
+  - component: {fileID: 1207219538}
   m_Layer: 5
   m_Name: 'InputButton '
   m_TagString: Untagged
@@ -5740,6 +5846,20 @@ RectTransform:
   m_AnchoredPosition: {x: 309.79, y: 23.097015}
   m_SizeDelta: {x: 488.86, y: 86.207}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1207219538
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1207219533}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e74b428bc977ab4897d2a829a6197e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SelectedUI
+  endSize: 1.08
+  time: 0.35
 --- !u!1 &1241454284
 GameObject:
   m_ObjectHideFlags: 0

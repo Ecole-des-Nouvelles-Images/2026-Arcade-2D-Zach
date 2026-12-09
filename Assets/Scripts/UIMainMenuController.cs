@@ -69,10 +69,14 @@ public class UIMainMenuController : MonoBehaviour
         yield return null;
 
         if (EventSystem.current == null || defaultButton == null)
+        {
             yield break;
+        }
 
         if (!defaultButton.gameObject.activeInHierarchy || !defaultButton.IsInteractable())
+        {
             yield break;
+        }
 
         EventSystem.current.SetSelectedGameObject(null);
         EventSystem.current.SetSelectedGameObject(defaultButton.gameObject);
