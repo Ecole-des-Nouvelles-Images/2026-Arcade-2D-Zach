@@ -10,7 +10,7 @@ Frog's Flies est un platform fighter 2D en versus (multijoueur local) basé sur 
 
 ![alt](https://upload.wikimedia.org/wikipedia/commons/f/f5/Red-eyed_Leaf_Frog_%2849661076226%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled)
 
-## Table of Contents
+## Sommaire
 1. [Introduction](#introduction)
 2. [Équipe](#team)
 3. [Gameplay](#gameplay)
