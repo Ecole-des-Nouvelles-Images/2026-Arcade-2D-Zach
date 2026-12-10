@@ -1,6 +1,6 @@
 [![alt](https://github.com/Ecole-des-Nouvelles-Images/2026-Arcade-2D-Zach/blob/main/frenchflag.png)](https://github.com/Ecole-des-Nouvelles-Images/2026-Arcade-2D-Zach/blob/main/README.md)
 [![alt](https://github.com/Ecole-des-Nouvelles-Images/2026-Arcade-2D-Zach/blob/main/englishflag.png)](https://github.com/Ecole-des-Nouvelles-Images/2026-Arcade-2D-Zach/blob/921ad13a7acf395b3b7de2b7a5c09c0af5f08a38/READMEEN.md)
-[![alt](https://github.com/Ecole-des-Nouvelles-Images/2026-Arcade-2D-Zach/blob/main/frenchflag.png)](https://github.com/Ecole-des-Nouvelles-Images/2026-Arcade-2D-Zach/blob/main/README.md)
+[![alt](https://github.com/Ecole-des-Nouvelles-Images/2026-Arcade-2D-Zach/blob/main/spanishflag.png)](https://github.com/Ecole-des-Nouvelles-Images/2026-Arcade-2D-Zach/blob/main/READMEES)
 # Frog's Flies
 
 Frog's Flies est un platform fighter 2D en versus (multijoueur local) basé sur le déplacement.
