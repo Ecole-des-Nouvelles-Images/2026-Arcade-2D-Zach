@@ -23,7 +23,7 @@ Frog's Flies est un platform fighter 2D en versus (multijoueur local) basé sur 
 ---
 
 ## Introduction
-**Frog's Flies** est un platform fighter développé par **Les Nouilles** entre le **07/12/2026 et 22/01/2026**.  
+**Frog's Flies** est un platform fighter en cours de développement par **Les Nouilles**, étudiants de l'**École des Nouvelles Images** entre le **07/12/2026 et 22/01/2026**.  
 Ce projet est développé dans le cadre d'un projet scolaire sur 5 semaines.
 Le développement inclus des phases de préproduction et de production.
 
