@@ -74,7 +74,7 @@ Si vous rencontrez des bugs ou avez des suggestion, veuillez ouvrir un **ticket(
 ## Remerciements
 Nous aimerions remercier:
 - **L'École des Nouvelles Images**: Pour les enseignements.
-- **Frédéric BAST**: Pour les enseignements en Développement.
+- [**Frédéric BAST**](https://github.com/FBast): Pour les enseignements en Développement.
 - **Frédéric CONIL**: Pour les enseignements en Art.
 - **Daniel BALLIN**: Pour les enseignements en Art.
 - **Tommy HA PHUOC**: Pour les enseignements en Game Design.
@@ -91,6 +91,6 @@ de jouer au jeu avec une manette par joueur,
 
 de choisir une palette de couleur différente par Grenouille,
 
-de lire notre superbe GDD,
+de lire notre superbe [Game Design Document]()https://github.com/Ecole-des-Nouvelles-Images/2026-Arcade-2D-Zach/wiki,
 
 de profiter du jeu :)
