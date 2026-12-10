@@ -31,8 +31,8 @@ Le développement inclus des phases de préproduction et de production.
 
 ## Équipe
 Ce jeu est développé par **Les Nouilles**:
-- **Kilian**: Product Owner et artiste tilemap
-- **Igor**: Scrum Master et développeur (level design & ia des mobs)
+- **Kilian**: Product Owner et artiste (tilemap et level design)
+- **Igor**: Scrum Master et développeur (level design et ia des mobs)
 - **Zach**: Lead Art et artiste (character design et environment design)
 - **Rafael**: Lead Dev et développeur UI 
 - **Abigael**: Artist UI
