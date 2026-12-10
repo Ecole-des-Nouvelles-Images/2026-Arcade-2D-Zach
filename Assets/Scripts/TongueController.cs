@@ -12,6 +12,8 @@ public class TongueController : MonoBehaviour
     [SerializeField] private float tongueRadius;
     [SerializeField] private float aimDeadzone;
     [SerializeField] private float tongueStartOffset;
+    [SerializeField] private float playerPullInDistance;
+    [SerializeField] private float lotusPullInDistance;
     [SerializeField] private LayerMask tongueHitLayers;
     [SerializeField] private LayerMask lotusHitLayer;
 
@@ -21,13 +23,20 @@ public class TongueController : MonoBehaviour
     [SerializeField] private float grappleDamping;
     [SerializeField] private float lotusGrappleFrequencyBonus;
 
+    [Header("Arrow parameters")] 
+    [SerializeField] private Transform aimArrow;
+    [SerializeField] private SpriteRenderer aimArrowRenderer;
+    [SerializeField] private float arrowRadius;
+
     private float desiredGrappleFrequency;
     private SpringJoint2D grappleJoint;
     private SpringJoint2D victimJoint;
     private PlayerController grabbedPlayer;
+    private GameObject grabbedLotus;
     private PlayerInput playerInput;
     private InputAction tongueAction;
     private InputAction aimAction;
+    private Vector2 lastAimDirection = Vector2.right;
 
     
     public bool IsGrappling => grappleJoint != null;
@@ -98,6 +107,11 @@ public class TongueController : MonoBehaviour
 
     private void Update()
     {
+        if (tongueState == TongueState.Attached && grabbedPlayer != null && Vector2.Distance(rb.position, grabbedPlayer.transform.position) <= playerPullInDistance)
+            StartRetracting();
+        else if (tongueState == TongueState.Attached && grabbedLotus != null && Vector2.Distance(rb.position, grabbedLotus.transform.position) <= lotusPullInDistance)
+            StartRetracting();
+
         switch (tongueState)
         {
             case TongueState.Extending:
@@ -107,6 +121,17 @@ public class TongueController : MonoBehaviour
             case TongueState.Retracting:
                 RetractTongue();
                 break;
+        }
+        
+        Vector2 aim = aimAction.ReadValue<Vector2>();
+
+        if (aim.magnitude >= aimDeadzone) lastAimDirection = aim.normalized;
+
+        if (aimArrow != null)
+        {
+            aimArrow.position = (Vector2)transform.position + lastAimDirection * arrowRadius;
+            aimArrow.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(lastAimDirection.y, lastAimDirection.x) * Mathf.Rad2Deg);
+            aimArrowRenderer.flipX = transform.lossyScale.x < 0f;
         }
     }
 
@@ -260,6 +285,10 @@ public class TongueController : MonoBehaviour
         grappleJoint.autoConfigureConnectedAnchor = false;
         grappleJoint.anchor = transform.InverseTransformPoint(tongueOrigin.position);
         grappleJoint.connectedAnchor = hit.rigidbody != null ? hit.rigidbody.transform.InverseTransformPoint(hit.point) : hit.point;
+        if (hit.collider.CompareTag("Lotus"))
+        {
+            grabbedLotus = hit.collider.gameObject;
+        }
     }
     
     private void OnTonguePressed(InputAction.CallbackContext ctx)

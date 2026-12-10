@@ -20,6 +20,7 @@ public class LilypadScript : MonoBehaviour
 
     private SpriteRenderer sr;
     private BoxCollider2D bc;
+    private EdgeCollider2D ec;
     private Rigidbody2D rb;
     
     private float nextX;
@@ -28,6 +29,7 @@ public class LilypadScript : MonoBehaviour
     {
         sr = GetComponent<SpriteRenderer>();
         bc = GetComponent<BoxCollider2D>();
+        ec = GetComponent<EdgeCollider2D>();
         rb = GetComponent<Rigidbody2D>();
         breakTimer = timeToBreak;
     }
@@ -83,12 +85,14 @@ public class LilypadScript : MonoBehaviour
         playersOnPad = 0; 
         sr.color = Color.gray3;
         bc.enabled = false;
+        ec.enabled = false;
 
         yield return new WaitForSeconds(timeToRegenerate);
 
         breakTimer = timeToBreak;
         sr.color = Color.white;
         bc.enabled = true;
+        ec.enabled = true;
         isBroken = false;
     }
     
