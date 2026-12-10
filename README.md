@@ -11,14 +11,14 @@ Frog's Flies est un platform fighter 2D en versus (multijoueur local) basé sur 
 ![alt](https://upload.wikimedia.org/wikipedia/commons/f/f5/Red-eyed_Leaf_Frog_%2849661076226%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled)
 
 ## Sommaire
-1. [Introduction](#introduction)
-2. [Équipe](#team)
-3. [Gameplay](#gameplay)
-4. [Univers](#universe)
-5. [Sortie](#release)
-6. [Developement](#development)
-7. [Remerciements](#special-thanks)
-8. [Recommandations](#recommendations)
+1. [Introduction](https://github.com/Ecole-des-Nouvelles-Images/2026-Arcade-2D-Zach#introduction)
+2. [Équipe](https://github.com/Ecole-des-Nouvelles-Images/2026-Arcade-2D-Zach#%C3%A9quipe)
+3. [Gameplay](https://github.com/Ecole-des-Nouvelles-Images/2026-Arcade-2D-Zach#gameplay)
+4. [Univers]([#universe](https://github.com/Ecole-des-Nouvelles-Images/2026-Arcade-2D-Zach#univers))
+5. [Sortie](https://github.com/Ecole-des-Nouvelles-Images/2026-Arcade-2D-Zach#sortie)
+6. [Developement](https://github.com/Ecole-des-Nouvelles-Images/2026-Arcade-2D-Zach#developement)
+7. [Remerciements](https://github.com/Ecole-des-Nouvelles-Images/2026-Arcade-2D-Zach#remerciements)
+8. [Recommandations](https://github.com/Ecole-des-Nouvelles-Images/2026-Arcade-2D-Zach#recommandations)
 
 ---
 
