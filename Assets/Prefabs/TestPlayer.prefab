@@ -4979,14 +4979,16 @@ MonoBehaviour:
   acceleration: 75
   airborneAcceleration: 20
   wallJumpForce: 10
-  maxFallSpeed: -15
+  maxSpeedX: 22
+  maxSpeedY: 18
   wallStickTime: 1
   gravity: 3
-  stunTimer: 1.5
+  stunTime: 1.5
   coyoteTime: 0.3
   jumpBufferTime: 0.2
   waterSpeedPenalty: 0.64
   wetTime: 5
+  stunImage: {fileID: 0}
   groundLayer:
     serializedVersion: 2
     m_Bits: 136
@@ -4997,7 +4999,7 @@ MonoBehaviour:
   wallLayer:
     serializedVersion: 2
     m_Bits: 8
-  wallCheckRadius: 0.2
+  wallCheckRadius: 0.1
   wallCheckPoint: {fileID: 7432572162625657302}
   flipParticles: {fileID: 6932249737315625068}
   wallJumpParticles: {fileID: 2827768157047258757}
@@ -5005,7 +5007,11 @@ MonoBehaviour:
   walkingParticles: {fileID: 4628277739284425693}
   jumpParticles: {fileID: 244333756018043636}
   landingParticles: {fileID: 1558306157055398243}
+  buffDebuffTime: 5
+  jumpBoostValue: 10
+  poisonSlowValue: 5
   TongueController: {fileID: 1336097590188443922}
+  isInvincible: 0
   isTonguePulled: 0
 --- !u!61 &5077232684144910000
 BoxCollider2D:
@@ -5096,6 +5102,7 @@ MonoBehaviour:
   aimDeadzone: 0.25
   tongueStartOffset: 0
   playerPullInDistance: 3
+  lotusPullInDistance: 1
   tongueHitLayers:
     serializedVersion: 2
     m_Bits: 328
@@ -5105,7 +5112,7 @@ MonoBehaviour:
   grappleDistance: 1
   grappleFrequency: 2
   grappleDamping: 0.7
-  lotusGrappleFrequencyBonus: 1
+  lotusGrappleFrequencyBonus: 2
   aimArrow: {fileID: 8729773379613927525}
   aimArrowRenderer: {fileID: 2424333341824813575}
   arrowRadius: 1.2

@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class PlayerController : MonoBehaviour
 {
@@ -10,16 +11,18 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float acceleration;
     [SerializeField] private float airborneAcceleration;
     [SerializeField] private float wallJumpForce;
-    [SerializeField] private float maxFallSpeed;
+    [SerializeField] private float maxSpeedX;
+    [SerializeField] private float maxSpeedY;
     [SerializeField] private float wallStickTime;
     
     [Space(30)] [Header("Miscellaneous parameters")]
     [SerializeField] private float gravity;
-    [SerializeField] private float stunTimer;
+    [SerializeField] private float stunTime;
     [SerializeField] private float coyoteTime;
     [SerializeField] private float jumpBufferTime;
     [Range(0, 1)][SerializeField] private float waterSpeedPenalty;
     [SerializeField] private float wetTime;
+    [SerializeField] private Image stunImage;
     
     [Space(30)] [Header("Ground check parameters")]
     [SerializeField] private LayerMask groundLayer;
@@ -39,6 +42,11 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private ParticleSystem jumpParticles;
     [SerializeField] private ParticleSystem landingParticles;
 
+    [Space(30)] [Header("Mosquito Settings")] 
+    [SerializeField] private float buffDebuffTime;
+    [SerializeField] private float jumpBoostValue;
+    [SerializeField] private float poisonSlowValue;
+
     [Space(30)] [Header("Ne touches pas au miel...")] 
     [SerializeField] private TongueController TongueController;
 
@@ -50,6 +58,13 @@ public class PlayerController : MonoBehaviour
     private bool isWet;
     private bool wasGrounded;
     private float wallStickTimer;
+    private float stunTimer;
+    private float hitTimer = 0.3f; // so the player isn't instantly put into stun after getting hit
+    private bool gotHit;
+    private float buffDebuffTimer;
+    private string currentBuff;
+    private bool isBuffed;
+    public bool isInvincible;
     public bool isTonguePulled;
     
     private Rigidbody2D rb;
@@ -70,7 +85,7 @@ public class PlayerController : MonoBehaviour
     }
 
     private bool canWallJump => Physics2D.OverlapCircle(wallCheckPoint.position, wallCheckRadius, wallLayer) && !isGrounded;
-    
+
     private float currentSpeed => isWet ? moveSpeed * waterSpeedPenalty : moveSpeed;
 
     private void Awake()
@@ -83,21 +98,49 @@ public class PlayerController : MonoBehaviour
     private void Start()
     {
         rb.gravityScale = gravity;
+        if (stunImage == null)
+        {
+            stunImage = GameObject.FindGameObjectWithTag("P2Image").GetComponent<Image>();
+        }
     }
     
     private void Update()
     {
+        if (isBuffed) buffDebuffTimer -= Time.deltaTime;
         if (isGrounded && rb.linearVelocity.y <= 0.01f) coyoteTimer = coyoteTime;
         else coyoteTimer -= Time.deltaTime;
-        
         jumpBufferTimer -= Time.deltaTime;
+
+        if (isTonguePulled)
+        {
+            StartCoroutine(HitCoroutine());
+        }
+
+        if (stunTimer >= stunTime)
+        {
+            isStunned = true;
+            stunTimer -= Time.deltaTime;
+            if (stunTimer <= 0)
+            {
+                isStunned = false;
+            }
+        }
+        
+        if (isStunned)
+        {
+            stunTimer -= Time.deltaTime;
+            if (stunTimer <= 0)
+            {
+                isStunned = false;
+            }
+        }
+        
+        stunImage.fillAmount = stunTimer / stunTime;
         
         if (Move.x != 0 && (int)Mathf.Sign(Move.x) != facingDirection && !isStunned && isGrounded) 
             Flip();
         
-        if (rb.linearVelocity.y <= maxFallSpeed) rb.linearVelocity = new Vector2(rb.linearVelocity.x, maxFallSpeed);
-        
-        if (isGrounded && !wasGrounded)
+        if (isGrounded && !wasGrounded && rb.linearVelocity.y <= 0.01f)
         {
             landingParticles.Play();
             anim.SetTrigger("HasLanded");
@@ -105,13 +148,15 @@ public class PlayerController : MonoBehaviour
         StickToWall();
         UpdateWalkingParticles();
         if (anim != null) UpdateAnimator();
+        LimitSpeed();
+        GetRidOfBuffs(currentBuff);
     }
 
     private void LateUpdate()
     {
         wasGrounded = isGrounded;
     }
-
+    
     private void FixedUpdate()
     {
         if (isStunned)
@@ -120,8 +165,6 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
-        if (isTonguePulled) return;
-
         if (TongueController != null && TongueController.IsGrappling) return;
         
         float desiredAcceleration = isGrounded ? acceleration : airborneAcceleration;
@@ -129,6 +172,18 @@ public class PlayerController : MonoBehaviour
         rb.linearVelocity = new Vector2(newXVelocity, rb.linearVelocity.y);
         HandleJump();
 
+    }
+
+    private void LimitSpeed()
+    {
+        if (rb.linearVelocity.x >= maxSpeedX)
+            rb.linearVelocity = new Vector2(maxSpeedX, rb.linearVelocity.y);
+        else if (rb.linearVelocity.x <= -maxSpeedX)
+            rb.linearVelocity = new Vector2(-maxSpeedX, rb.linearVelocity.y);
+        if (rb.linearVelocity.y >= maxSpeedY)
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, maxSpeedY);
+        else if (rb.linearVelocity.y <= -maxSpeedY)
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, -maxSpeedY);
     }
     
     private void UpdateWalkingParticles()
@@ -217,25 +272,12 @@ public class PlayerController : MonoBehaviour
         rb.AddForce(new Vector2(facingDirection * wallJumpForce, jumpForce), ForceMode2D.Impulse);
     }
     
-    public void GetStunned()
-    {
-        if (isStunned) return;
-        jumpBufferTimer = 0f;
-        StartCoroutine(Stun());
-    }
-    
-    private IEnumerator Stun()
-    {
-        isStunned = true;
-        yield return new WaitForSeconds(stunTimer);
-        isStunned = false;
-    }
-    
     public void GetWet()
     {
         if (isWet) return;
         StartCoroutine(Wet());
     }
+
 
     private IEnumerator Wet()
     {
@@ -246,6 +288,62 @@ public class PlayerController : MonoBehaviour
        isWet = false;
     }
 
+    private IEnumerator HitCoroutine()
+    {
+        if (gotHit || isStunned) yield break;
+        gotHit = true;
+        stunTimer += (stunTime / 3) + 0.01f;
+        yield return new WaitForSeconds(hitTimer);
+        gotHit = false;
+    }
+
+    public void ApplyBuffs(string effect)
+    {
+        if (isBuffed) return;
+        isBuffed = true;
+        buffDebuffTimer = buffDebuffTime;
+        if (effect == "invincibility")
+        {
+            isInvincible = true;
+            currentBuff = "invincibility";
+        }
+
+        if (effect == "jumpboost")
+        {
+            jumpForce += jumpBoostValue;
+            currentBuff = "jumpboost";
+        }
+
+        if (effect == "poison")
+        {
+            moveSpeed -= poisonSlowValue;
+            currentBuff = "poison";
+        }
+
+    }
+
+    private void GetRidOfBuffs(string effect)
+    {
+        if (!isBuffed) return;
+        buffDebuffTimer -= Time.deltaTime;
+        if (buffDebuffTimer > 0f) return;
+        switch (effect)
+        {
+            case "invincibility":
+                isInvincible = false;
+                isBuffed = false;
+                break;
+            case "jumpboost":
+                jumpForce -= jumpBoostValue;
+                isBuffed = false;
+                break;
+            case "poison":
+                moveSpeed += poisonSlowValue;
+                isBuffed = false;
+                break;
+        }
+    }
+    
     public void SetTonguePulled(bool pulled)
     {
         isTonguePulled = pulled;

@@ -16,6 +16,7 @@ public class TongueController : MonoBehaviour
     [SerializeField] private float lotusPullInDistance;
     [SerializeField] private LayerMask tongueHitLayers;
     [SerializeField] private LayerMask lotusHitLayer;
+    [SerializeField] private float stickTimeLimit;
 
     [Header("Grappling parameters")] 
     [SerializeField] private float grappleDistance;
@@ -37,6 +38,7 @@ public class TongueController : MonoBehaviour
     private InputAction tongueAction;
     private InputAction aimAction;
     private Vector2 lastAimDirection = Vector2.right;
+    private float stickTimer;
 
     
     public bool IsGrappling => grappleJoint != null;
@@ -80,8 +82,12 @@ public class TongueController : MonoBehaviour
         tongueRenderer.useWorldSpace = true;
         tongueRenderer.positionCount = 2;
         tongueRenderer.enabled = false;
-    }    
-    
+    }
+
+    private void Start()
+    {
+        stickTimer = stickTimeLimit;
+    }
     public void SetTongueButton(bool isPressed, Vector2 aimInput)
     {
         if (isPressed)
@@ -111,6 +117,16 @@ public class TongueController : MonoBehaviour
             StartRetracting();
         else if (tongueState == TongueState.Attached && grabbedLotus != null && Vector2.Distance(rb.position, grabbedLotus.transform.position) <= lotusPullInDistance)
             StartRetracting();
+
+        if (tongueState == TongueState.Attached && stickTimer > 0)
+            stickTimer -=  Time.deltaTime;
+
+        if (tongueState == TongueState.Attached && stickTimer <= 0)
+        {
+            StartRetracting();
+            stickTimer = stickTimeLimit;
+        }
+        else if (tongueState != TongueState.Attached) stickTimer = stickTimeLimit;
 
         switch (tongueState)
         {
@@ -153,6 +169,11 @@ public class TongueController : MonoBehaviour
 
         if (hit.collider != null)
         {
+            if (hit.collider.CompareTag("Lotus"))
+            {
+                var lotusScript = hit.collider.GetComponent<LotusScript>();
+                lotusScript.hasBeenUsed = true;
+            }
             desiredGrappleFrequency = hit.collider.CompareTag("Lotus") ? grappleFrequency + lotusGrappleFrequencyBonus : grappleFrequency;
             tongueEndPosition = hit.point;
             attachedTransform = hit.collider.transform;
@@ -166,6 +187,11 @@ public class TongueController : MonoBehaviour
 
                 if (victimRb != null)
                 {
+                    if (targetPlayer.isInvincible)
+                    {
+                        StartRetracting();
+                        return;
+                    }
                     victimJoint = victimRb.gameObject.AddComponent<SpringJoint2D>();
                     victimJoint.autoConfigureDistance = false;
                     victimJoint.enableCollision = true;
