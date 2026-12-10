@@ -31,12 +31,12 @@ Le développement inclus des phases de préproduction et de production.
 
 ## Équipe
 Ce jeu est développé par **Les Nouilles**:
-- **Kilian**: Product Owner et artiste (tilemap et level design)
-- **Igor**: Scrum Master et développeur (level design et ia des mobs)
-- **Zach**: Lead Art et artiste (character design et environment design)
-- **Rafael**: Lead Dev et développeur UI 
-- **Abigael**: Artist UI
-- **Rayan**: Développeur Player Movements 
+- [**Kilian**](https://github.com/KilianFW): Product Owner et artiste (tilemap et level design)
+- [**Igor**](https://github.com/igorsincic98): Scrum Master et développeur (level design et ia des mobs)
+- [**Zach**](https://github.com/Zach-Brunini): Lead Art et artiste (character design et environment design)
+- [**Rafael**](https://github.com/Rafael-Alarcon): Lead Dev et développeur UI 
+- [**Abigael**](https://github.com/AbigaelMoreau): Artist UI
+- [**Rayan**](https://github.com/ray7363): Développeur Player Movements 
 
 ---
 
@@ -73,12 +73,12 @@ Si vous rencontrez des bugs ou avez des suggestion, veuillez ouvrir un **ticket(
 
 ## Remerciements
 Nous aimerions remercier:
-- **L'École des Nouvelles Images**: Pour les enseignements.
+- [**L'École des Nouvelles Images**](https://www.nouvellesimages.xyz): Pour les enseignements.
 - [**Frédéric BAST**](https://github.com/FBast): Pour les enseignements en Développement.
 - **Frédéric CONIL**: Pour les enseignements en Art.
 - **Daniel BALLIN**: Pour les enseignements en Art.
-- **Tommy HA PHUOC**: Pour les enseignements en Game Design.
-- **Yvan BLADET**: Pour les enseignements d'intégration Unity.
+- [**Tommy HA PHUOC**](https://fr.linkedin.com/in/tommyhaphuoc): Pour les enseignements en Game Design.
+- [**Yvan BLADET**](https://fr.linkedin.com/in/yvan-bladet-676924261): Pour les enseignements d'intégration Unity.
 
 ---
 
