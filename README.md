@@ -65,7 +65,6 @@ Les grenouilles décident donc de s’affronter pour manger le plus de mouches p
 ---
 
 ## Sortie
-
 Ce jeu supporte Windows 11 et sera téléchargeable prochainement.
 ---
 
