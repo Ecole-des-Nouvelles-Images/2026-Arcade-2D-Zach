@@ -38,10 +38,6 @@ Ce jeu est développé par **Les Nouilles**:
 - **Abigael**: Artist UI
 - **Rayan**: Développeur Player Movements 
 
-
-
-![Team](https://github.com/Ecole-des-Nouvelles-Images/Unity-Template/blob/main/MetaData/team-photo.png)
-
 ---
 
 ## Gameplay
@@ -49,8 +45,7 @@ Ce jeu est développé par **Les Nouilles**:
 
 Dans Frog's Flies, l'objectif est de manger plus de mouches que son adversaire en utilisant sa langue comme une arme ainsi qu'un moyen de déplacement.
 
-![Gameplay Screenshot](https://github.com/Ecole-des-Nouvelles-Images/Unity-Template/blob/main/MetaData/gameplay-screenshot.png)
-
+(Des images de gameplay seront affichées ici très prochainement)
 ---
 
 ## Univers
