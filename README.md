@@ -1,7 +1,7 @@
 
 # Frog's Flies
 
-Frog's Flies est un platform fighter 2D en multijoueur local basé sur le déplacement.
+Frog's Flies est un platform fighter 2D en versus (multijoueur local) basé sur le déplacement.
 
 [![Unity Version](https://img.shields.io/badge/Unity-6006.6.12f1-blue?style=flat&logo=unity)](https://unity.com/)
 [![GitHub Release](https://img.shields.io/github/v/release/Ecole-des-Nouvelles-Images/Unity-Template)](https://github.com/Ecole-des-Nouvelles-Images/Unity-Template/releases)
@@ -49,13 +49,6 @@ Ce jeu est développé par **Les Nouilles**:
 
 Dans Frog's Flies, l'objectif est de manger plus de mouches que son adversaire en utilisant sa langue comme une arme ainsi qu'un moyen de déplacement.
 
-### Phase 1: [Phase Name]
-[Describe the first phase of gameplay, objectives, and player actions.]
-
-
-### Phase 2: [Phase Name]
-[Describe the second phase, any escalating challenges, and goals.]
-
 ![Gameplay Screenshot](https://github.com/Ecole-des-Nouvelles-Images/Unity-Template/blob/main/MetaData/gameplay-screenshot.png)
 
 ---
@@ -72,14 +65,12 @@ Les grenouilles décident donc de s’affronter pour manger le plus de mouches p
 ---
 
 ## Sortie
-[Provide details about the platform, availability, and installation instructions. Mention if the game is available on PC, console, or mobile, and provide links to download or install.]
 
-This game supports **[platform requirements, e.g., Android 5.1+]**.
-
+Ce jeu supporte Windows 11 et sera téléchargeable prochainement.
 ---
 
 ## Developement
-Ce projet est actuellement **en cours de production**. Des futurs mises à jours tels que : **la localisation du jeu en anglais**.  
+Ce projet est actuellement **en cours de production**. Des futurs mises à jours pourraient inclure : **des corrections de bugs et une localisation du jeu en anglais**.  
 
 Si vous rencontrez des bugs ou avez des suggestion, veuillez ouvrir un **ticket(https://github.com/Ecole-des-Nouvelles-Images/Unity-Template/issues/new)**.
 
@@ -87,12 +78,20 @@ Si vous rencontrez des bugs ou avez des suggestion, veuillez ouvrir un **ticket(
 
 ## Remerciements
 Nous aimerions remercier:
-- **[Name 1]**: [Contribution, e.g., mentorship, inspiration]
-- **[Name 2]**: [Contribution]
-- **[Name 3]**: [Contribution]
+- **L'École des Nouvelles Images**: Pour les enseignements.
+- **Frédéric BAST**: Pour les enseignements en Développement.
+- **Frédéric CONIL**: Pour les enseignements en Art.
+- **Daniel BALLIN**: Pour les enseignements en Art.
+- **Tommy HA PHUOC**: Pour les enseignements en Game Design.
+- **Yvan BLADET**: Pour les enseignements d'intégration Unity.
 
 ---
 
 ## Recommandations
-For the best experience, we recommend playing with **[optimal player setup, equipment, or difficulty settings]**.  
-[Additional recommendations, such as tutorials or preparation tips.]
+Pour avoir les meilleures conditions de jeu possible, nous vous recommandons :
+
+de jouer à 2 joueurs maximum,
+
+de jouer au jeu avec une manette par joueur,
+
+de choisir une palette de couleur différente par Grenouille.
