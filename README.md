@@ -41,26 +41,29 @@ Ce jeu est développé par **Les Nouilles**:
 ---
 
 ## Gameplay
-[Describe the core gameplay loop, mechanics, and objectives of the game. Include details like number of players, perspective, and unique gameplay features.]
 
-Dans Frog's Flies, l'objectif est de manger plus de mouches que son adversaire en utilisant sa langue comme une arme ainsi qu'un moyen de déplacement.
+Dans Frog's Flies, l'objectif principal est de manger plus de **Mouches** que votre adversaire dans le temps impartie, pour ce faire, utilisez votre **Langue** comme une arme ainsi qu'un moyen de déplacement.
+
+Après un certain nombre de coups donné, votre adversaire finira complètement sonné, profitez en pour avaler un maximum de **Mouches** !
+
+Utilisez l'environnement et les boosts accordés par les **Moustiques** à votre avantage pour prendre l'avantage sur votre adversaire !
 
 (Des images de gameplay seront affichées ici très prochainement)
 ---
 
 ## Univers
-Les grenouilles sont affamées dans cette mare !
+Les **Grenouilles** sont affamées dans cette mare !
 
-Heureusement qu'un essaim de mouches se situe juste au dessus.
+Heureusement qu'un essaim de **Mouches** se situe juste au dessus.
 
 Il n’y en aura malheureusement pas assez pour tout le monde..
 
-Les grenouilles décident donc de s’affronter pour manger le plus de mouches possible !
+Les **Grenouilles** décident donc de s’affronter pour manger le plus de **Mouches** possible !
 
 ---
 
 ## Sortie
-Ce jeu supporte Windows 11 et sera téléchargeable prochainement.
+Ce jeu supporte Windows 11 et sera téléchargeable très prochainement.
 
 ---
 
