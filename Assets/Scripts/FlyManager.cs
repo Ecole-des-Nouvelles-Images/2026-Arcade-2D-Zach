@@ -20,10 +20,13 @@ public class FlyManager : MonoBehaviour
 
     void Start()
     {
-        _currentSpline = _splineList[Random.Range(0, _splineList.Count)];
+        //_currentSpline = _splineList[Random.Range(0, _splineList.Count)];
+        
         _spriteRenderer = GetComponent<SpriteRenderer>();
         _splineAnimate = GetComponent<SplineAnimate>();
-        StartFlight(_currentSpline);
+        
+        //StartFlight(_currentSpline);
+        
         _currentPosition = transform.position;
         _lastPosition = transform.position;
     }
@@ -59,15 +62,20 @@ public class FlyManager : MonoBehaviour
         Debug.Log("Contact with : "  + other.gameObject.tag);
         if (other.gameObject.CompareTag("FlyRestingPoint") && _contactCooldown <= 0 && !_flyIsResting)
         {
-            _contactCooldown = 2;
+            //_contactCooldown = 2;
             _onRestingPoint = true;
             _splineList.Clear();
             _flyIsResting = true;
             _flyRestCooldown = _flyRestDuration;
-            for (int i = 0; i <= other.transform.childCount; i++)
+            
+            foreach (Transform child in other.transform)
+            {
+                _splineList.Add(child.GetComponent<SplineContainer>());
+            }
+            /*for (int i = 0; i <= other.transform.childCount; i++)
             {
                 _splineList.Add(other.transform.GetChild(i).GetComponent<SplineContainer>());
-            }
+            }*/
         }
     }
 
@@ -77,6 +85,7 @@ public class FlyManager : MonoBehaviour
         {
             _onRestingPoint = false;
             _flyIsResting = false;
+            _splineList.Clear();
         }
     }
 }
