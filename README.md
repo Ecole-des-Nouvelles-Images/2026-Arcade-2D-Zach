@@ -70,7 +70,7 @@ Ce jeu supporte Windows 11 et sera téléchargeable très prochainement.
 ---
 
 ## Developement
-Ce projet est actuellement **en cours de production**. Des futurs mises à jours pourraient inclure : **des corrections de bugs et une localisation du jeu en anglais**.  
+Ce projet est actuellement **en cours de production**. Des futurs mises à jours pourraient inclure : **des corrections de bugs et une localisation du jeu**.  
 
 Si vous rencontrez des bugs ou avez des suggestion, veuillez ouvrir un **ticket(https://github.com/Ecole-des-Nouvelles-Images/Unity-Template/issues/new)**.
 
