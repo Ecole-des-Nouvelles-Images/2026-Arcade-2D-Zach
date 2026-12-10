@@ -89,4 +89,8 @@ de jouer à 2 joueurs maximum,
 
 de jouer au jeu avec une manette par joueur,
 
-de choisir une palette de couleur différente par Grenouille.
+de choisir une palette de couleur différente par Grenouille,
+
+de lire notre superbe GDD,
+
+de profiter du jeu :)
