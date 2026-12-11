@@ -49,6 +49,9 @@ public class PlayerController : MonoBehaviour
 
     [Space(30)] [Header("Ne touches pas au miel...")] 
     [SerializeField] private TongueController TongueController;
+    
+    [Space(30)] [Header("Player index")]
+    [SerializeField] private int playerIndex;
 
     private Vector2 Move;
     private int facingDirection = 1;
@@ -88,6 +91,8 @@ public class PlayerController : MonoBehaviour
     private bool canWallJump => Physics2D.OverlapCircle(wallCheckPoint.position, wallCheckRadius, wallLayer) && !isGrounded;
 
     private float currentSpeed => isWet ? moveSpeed * waterSpeedPenalty : moveSpeed;
+
+    public int PlayerIndex => playerIndex;
 
     private void Awake()
     {
