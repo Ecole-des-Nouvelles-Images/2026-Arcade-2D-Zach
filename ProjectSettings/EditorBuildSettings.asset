@@ -9,7 +9,7 @@ EditorBuildSettings:
     path: Assets/Scenes/MainMenu.unity
     guid: 7bae23619d7c37848ace5db1da22b489
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
+    path: Assets/Scenes/Tilemap Test.unity
     guid: c638997d29d96474cb249fe5646ed1e6
   m_configObjects:
     com.unity.input.settings: {fileID: 11400000, guid: a8719426878a1934880b9ec0fb2a56ea, type: 2}
