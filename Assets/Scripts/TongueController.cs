@@ -1,0 +1,371 @@
+
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class TongueController : MonoBehaviour
+{
+    [Header("Tongue parameters")]
+    [SerializeField] private Transform tongueOrigin;
+    [SerializeField] private LineRenderer tongueRenderer;
+    [SerializeField] private float tongueRange;
+    [SerializeField] private float extensionSpeed;
+    [SerializeField] private float retractionSpeed;
+    [SerializeField] private float tongueRadius;
+    [SerializeField] private float aimDeadzone;
+    [SerializeField] private float tongueStartOffset;
+    [SerializeField] private float playerPullInDistance;
+    [SerializeField] private float lotusPullInDistance;
+    [SerializeField] private LayerMask tongueHitLayers;
+    [SerializeField] private LayerMask lotusHitLayer;
+    [SerializeField] private float stickTimeLimit;
+    [SerializeField] private bool canStickToWalls = true;
+
+    [Header("Grappling parameters")]
+    [SerializeField] private float grappleDistance;
+    [SerializeField] private float grappleFrequency;
+    [SerializeField] private float grappleDamping;
+    [SerializeField] private float lotusGrappleFrequencyBonus;
+    [SerializeField] private float mosquitoPullDistance;
+
+    [Header("Arrow parameters")]
+    [SerializeField] private Transform aimArrow;
+    [SerializeField] private SpriteRenderer aimArrowRenderer;
+    [SerializeField] private float arrowRadius;
+
+    private float desiredGrappleFrequency;
+    private SpringJoint2D grappleJoint;
+    private SpringJoint2D victimJoint;
+    private PlayerController grabbedPlayer;
+    private MosquitoBetaImplementation grabbedMosquito;
+    private GameObject grabbedLotus;
+    private PlayerInput playerInput;
+    private InputAction tongueAction;
+    private InputAction aimAction;
+    private Vector2 lastAimDirection = Vector2.right;
+    private float stickTimer;
+    private bool isGrabbingMosquito;
+
+    public bool IsGrappling => grappleJoint != null;
+
+    private enum TongueState
+    {
+        Idle,
+        Extending,
+        Attached,
+        Retracting
+    }
+
+    private TongueState tongueState = TongueState.Idle;
+
+    private Rigidbody2D rb;
+    private Vector2 tongueDirection;
+    private Vector2 tongueEndPosition;
+    private Transform attachedTransform;
+    private Vector2 attachedLocalPoint;
+
+    private void OnEnable()
+    {
+        tongueAction.performed += OnTonguePressed;
+        tongueAction.canceled += OnTongueReleased;
+    }
+
+    private void OnDisable()
+    {
+        tongueAction.performed -= OnTonguePressed;
+        tongueAction.canceled -= OnTongueReleased;
+    }
+
+    private void Awake()
+    {
+        rb = GetComponent<Rigidbody2D>();
+        playerInput = GetComponent<PlayerInput>();
+
+        tongueAction = playerInput.actions["Tongue"];
+        aimAction = playerInput.actions["Move"];
+
+        tongueRenderer.useWorldSpace = true;
+        tongueRenderer.positionCount = 2;
+        tongueRenderer.enabled = false;
+    }
+
+    private void Start()
+    {
+        stickTimer = stickTimeLimit;
+    }
+
+    public void SetTongueButton(bool isPressed, Vector2 aimInput)
+    {
+        if (isPressed)
+        {
+            if (tongueState != TongueState.Idle)
+                return;
+
+            if (aimInput.magnitude < aimDeadzone)
+                return;
+
+            tongueDirection = aimInput.normalized;
+            tongueEndPosition = (Vector2)tongueOrigin.position + tongueDirection * tongueStartOffset;
+
+            tongueRenderer.enabled = true;
+            tongueState = TongueState.Extending;
+        }
+        else
+        {
+            if (tongueState != TongueState.Idle)
+                StartRetracting();
+        }
+    }
+
+    private void Update()
+    {
+        if (tongueState == TongueState.Attached && isGrabbingMosquito && attachedTransform == null)
+            StartRetracting();
+        if (tongueState == TongueState.Attached && grabbedPlayer != null && Vector2.Distance(rb.position, grabbedPlayer.transform.position) <= playerPullInDistance)
+            StartRetracting();
+        else if (tongueState == TongueState.Attached && grabbedLotus != null && Vector2.Distance(rb.position, grabbedLotus.transform.position) <= lotusPullInDistance)
+            StartRetracting();
+
+        if (tongueState == TongueState.Attached && stickTimer > 0)
+            stickTimer -= Time.deltaTime;
+
+        if (tongueState == TongueState.Attached && stickTimer <= 0)
+        {
+            StartRetracting();
+            stickTimer = stickTimeLimit;
+        }
+        else if (tongueState != TongueState.Attached) stickTimer = stickTimeLimit;
+
+        switch (tongueState)
+        {
+            case TongueState.Extending:
+                ExtendTongue();
+                break;
+
+            case TongueState.Retracting:
+                RetractTongue();
+                break;
+        }
+
+        Vector2 aim = aimAction.ReadValue<Vector2>();
+
+        if (aim.magnitude >= aimDeadzone) lastAimDirection = aim.normalized;
+
+        if (aimArrow != null)
+        {
+            aimArrow.position = (Vector2)transform.position + lastAimDirection * arrowRadius;
+            aimArrow.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(lastAimDirection.y, lastAimDirection.x) * Mathf.Rad2Deg);
+            aimArrowRenderer.flipX = transform.lossyScale.x < 0f;
+        }
+    }
+
+    private void ExtendTongue()
+    {
+        float remainingRange = tongueRange - Vector2.Distance(tongueOrigin.position, tongueEndPosition);
+
+        float stepDistance = Mathf.Min(extensionSpeed * Time.deltaTime, remainingRange);
+
+        if (stepDistance <= 0f)
+        {
+            StartRetracting();
+            return;
+        }
+
+        Debug.DrawRay(tongueEndPosition, tongueDirection * stepDistance, Color.green);
+
+        RaycastHit2D hit = FindTongueHit(stepDistance);
+
+        if (hit.collider != null)
+        {
+            PlayerController targetPlayer = hit.collider.GetComponentInParent<PlayerController>();
+            MosquitoBetaImplementation targetMosquito = hit.collider.GetComponentInParent<MosquitoBetaImplementation>();
+            bool isLotus = hit.collider.CompareTag("Lotus");
+
+            if (!canStickToWalls && !isLotus && targetPlayer == null && targetMosquito == null)
+            {
+                StartRetracting();
+                return;
+            }
+
+            if (isLotus)
+            {
+                var lotusScript = hit.collider.GetComponent<LotusScript>();
+                lotusScript.hasBeenUsed = true;
+            }
+
+            desiredGrappleFrequency = isLotus ? grappleFrequency + lotusGrappleFrequencyBonus : grappleFrequency;
+            tongueEndPosition = hit.point;
+            attachedTransform = hit.collider.transform;
+            attachedLocalPoint = attachedTransform.InverseTransformPoint(hit.point);
+
+            if (targetPlayer != null && targetPlayer != GetComponent<PlayerController>())
+            {
+                Rigidbody2D victimRb = targetPlayer.GetComponent<Rigidbody2D>();
+
+                if (victimRb != null)
+                {
+                    if (targetPlayer.isInvincible)
+                    {
+                        StartRetracting();
+                        return;
+                    }
+
+                    CreateVictimJoint(victimRb, hit.point, grappleDistance);
+                    grabbedPlayer = targetPlayer;
+                    grabbedPlayer.SetTonguePulled(true);
+                }
+            }
+            else if (targetMosquito != null)
+            {
+                Rigidbody2D victimRb = targetMosquito.GetComponent<Rigidbody2D>();
+
+                if (victimRb != null)
+                {
+                    CreateVictimJoint(victimRb, hit.point, mosquitoPullDistance);
+                    grabbedMosquito = targetMosquito;
+                    grabbedMosquito.isTonguePulled = true;
+                    isGrabbingMosquito = true;
+                }
+            }
+            else
+            {
+                CreateGrappleJoint(hit);
+            }
+
+            tongueState = TongueState.Attached;
+            return;
+        }
+
+        tongueEndPosition += tongueDirection * stepDistance;
+
+        if (stepDistance >= remainingRange)
+            StartRetracting();
+    }
+
+    private RaycastHit2D FindTongueHit(float distance)
+    {
+        RaycastHit2D[] hits = Physics2D.CircleCastAll(tongueEndPosition, tongueRadius, tongueDirection, distance, tongueHitLayers);
+
+        RaycastHit2D closestHit = default;
+        float closestDistance = float.MaxValue;
+
+        foreach (RaycastHit2D hit in hits)
+        {
+            if (hit.collider == null) continue;
+            if (hit.collider.attachedRigidbody == rb) continue;
+            if (hit.collider.transform == transform || hit.collider.transform.IsChildOf(transform)) continue;
+
+            if (hit.distance < closestDistance)
+            {
+                closestDistance = hit.distance;
+                closestHit = hit;
+            }
+        }
+
+        return closestHit;
+    }
+
+    private void CreateVictimJoint(Rigidbody2D victimRb, Vector2 hitPoint, float pullDistance)
+    {
+        victimJoint = victimRb.gameObject.AddComponent<SpringJoint2D>();
+        victimJoint.autoConfigureDistance = false;
+        victimJoint.enableCollision = true;
+        victimJoint.frequency = grappleFrequency;
+        victimJoint.dampingRatio = grappleDamping;
+        victimJoint.distance = pullDistance;
+
+        victimJoint.anchor = victimRb.transform.InverseTransformPoint(hitPoint);
+        victimJoint.connectedBody = null;
+        victimJoint.autoConfigureConnectedAnchor = false;
+        victimJoint.connectedAnchor = tongueOrigin.position;
+    }
+
+    private void StartRetracting()
+    {
+        if (grappleJoint != null)
+        {
+            Destroy(grappleJoint);
+            grappleJoint = null;
+        }
+
+        if (victimJoint != null)
+        {
+            Destroy(victimJoint);
+            victimJoint = null;
+        }
+
+        if (grabbedPlayer != null)
+        {
+            grabbedPlayer.SetTonguePulled(false);
+            grabbedPlayer = null;
+        }
+        
+        if (grabbedMosquito != null)
+        {
+            grabbedMosquito.isTonguePulled = false;
+            grabbedMosquito = null;
+        }
+
+        isGrabbingMosquito = false;
+        grabbedLotus = null;
+
+        attachedTransform = null;
+        tongueState = TongueState.Retracting;
+    }
+
+    private void RetractTongue()
+    {
+        tongueEndPosition = Vector2.MoveTowards(tongueEndPosition, tongueOrigin.position, retractionSpeed * Time.deltaTime);
+
+        if (Vector2.Distance(tongueEndPosition, tongueOrigin.position) < 0.05f)
+        {
+            tongueEndPosition = tongueOrigin.position;
+            tongueState = TongueState.Idle;
+            tongueRenderer.enabled = false;
+        }
+    }
+
+    private void LateUpdate()
+    {
+        if (tongueState == TongueState.Attached && attachedTransform != null)
+            tongueEndPosition = attachedTransform.TransformPoint(attachedLocalPoint);
+
+        if (tongueState == TongueState.Idle) return;
+
+        tongueRenderer.SetPosition(0, tongueOrigin.position);
+        tongueRenderer.SetPosition(1, tongueEndPosition);
+
+        if (victimJoint != null) victimJoint.connectedAnchor = tongueOrigin.position;
+    }
+
+    private void CreateGrappleJoint(RaycastHit2D hit)
+    {
+        if (grappleJoint != null)
+            Destroy(grappleJoint);
+
+        grappleJoint = gameObject.AddComponent<SpringJoint2D>();
+        grappleJoint.autoConfigureDistance = false;
+        grappleJoint.enableCollision = true;
+        grappleJoint.distance = grappleDistance;
+        grappleJoint.frequency = desiredGrappleFrequency;
+        grappleJoint.dampingRatio = grappleDamping;
+        grappleJoint.connectedBody = hit.rigidbody;
+        grappleJoint.autoConfigureConnectedAnchor = false;
+        grappleJoint.anchor = transform.InverseTransformPoint(tongueOrigin.position);
+        grappleJoint.connectedAnchor = hit.rigidbody != null ? hit.rigidbody.transform.InverseTransformPoint(hit.point) : hit.point;
+
+        if (hit.collider.CompareTag("Lotus"))
+        {
+            grabbedLotus = hit.collider.gameObject;
+        }
+    }
+
+    private void OnTonguePressed(InputAction.CallbackContext ctx)
+    {
+        SetTongueButton(true, aimAction.ReadValue<Vector2>());
+    }
+
+    private void OnTongueReleased(InputAction.CallbackContext ctx)
+    {
+        SetTongueButton(false, Vector2.zero);
+    }
+}
