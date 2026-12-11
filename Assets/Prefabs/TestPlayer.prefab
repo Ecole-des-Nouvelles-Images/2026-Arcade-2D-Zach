@@ -2385,7 +2385,7 @@ ParticleSystemRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9403e8f6d67d9de4dab14b768a779ff9, type: 2}
+  - {fileID: 2100000, guid: ccabb44c85aef03408d99adda7146d09, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -5105,14 +5105,17 @@ MonoBehaviour:
   lotusPullInDistance: 1
   tongueHitLayers:
     serializedVersion: 2
-    m_Bits: 328
+    m_Bits: 840
   lotusHitLayer:
     serializedVersion: 2
     m_Bits: 256
+  stickTimeLimit: 1
+  canStickToWalls: 1
   grappleDistance: 1
   grappleFrequency: 2
   grappleDamping: 0.7
   lotusGrappleFrequencyBonus: 2
+  mosquitoPullDistance: 0
   aimArrow: {fileID: 8729773379613927525}
   aimArrowRenderer: {fileID: 2424333341824813575}
   arrowRadius: 1.2
@@ -7413,7 +7416,7 @@ ParticleSystemRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9403e8f6d67d9de4dab14b768a779ff9, type: 2}
+  - {fileID: 2100000, guid: ccabb44c85aef03408d99adda7146d09, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -9769,7 +9772,7 @@ ParticleSystemRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9403e8f6d67d9de4dab14b768a779ff9, type: 2}
+  - {fileID: 2100000, guid: ccabb44c85aef03408d99adda7146d09, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -12156,7 +12159,7 @@ ParticleSystemRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9403e8f6d67d9de4dab14b768a779ff9, type: 2}
+  - {fileID: 2100000, guid: ccabb44c85aef03408d99adda7146d09, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -14658,7 +14661,7 @@ ParticleSystemRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9403e8f6d67d9de4dab14b768a779ff9, type: 2}
+  - {fileID: 2100000, guid: ccabb44c85aef03408d99adda7146d09, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

@@ -27,10 +27,10 @@ public class PlayerController : MonoBehaviour
     [Space(30)] [Header("Ground check parameters")]
     [SerializeField] private LayerMask groundLayer;
     [SerializeField] private float groundCheckRadius;
-    [SerializeField] private Transform[] groundCheckPoints; // uses multiple points for accuracy, whereas wall checking only has one point
+    [SerializeField] private Transform[] groundCheckPoints;
     
     [Space(30)] [Header("Wall check parameters")]
-    [SerializeField] private LayerMask wallLayer;// checks the Ground layer also, might be subject to change. if wall jumping breaks, this is most likely the culprit
+    [SerializeField] private LayerMask wallLayer;
     [SerializeField] private float wallCheckRadius;
     [SerializeField] private Transform wallCheckPoint;
     
@@ -58,9 +58,10 @@ public class PlayerController : MonoBehaviour
     private bool isWet;
     private bool wasGrounded;
     private float wallStickTimer;
-    private float stunTimer;
-    private float hitTimer = 0.3f; // so the player isn't instantly put into stun after getting hit
-    private bool gotHit;
+    private float stunCharge;
+    private float stunRemaining;
+    private float hitTimer = 0.3f;
+    private Coroutine hitCoroutine;
     private float buffDebuffTimer;
     private string currentBuff;
     private bool isBuffed;
@@ -98,45 +99,19 @@ public class PlayerController : MonoBehaviour
     private void Start()
     {
         rb.gravityScale = gravity;
-        if (stunImage == null)
-        {
-            stunImage = GameObject.FindGameObjectWithTag("P2Image").GetComponent<Image>();
-        }
     }
     
     private void Update()
     {
-        if (isBuffed) buffDebuffTimer -= Time.deltaTime;
         if (isGrounded && rb.linearVelocity.y <= 0.01f) coyoteTimer = coyoteTime;
         else coyoteTimer -= Time.deltaTime;
         jumpBufferTimer -= Time.deltaTime;
 
-        if (isTonguePulled)
-        {
-            StartCoroutine(HitCoroutine());
-        }
+        UpdateStun();
+        UpdateStunUI();
 
-        if (stunTimer >= stunTime)
-        {
-            isStunned = true;
-            stunTimer -= Time.deltaTime;
-            if (stunTimer <= 0)
-            {
-                isStunned = false;
-            }
-        }
-        
-        if (isStunned)
-        {
-            stunTimer -= Time.deltaTime;
-            if (stunTimer <= 0)
-            {
-                isStunned = false;
-            }
-        }
-        
-        stunImage.fillAmount = stunTimer / stunTime;
-        
+        if (isTonguePulled) TryRegisterHit();
+
         if (Move.x != 0 && (int)Mathf.Sign(Move.x) != facingDirection && !isStunned && isGrounded) 
             Flip();
         
@@ -171,7 +146,6 @@ public class PlayerController : MonoBehaviour
         float newXVelocity = Mathf.MoveTowards(rb.linearVelocity.x, Move.x * currentSpeed, desiredAcceleration * Time.fixedDeltaTime);
         rb.linearVelocity = new Vector2(newXVelocity, rb.linearVelocity.y);
         HandleJump();
-
     }
 
     private void LimitSpeed()
@@ -206,7 +180,6 @@ public class PlayerController : MonoBehaviour
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
     }
 
-    
     private void UpdateAnimator()
     {
         anim.SetFloat("Speed", Mathf.Clamp01(Mathf.Abs(rb.linearVelocity.x) / moveSpeed));
@@ -228,7 +201,6 @@ public class PlayerController : MonoBehaviour
         if (!value.isPressed || isStunned) return;
         jumpBufferTimer = jumpBufferTime;
     }
-
     
     private void Flip()
     {
@@ -247,7 +219,7 @@ public class PlayerController : MonoBehaviour
         {
             WallJump();
         }
-        else if (!canWallJump && coyoteTimer >= 0f)
+        else if (coyoteTimer >= 0f)
         {
             Jump();
         }
@@ -278,48 +250,92 @@ public class PlayerController : MonoBehaviour
         StartCoroutine(Wet());
     }
 
-
     private IEnumerator Wet()
     {
-       isWet = true;
-       sr.material.color = Color.cornflowerBlue;
-       yield return new WaitForSeconds(wetTime);
-       sr.material.color = Color.white;
-       isWet = false;
+        isWet = true;
+        sr.material.color = Color.cornflowerBlue;
+        yield return new WaitForSeconds(wetTime);
+        sr.material.color = Color.white;
+        isWet = false;
+    }
+
+    private void UpdateStun()
+    {
+        if (!isStunned) return;
+
+        stunRemaining -= Time.deltaTime;
+
+        if (stunRemaining <= 0f)
+            EndStun();
+    }
+
+    private void AddStunCharge(float amount)
+    {
+        if (isStunned) return;
+
+        stunCharge += amount;
+
+        if (stunCharge >= stunTime)
+            StartStun();
+    }
+
+    private void StartStun()
+    {
+        isStunned = true;
+        stunRemaining = stunTime;
+        stunCharge = 0f;
+    }
+
+    private void EndStun()
+    {
+        isStunned = false;
+        stunRemaining = 0f;
+    }
+
+    private void UpdateStunUI()
+    {
+        if (stunImage == null || stunTime <= 0f) return;
+
+        float fillAmount = isStunned ? stunRemaining / stunTime : stunCharge / stunTime;
+        stunImage.fillAmount = Mathf.Clamp01(fillAmount);
+    }
+
+    private void TryRegisterHit()
+    {
+        if (hitCoroutine != null || isStunned) return;
+        hitCoroutine = StartCoroutine(HitCoroutine());
     }
 
     private IEnumerator HitCoroutine()
     {
-        if (gotHit || isStunned) yield break;
-        gotHit = true;
-        stunTimer += (stunTime / 3) + 0.01f;
+        AddStunCharge((stunTime / 3f) + 0.01f);
         yield return new WaitForSeconds(hitTimer);
-        gotHit = false;
+        hitCoroutine = null;
     }
 
-    public void ApplyBuffs(string effect)
+    public void ApplyBuffs(MosquitoBetaImplementation.EffectType effect)
     {
         if (isBuffed) return;
         isBuffed = true;
         buffDebuffTimer = buffDebuffTime;
-        if (effect == "invincibility")
-        {
-            isInvincible = true;
-            currentBuff = "invincibility";
-        }
 
-        if (effect == "jumpboost")
+        switch (effect)
         {
-            jumpForce += jumpBoostValue;
-            currentBuff = "jumpboost";
-        }
+            case MosquitoBetaImplementation.EffectType.Invincibility:
+                isInvincible = true;
+                currentBuff = "invincibility";
+                break;
 
-        if (effect == "poison")
-        {
-            moveSpeed -= poisonSlowValue;
-            currentBuff = "poison";
-        }
+            case MosquitoBetaImplementation.EffectType.Jump:
+                jumpForce += jumpBoostValue;
+                currentBuff = "jumpboost";
+                break;
 
+            case MosquitoBetaImplementation.EffectType.Poison:
+                moveSpeed -= poisonSlowValue;
+                currentBuff = "poison";
+                break;
+        }
     }
 
     private void GetRidOfBuffs(string effect)
@@ -327,21 +343,24 @@ public class PlayerController : MonoBehaviour
         if (!isBuffed) return;
         buffDebuffTimer -= Time.deltaTime;
         if (buffDebuffTimer > 0f) return;
+
         switch (effect)
         {
             case "invincibility":
                 isInvincible = false;
-                isBuffed = false;
                 break;
+
             case "jumpboost":
                 jumpForce -= jumpBoostValue;
-                isBuffed = false;
                 break;
+
             case "poison":
                 moveSpeed += poisonSlowValue;
-                isBuffed = false;
                 break;
         }
+
+        isBuffed = false;
+        currentBuff = null;
     }
     
     public void SetTonguePulled(bool pulled)

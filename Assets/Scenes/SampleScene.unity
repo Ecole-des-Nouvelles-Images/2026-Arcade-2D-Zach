@@ -131,7 +131,8 @@ GameObject:
   - component: {fileID: 74113573}
   - component: {fileID: 74113572}
   - component: {fileID: 74113571}
-  m_Layer: 0
+  - component: {fileID: 74113575}
+  m_Layer: 9
   m_Name: Glucksmoustique invincible
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -196,9 +197,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fd25a74b9dac0b94a81c8a40f21c8b5a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  isJumpBuffMosquito: 0
-  isInvincibilityMosquito: 1
-  isPoisonMosquito: 0
+  isTonguePulled: 0
+  effectType: 0
 --- !u!212 &74113573
 SpriteRenderer:
   serializedVersion: 3
@@ -274,6 +274,33 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!50 &74113575
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 74113570}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 0
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 4
 --- !u!1 &176012315
 GameObject:
   m_ObjectHideFlags: 0
@@ -508,14 +535,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 776961629964199009, guid: 30e9218cec9ba14429fd9ffb2bcf5a37, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: ccabb44c85aef03408d99adda7146d09, type: 2}
-    - target: {fileID: 968854122919675571, guid: 30e9218cec9ba14429fd9ffb2bcf5a37, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: ccabb44c85aef03408d99adda7146d09, type: 2}
     - target: {fileID: 1310265475768180740, guid: 30e9218cec9ba14429fd9ffb2bcf5a37, type: 3}
       propertyPath: m_LocalPosition.x
       value: -5.544075
@@ -556,30 +575,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1336097590188443922, guid: 30e9218cec9ba14429fd9ffb2bcf5a37, type: 3}
-      propertyPath: stickTimeLimit
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3106886760351802594, guid: 30e9218cec9ba14429fd9ffb2bcf5a37, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: ccabb44c85aef03408d99adda7146d09, type: 2}
     - target: {fileID: 3624117261217013516, guid: 30e9218cec9ba14429fd9ffb2bcf5a37, type: 3}
       propertyPath: m_Name
       value: TestPlayer
       objectReference: {fileID: 0}
-    - target: {fileID: 4790779622992098559, guid: 30e9218cec9ba14429fd9ffb2bcf5a37, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: ccabb44c85aef03408d99adda7146d09, type: 2}
     - target: {fileID: 7185287101050304065, guid: 30e9218cec9ba14429fd9ffb2bcf5a37, type: 3}
       propertyPath: stunImage
       value: 
       objectReference: {fileID: 2059949751}
-    - target: {fileID: 8041271846875911022, guid: 30e9218cec9ba14429fd9ffb2bcf5a37, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: ccabb44c85aef03408d99adda7146d09, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7037,6 +7040,67 @@ MonoBehaviour:
     Time: 0.327
     Smoothing: 9.8
     IgnoreY: 0
+--- !u!1001 &1578704797
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1310265475768180740, guid: 30e9218cec9ba14429fd9ffb2bcf5a37, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.1159952
+      objectReference: {fileID: 0}
+    - target: {fileID: 1310265475768180740, guid: 30e9218cec9ba14429fd9ffb2bcf5a37, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.1093609
+      objectReference: {fileID: 0}
+    - target: {fileID: 1310265475768180740, guid: 30e9218cec9ba14429fd9ffb2bcf5a37, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1310265475768180740, guid: 30e9218cec9ba14429fd9ffb2bcf5a37, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1310265475768180740, guid: 30e9218cec9ba14429fd9ffb2bcf5a37, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1310265475768180740, guid: 30e9218cec9ba14429fd9ffb2bcf5a37, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1310265475768180740, guid: 30e9218cec9ba14429fd9ffb2bcf5a37, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1310265475768180740, guid: 30e9218cec9ba14429fd9ffb2bcf5a37, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1310265475768180740, guid: 30e9218cec9ba14429fd9ffb2bcf5a37, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1310265475768180740, guid: 30e9218cec9ba14429fd9ffb2bcf5a37, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3624117261217013516, guid: 30e9218cec9ba14429fd9ffb2bcf5a37, type: 3}
+      propertyPath: m_Name
+      value: TestPlayer (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7185287101050304065, guid: 30e9218cec9ba14429fd9ffb2bcf5a37, type: 3}
+      propertyPath: stunImage
+      value: 
+      objectReference: {fileID: 375277452}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 30e9218cec9ba14429fd9ffb2bcf5a37, type: 3}
 --- !u!1 &1631883891
 GameObject:
   m_ObjectHideFlags: 0
@@ -7350,7 +7414,8 @@ GameObject:
   - component: {fileID: 1810724598}
   - component: {fileID: 1810724597}
   - component: {fileID: 1810724601}
-  m_Layer: 0
+  - component: {fileID: 1810724602}
+  m_Layer: 9
   m_Name: "Glucksmoustique empoisonn\xE9"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7369,9 +7434,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fd25a74b9dac0b94a81c8a40f21c8b5a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  isJumpBuffMosquito: 0
-  isInvincibilityMosquito: 0
-  isPoisonMosquito: 1
+  isTonguePulled: 0
+  effectType: 0
 --- !u!212 &1810724598
 SpriteRenderer:
   serializedVersion: 3
@@ -7493,6 +7557,33 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.88206154, y: 1.134}
   m_EdgeRadius: 0
+--- !u!50 &1810724602
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1810724596}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 0
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 4
 --- !u!1 &1854088429
 GameObject:
   m_ObjectHideFlags: 0
@@ -7760,7 +7851,8 @@ GameObject:
   - component: {fileID: 2039402718}
   - component: {fileID: 2039402717}
   - component: {fileID: 2039402716}
-  m_Layer: 0
+  - component: {fileID: 2039402720}
+  m_Layer: 9
   m_Name: Glucksmoustique pour sauter
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7825,9 +7917,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fd25a74b9dac0b94a81c8a40f21c8b5a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  isJumpBuffMosquito: 1
-  isInvincibilityMosquito: 0
-  isPoisonMosquito: 0
+  isTonguePulled: 0
+  effectType: 0
 --- !u!212 &2039402718
 SpriteRenderer:
   serializedVersion: 3
@@ -7903,6 +7994,33 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!50 &2039402720
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2039402715}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 0
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 4
 --- !u!1 &2059949750
 GameObject:
   m_ObjectHideFlags: 0
@@ -8169,3 +8287,4 @@ SceneRoots:
   - {fileID: 1810724599}
   - {fileID: 2039402719}
   - {fileID: 74113574}
+  - {fileID: 1578704797}

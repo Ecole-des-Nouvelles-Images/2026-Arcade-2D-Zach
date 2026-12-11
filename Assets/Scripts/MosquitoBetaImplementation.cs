@@ -2,36 +2,22 @@ using UnityEngine;
 
 public class MosquitoBetaImplementation : MonoBehaviour
 {
-    public bool isJumpBuffMosquito;
-    public bool isInvincibilityMosquito;
-    public bool isPoisonMosquito;
+    public bool isTonguePulled;
+    public enum EffectType
+    {
+        Jump,
+        Invincibility,
+        Poison
+    }
 
+    public EffectType effectType;
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        var player = other.gameObject.GetComponent<PlayerController>();
-        if (player != null)
+        if (other.TryGetComponent(out PlayerController player) && isTonguePulled)
         {
-            if (isInvincibilityMosquito)
-            {
-                player.ApplyBuffs("invincibility");
-                Debug.Log("Invincibility");
-                Destroy(gameObject);
-            }
-
-            if (isPoisonMosquito)
-            {
-                player.ApplyBuffs("poison");
-                Debug.Log("Poison");
-                Destroy(gameObject);
-            }
-
-            if (isJumpBuffMosquito)
-            {
-                player.ApplyBuffs("jumpboost");
-                Debug.Log("JumpBoost");
-                Destroy(gameObject);
-            }
+            player.ApplyBuffs(effectType);
+            Destroy(gameObject);
         }
     }
 }
