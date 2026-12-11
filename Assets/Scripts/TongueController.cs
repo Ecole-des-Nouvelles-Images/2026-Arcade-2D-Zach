@@ -37,6 +37,7 @@ public class TongueController : MonoBehaviour
     private SpringJoint2D victimJoint;
     private PlayerController grabbedPlayer;
     private MosquitoBetaImplementation grabbedMosquito;
+    private FlyScript grabbedFly;
     private GameObject grabbedLotus;
     private PlayerInput playerInput;
     private InputAction tongueAction;
@@ -44,6 +45,7 @@ public class TongueController : MonoBehaviour
     private Vector2 lastAimDirection = Vector2.right;
     private float stickTimer;
     private bool isGrabbingMosquito;
+    private bool isGrabbingFly;
 
     public bool IsGrappling => grappleJoint != null;
 
@@ -100,10 +102,10 @@ public class TongueController : MonoBehaviour
             if (tongueState != TongueState.Idle)
                 return;
 
-            if (aimInput.magnitude < aimDeadzone)
-                return;
+            tongueDirection = aimInput.magnitude >= aimDeadzone
+                ? aimInput.normalized
+                : (transform.lossyScale.x < 0f ? Vector2.left : Vector2.right);
 
-            tongueDirection = aimInput.normalized;
             tongueEndPosition = (Vector2)tongueOrigin.position + tongueDirection * tongueStartOffset;
 
             tongueRenderer.enabled = true;
@@ -111,14 +113,14 @@ public class TongueController : MonoBehaviour
         }
         else
         {
-            if (tongueState != TongueState.Idle)
+            if (tongueState != TongueState.Idle && !isGrabbingMosquito && !isGrabbingFly)
                 StartRetracting();
         }
     }
 
     private void Update()
     {
-        if (tongueState == TongueState.Attached && isGrabbingMosquito && attachedTransform == null)
+        if (tongueState == TongueState.Attached && (isGrabbingMosquito || isGrabbingFly) && attachedTransform == null)
             StartRetracting();
         if (tongueState == TongueState.Attached && grabbedPlayer != null && Vector2.Distance(rb.position, grabbedPlayer.transform.position) <= playerPullInDistance)
             StartRetracting();
@@ -128,7 +130,7 @@ public class TongueController : MonoBehaviour
         if (tongueState == TongueState.Attached && stickTimer > 0)
             stickTimer -= Time.deltaTime;
 
-        if (tongueState == TongueState.Attached && stickTimer <= 0)
+        if (tongueState == TongueState.Attached && stickTimer <= 0 && !isGrabbingMosquito && !isGrabbingFly)
         {
             StartRetracting();
             stickTimer = stickTimeLimit;
@@ -178,9 +180,10 @@ public class TongueController : MonoBehaviour
         {
             PlayerController targetPlayer = hit.collider.GetComponentInParent<PlayerController>();
             MosquitoBetaImplementation targetMosquito = hit.collider.GetComponentInParent<MosquitoBetaImplementation>();
+            FlyScript targetFly =  hit.collider.GetComponentInParent<FlyScript>();
             bool isLotus = hit.collider.CompareTag("Lotus");
 
-            if (!canStickToWalls && !isLotus && targetPlayer == null && targetMosquito == null)
+            if (!canStickToWalls && !isLotus && targetPlayer == null && targetMosquito == null && targetFly == null)
             {
                 StartRetracting();
                 return;
@@ -224,6 +227,18 @@ public class TongueController : MonoBehaviour
                     grabbedMosquito = targetMosquito;
                     grabbedMosquito.isTonguePulled = true;
                     isGrabbingMosquito = true;
+                }
+            }
+            else if (targetFly != null)
+            {
+                Rigidbody2D victimRb = targetFly.GetComponent<Rigidbody2D>();
+
+                if (victimRb != null)
+                {
+                    CreateVictimJoint(victimRb, hit.point, mosquitoPullDistance);
+                    grabbedFly = targetFly;
+                    grabbedFly.isTonguePulled = true;
+                    isGrabbingFly = true;
                 }
             }
             else
@@ -305,7 +320,14 @@ public class TongueController : MonoBehaviour
             grabbedMosquito = null;
         }
 
+        if (grabbedFly != null)
+        {
+            grabbedFly.isTonguePulled = false;
+            grabbedFly = null;
+        }
+
         isGrabbingMosquito = false;
+        isGrabbingFly = false;
         grabbedLotus = null;
 
         attachedTransform = null;
