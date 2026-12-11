@@ -79,9 +79,9 @@ Si vous rencontrez des bugs ou avez des suggestion, veuillez ouvrir un **ticket(
 ## Remerciements
 Nous aimerions remercier:
 - [**L'École des Nouvelles Images**](https://www.nouvellesimages.xyz): Pour les enseignements.
-- [**Frédéric BAST**](https://github.com/FBast): Pour les enseignements en Développement.
-- **Frédéric CONIL**: Pour les enseignements en Art.
-- **Daniel BALLIN**: Pour les enseignements en Art.
+- [**Frédéric BAST**](https://www.linkedin.com/in/frederic-bast-6b8b6b9a/): Pour les enseignements en Développement.
+- [**Frédéric CONIL**](https://www.linkedin.com/in/fredco-80s/): Pour les enseignements en Art.
+- [**Daniel BALLIN**](https://www.amazon.fr/stores/Daniel-Ballin/author/B004MSGT38?shoppingPortalEnabled=true): Pour les enseignements en Art.
 - [**Tommy HA PHUOC**](https://fr.linkedin.com/in/tommyhaphuoc): Pour les enseignements en Game Design.
 - [**Yvan BLADET**](https://fr.linkedin.com/in/yvan-bladet-676924261): Pour les enseignements d'intégration Unity.
 
