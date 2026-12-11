@@ -1,85 +1,101 @@
+[![alt](https://github.com/Ecole-des-Nouvelles-Images/2026-Arcade-2D-Zach/blob/main/frenchflag.png)](https://github.com/Ecole-des-Nouvelles-Images/2026-Arcade-2D-Zach/blob/main/README.md)
+[![alt](https://github.com/Ecole-des-Nouvelles-Images/2026-Arcade-2D-Zach/blob/main/englishflag.png)](https://github.com/Ecole-des-Nouvelles-Images/2026-Arcade-2D-Zach/blob/921ad13a7acf395b3b7de2b7a5c09c0af5f08a38/READMEEN.md)
+[![alt](https://github.com/Ecole-des-Nouvelles-Images/2026-Arcade-2D-Zach/blob/main/spanishflag.png)](https://github.com/Ecole-des-Nouvelles-Images/2026-Arcade-2D-Zach/blob/main/READMEES)
+# Frog's Flies
 
-# [Project Name]
+Frog's Flies est un platform fighter 2D en versus (multijoueur local) basé sur le déplacement.
 
-[A brief and engaging tagline or description of the game]
-
-[![Unity Version](https://img.shields.io/badge/Unity-2022.3.47-blue?style=flat&logo=unity)](https://unity.com/)
+[![Unity Version](https://img.shields.io/badge/Unity-6006.6.12f1-blue?style=flat&logo=unity)](https://unity.com/)
 [![GitHub Release](https://img.shields.io/github/v/release/Ecole-des-Nouvelles-Images/Unity-Template)](https://github.com/Ecole-des-Nouvelles-Images/Unity-Template/releases)
 [![License](https://img.shields.io/github/license/Ecole-des-Nouvelles-Images/Unity-Template)](https://github.com/Ecole-des-Nouvelles-Images/Unity-Template/blob/main/LICENSE)
 [![Repo Size](https://img.shields.io/github/repo-size/Ecole-des-Nouvelles-Images/Unity-Template?color=lightgrey)](https://github.com/Ecole-des-Nouvelles-Images/Unity-Template)
 
-![Main Banner](https://github.com/Ecole-des-Nouvelles-Images/Unity-Template/blob/main/MetaData/main-banner.png)
+![alt](https://upload.wikimedia.org/wikipedia/commons/f/f5/Red-eyed_Leaf_Frog_%2849661076226%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled)
 
-## Table of Contents
-1. [Introduction](#introduction)
-2. [Team](#team)
-3. [Gameplay](#gameplay)
-4. [Universe](#universe)
-5. [Release](#release)
-6. [Development](#development)
-7. [Special Thanks](#special-thanks)
-8. [Recommendations](#recommendations)
+## Sommaire
+1. [Introduction](https://github.com/Ecole-des-Nouvelles-Images/2026-Arcade-2D-Zach#introduction)
+2. [Équipe](https://github.com/Ecole-des-Nouvelles-Images/2026-Arcade-2D-Zach#%C3%A9quipe)
+3. [Gameplay](https://github.com/Ecole-des-Nouvelles-Images/2026-Arcade-2D-Zach#gameplay)
+4. [Univers](https://github.com/Ecole-des-Nouvelles-Images/2026-Arcade-2D-Zach#univers)
+5. [Sortie](https://github.com/Ecole-des-Nouvelles-Images/2026-Arcade-2D-Zach#sortie)
+6. [Developement](https://github.com/Ecole-des-Nouvelles-Images/2026-Arcade-2D-Zach#developement)
+7. [Remerciements](https://github.com/Ecole-des-Nouvelles-Images/2026-Arcade-2D-Zach#remerciements)
+8. [Recommandations](https://github.com/Ecole-des-Nouvelles-Images/2026-Arcade-2D-Zach#recommandations)
 
 ---
 
 ## Introduction
-**[Project Name]** is a [genre of the game] developed by **[Team/Organization Name]** during **[timeframe]**.  
-This project was created as part of **[context, e.g., a school project, game jam, or indie initiative]**.  
-The development process included **[key phases, such as preproduction, production, etc.]**.
+**Frog's Flies** est un platform fighter en cours de développement par **Les Nouilles**, étudiants de l'**École des Nouvelles Images** entre le **07/12/2026 et 22/01/2026**.  
+Ce projet est développé dans le cadre d'un projet scolaire sur 5 semaines.
+Le développement inclus des phases de préproduction et de production.
 
 ---
 
-## Team
-This game was brought to life by **[Team Name or "a group of X developers/artists"]**:
-- **[Name 1]**: [Role and contributions]
-- **[Name 2]**: [Role and contributions]
-- **[Name 3]**: [Role and contributions]
-- **[Name 4]**: [Role and contributions]
-
-![Team](https://github.com/Ecole-des-Nouvelles-Images/Unity-Template/blob/main/MetaData/team-photo.png)
+## Équipe
+Ce jeu est développé par **Les Nouilles**:
+- [**Kilian**](https://github.com/KilianFW): Product Owner et artiste (tilemap et level design)
+- [**Igor**](https://github.com/igorsincic98): Scrum Master et développeur (level design et ia des mobs)
+- [**Zach**](https://github.com/Zach-Brunini): Lead Art et artiste (character design et environment design)
+- [**Rafael**](https://github.com/Rafael-Alarcon): Lead Dev et développeur UI 
+- [**Abigael**](https://github.com/AbigaelMoreau): Artist UI
+- [**Rayan**](https://github.com/ray7363): Développeur Player Movements 
 
 ---
 
 ## Gameplay
-[Describe the core gameplay loop, mechanics, and objectives of the game. Include details like number of players, perspective, and unique gameplay features.]
 
-### Phase 1: [Phase Name]
-[Describe the first phase of gameplay, objectives, and player actions.]
+Dans Frog's Flies, l'objectif principal est de manger plus de **Mouches** que votre adversaire dans le temps impartie, pour ce faire, utilisez votre **Langue** comme une arme ainsi qu'un moyen de déplacement.
 
-### Phase 2: [Phase Name]
-[Describe the second phase, any escalating challenges, and goals.]
+Après un certain nombre de coups donné, votre adversaire finira complètement sonné, profitez en pour avaler un maximum de **Mouches** !
 
-![Gameplay Screenshot](https://github.com/Ecole-des-Nouvelles-Images/Unity-Template/blob/main/MetaData/gameplay-screenshot.png)
+Utilisez l'environnement et les boosts accordés par les **Moustiques** à votre avantage pour prendre l'avantage sur votre adversaire !
+
+(Des images de gameplay seront affichées ici très prochainement)
+---
+
+## Univers
+Les **Grenouilles** sont affamées dans cette mare !
+
+Heureusement qu'un essaim de **Mouches** se situe juste au dessus.
+
+Il n’y en aura malheureusement pas assez pour tout le monde..
+
+Les **Grenouilles** décident donc de s’affronter pour manger le plus de **Mouches** possible !
 
 ---
 
-## Universe
-[Provide a brief story or lore for the game world, highlighting key characters, locations, or events. Explain how the story ties into the gameplay.]
+## Sortie
+Ce jeu supporte Windows 11 et sera téléchargeable très prochainement.
 
 ---
 
-## Release
-[Provide details about the platform, availability, and installation instructions. Mention if the game is available on PC, console, or mobile, and provide links to download or install.]
+## Developement
+Ce projet est actuellement **en cours de production**. Des futurs mises à jours pourraient inclure : **des corrections de bugs et une localisation du jeu**.  
 
-This game supports **[platform requirements, e.g., Android 5.1+]**.
-
----
-
-## Development
-This project is currently **[status: finished, in development, etc.]**. Future updates might include **[examples of planned features or fixes]**.  
-
-If you encounter any bugs or have suggestions, please open an **[issue ticket](https://github.com/Ecole-des-Nouvelles-Images/Unity-Template/issues/new)**.
+Si vous rencontrez des bugs ou avez des suggestion, veuillez ouvrir un **ticket(https://github.com/Ecole-des-Nouvelles-Images/Unity-Template/issues/new)**.
 
 ---
 
-## Special Thanks
-We would like to thank:
-- **[Name 1]**: [Contribution, e.g., mentorship, inspiration]
-- **[Name 2]**: [Contribution]
-- **[Name 3]**: [Contribution]
+## Remerciements
+Nous aimerions remercier:
+- [**L'École des Nouvelles Images**](https://www.nouvellesimages.xyz): Pour les enseignements.
+- [**Frédéric BAST**](https://github.com/FBast): Pour les enseignements en Développement.
+- **Frédéric CONIL**: Pour les enseignements en Art.
+- **Daniel BALLIN**: Pour les enseignements en Art.
+- [**Tommy HA PHUOC**](https://fr.linkedin.com/in/tommyhaphuoc): Pour les enseignements en Game Design.
+- [**Yvan BLADET**](https://fr.linkedin.com/in/yvan-bladet-676924261): Pour les enseignements d'intégration Unity.
 
 ---
 
-## Recommendations
-For the best experience, we recommend playing with **[optimal player setup, equipment, or difficulty settings]**.  
-[Additional recommendations, such as tutorials or preparation tips.]
+## Recommandations
+Pour avoir les meilleures conditions de jeu possible, nous vous recommandons :
+
+de jouer à 2 joueurs maximum,
+
+de jouer au jeu avec une manette par joueur,
+
+de choisir une palette de couleur différente par Grenouille,
+
+de lire notre superbe [Game Design Document]()https://github.com/Ecole-des-Nouvelles-Images/2026-Arcade-2D-Zach/wiki,
+
+de profiter du jeu :)
