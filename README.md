@@ -81,7 +81,7 @@ Nous aimerions remercier:
 - [**L'École des Nouvelles Images**](https://www.nouvellesimages.xyz): Pour les enseignements.
 - [**Frédéric BAST**](https://www.linkedin.com/in/frederic-bast-6b8b6b9a/): Pour les enseignements en Développement.
 - [**Frédéric CONIL**](https://www.linkedin.com/in/fredco-80s/): Pour les enseignements en Art.
-- [**Daniel BALLIN**](https://www.amazon.fr/stores/Daniel-Ballin/author/B004MSGT38?shoppingPortalEnabled=true): Pour les enseignements en Art.
+- [**Daniel BALLIN**](https://www.bdbase.fr/auteurs/daniel-ballin): Pour les enseignements en Art.
 - [**Tommy HA PHUOC**](https://fr.linkedin.com/in/tommyhaphuoc): Pour les enseignements en Game Design.
 - [**Yvan BLADET**](https://fr.linkedin.com/in/yvan-bladet-676924261): Pour les enseignements d'intégration Unity.
 
@@ -96,6 +96,6 @@ de jouer au jeu avec une manette par joueur,
 
 de choisir une palette de couleur différente par Grenouille,
 
-de lire notre superbe [Game Design Document]()https://github.com/Ecole-des-Nouvelles-Images/2026-Arcade-2D-Zach/wiki,
+de lire notre superbe [Game Design Document](https://github.com/Ecole-des-Nouvelles-Images/2026-Arcade-2D-Zach/wiki),
 
 de profiter du jeu :)
