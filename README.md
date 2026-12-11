@@ -96,6 +96,6 @@ de jouer au jeu avec une manette par joueur,
 
 de choisir une palette de couleur différente par Grenouille,
 
-de lire notre superbe [Game Design Document]()https://github.com/Ecole-des-Nouvelles-Images/2026-Arcade-2D-Zach/wiki,
+de lire notre superbe [Game Design Document](https://github.com/Ecole-des-Nouvelles-Images/2026-Arcade-2D-Zach/wiki),
 
 de profiter du jeu :)
