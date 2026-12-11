@@ -41,6 +41,8 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private ParticleSystem walkingParticles;
     [SerializeField] private ParticleSystem jumpParticles;
     [SerializeField] private ParticleSystem landingParticles;
+    [SerializeField] private ParticleSystem stunParticles;
+    
 
     [Space(30)] [Header("Mosquito Settings")] 
     [SerializeField] private float buffDebuffTime;
@@ -68,6 +70,7 @@ public class PlayerController : MonoBehaviour
     private float buffDebuffTimer;
     private string currentBuff;
     private bool isBuffed;
+    public bool particlesCanBeSpawned;
     public bool isInvincible;
     public bool isTonguePulled;
     
@@ -120,7 +123,7 @@ public class PlayerController : MonoBehaviour
         if (Move.x != 0 && (int)Mathf.Sign(Move.x) != facingDirection && !isStunned && isGrounded) 
             Flip();
         
-        if (isGrounded && !wasGrounded && rb.linearVelocity.y <= 0.01f)
+        if (isGrounded && !wasGrounded && rb.linearVelocity.y <= 0.01f && particlesCanBeSpawned)
         {
             landingParticles.Play();
             anim.SetTrigger("HasLanded");
@@ -167,7 +170,7 @@ public class PlayerController : MonoBehaviour
     
     private void UpdateWalkingParticles()
     {
-        bool shouldPlay = Mathf.Abs(rb.linearVelocity.x) > 0.01f && isGrounded;
+        bool shouldPlay = Mathf.Abs(rb.linearVelocity.x) > 0.01f && isGrounded && particlesCanBeSpawned;
 
         if (shouldPlay && !walkingParticles.isPlaying)
             walkingParticles.Play();
@@ -209,7 +212,7 @@ public class PlayerController : MonoBehaviour
     
     private void Flip()
     {
-        if (isGrounded) flipParticles.Play();
+        if (isGrounded && particlesCanBeSpawned) flipParticles.Play();
         Vector3 scale = transform.localScale;
         scale.x *= -1;
         transform.localScale = scale;
@@ -232,7 +235,7 @@ public class PlayerController : MonoBehaviour
     
     private void Jump()
     {
-        jumpParticles.Play();
+        if (particlesCanBeSpawned) jumpParticles.Play();
         jumpBufferTimer = 0f;
         coyoteTimer = 0f;
         rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
@@ -241,7 +244,7 @@ public class PlayerController : MonoBehaviour
 
     private void WallJump()
     {
-        wallJumpParticles.Play();
+        if (particlesCanBeSpawned) wallJumpParticles.Play();
         jumpBufferTimer = 0f;
         coyoteTimer = 0f;
         rb.linearVelocity = Vector2.zero;
@@ -287,6 +290,7 @@ public class PlayerController : MonoBehaviour
     private void StartStun()
     {
         isStunned = true;
+        stunParticles.Play();
         stunRemaining = stunTime;
         stunCharge = 0f;
     }
@@ -313,7 +317,7 @@ public class PlayerController : MonoBehaviour
 
     private IEnumerator HitCoroutine()
     {
-        AddStunCharge((stunTime / 3f) + 0.01f);
+        AddStunCharge(Mathf.Lerp(stunCharge, stunTime, 0.2f))/*((stunTime / 3f) + 0.01f)*/;
         yield return new WaitForSeconds(hitTimer);
         hitCoroutine = null;
     }
@@ -366,6 +370,14 @@ public class PlayerController : MonoBehaviour
 
         isBuffed = false;
         currentBuff = null;
+    }
+
+    private void OnPause(InputValue value)
+    {
+        if (value.isPressed)
+        {
+            GameManager.instance.AttemptPause();
+        }
     }
     
     public void SetTonguePulled(bool pulled)

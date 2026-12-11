@@ -46,7 +46,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _BaseMap:
-        m_Texture: {fileID: 2800000, guid: 32d94e366f7471249a49d1a695d31542, type: 3}
+        m_Texture: {fileID: 2800000, guid: 1e60b1a9f2a858643a4f72aec1693fba, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _BumpMap:

@@ -20,14 +20,14 @@ public class TongueController : MonoBehaviour
     [SerializeField] private float stickTimeLimit;
     [SerializeField] private bool canStickToWalls = true;
 
-    [Header("Grappling parameters")]
+    [Space(30)] [Header("Grappling parameters")]
     [SerializeField] private float grappleDistance;
     [SerializeField] private float grappleFrequency;
     [SerializeField] private float grappleDamping;
     [SerializeField] private float lotusGrappleFrequencyBonus;
     [SerializeField] private float mosquitoPullDistance;
 
-    [Header("Arrow parameters")]
+    [Space(30)] [Header("Arrow parameters")]
     [SerializeField] private Transform aimArrow;
     [SerializeField] private SpriteRenderer aimArrowRenderer;
     [SerializeField] private float arrowRadius;
@@ -102,9 +102,7 @@ public class TongueController : MonoBehaviour
             if (tongueState != TongueState.Idle)
                 return;
 
-            tongueDirection = aimInput.magnitude >= aimDeadzone
-                ? aimInput.normalized
-                : (transform.lossyScale.x < 0f ? Vector2.left : Vector2.right);
+            tongueDirection = aimInput.magnitude >= aimDeadzone ? aimInput.normalized : lastAimDirection;
 
             tongueEndPosition = (Vector2)tongueOrigin.position + tongueDirection * tongueStartOffset;
 

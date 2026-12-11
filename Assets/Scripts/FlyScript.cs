@@ -7,7 +7,7 @@ public class FlyScript : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.TryGetComponent(out PlayerController player) && isTonguePulled)
+        if (other.TryGetComponent(out PlayerController player)/* && isTonguePulled*/)
         {
             ScoreManager.instance.AddScore(player.PlayerIndex, scoreValue);
             Destroy(gameObject);

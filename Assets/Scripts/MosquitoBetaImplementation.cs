@@ -14,7 +14,7 @@ public class MosquitoBetaImplementation : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.TryGetComponent(out PlayerController player) && isTonguePulled)
+        if (other.TryGetComponent(out PlayerController player)/* && isTonguePulled*/)
         {
             player.ApplyBuffs(effectType);
             Destroy(gameObject);
