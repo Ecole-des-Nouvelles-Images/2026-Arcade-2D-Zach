@@ -1622,7 +1622,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -387580399
-  m_SortingLayer: -2
+  m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -7706671614285427628, guid: 98fd1a3e7847d794788c68cd1d503862, type: 3}
@@ -1728,6 +1728,63 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &834821845
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1310265475768180740, guid: 30e9218cec9ba14429fd9ffb2bcf5a37, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 12.004349
+      objectReference: {fileID: 0}
+    - target: {fileID: 1310265475768180740, guid: 30e9218cec9ba14429fd9ffb2bcf5a37, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -3.9350023
+      objectReference: {fileID: 0}
+    - target: {fileID: 1310265475768180740, guid: 30e9218cec9ba14429fd9ffb2bcf5a37, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1310265475768180740, guid: 30e9218cec9ba14429fd9ffb2bcf5a37, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1310265475768180740, guid: 30e9218cec9ba14429fd9ffb2bcf5a37, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1310265475768180740, guid: 30e9218cec9ba14429fd9ffb2bcf5a37, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1310265475768180740, guid: 30e9218cec9ba14429fd9ffb2bcf5a37, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1310265475768180740, guid: 30e9218cec9ba14429fd9ffb2bcf5a37, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1310265475768180740, guid: 30e9218cec9ba14429fd9ffb2bcf5a37, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1310265475768180740, guid: 30e9218cec9ba14429fd9ffb2bcf5a37, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3624117261217013516, guid: 30e9218cec9ba14429fd9ffb2bcf5a37, type: 3}
+      propertyPath: m_Name
+      value: TestPlayer
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 30e9218cec9ba14429fd9ffb2bcf5a37, type: 3}
 --- !u!1 &960248226
 GameObject:
   m_ObjectHideFlags: 0
@@ -2858,7 +2915,8 @@ GameObject:
   - component: {fileID: 1192960037}
   - component: {fileID: 1192960036}
   - component: {fileID: 1192960035}
-  m_Layer: 0
+  - component: {fileID: 1192960041}
+  m_Layer: 10
   m_Name: Fly
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2934,7 +2992,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 7
+  m_Constraints: 4
 --- !u!61 &1192960038
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -2965,7 +3023,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -3027,7 +3085,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 1265711409
-  m_SortingLayer: 1
+  m_SortingLayer: 0
   m_SortingOrder: 2
   m_MaskInteraction: 0
   m_Sprite: {fileID: 5352286359449648278, guid: f661f6aa58542ba4d9ef741775f916f9, type: 3}
@@ -3056,6 +3114,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1192960041
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1192960034}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27ebda481d6846fba5160883cb4e96ae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FlyScript
+  scoreValue: 50
+  isTonguePulled: 0
 --- !u!1 &1237998855
 GameObject:
   m_ObjectHideFlags: 0
@@ -3253,7 +3325,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 1265711409
-  m_SortingLayer: 1
+  m_SortingLayer: 0
   m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: -210029610692971600, guid: d9add9c802ac9ee4f999f7d8655ef4e8, type: 3}
@@ -4877,7 +4949,7 @@ TilemapRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 1265711409
-  m_SortingLayer: 1
+  m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
@@ -6063,7 +6135,7 @@ TilemapRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 1432434509
-  m_SortingLayer: -1
+  m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
@@ -8558,9 +8630,9 @@ GameObject:
   - component: {fileID: 2064027965}
   - component: {fileID: 2064027964}
   - component: {fileID: 2064027963}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Terrain
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -8664,7 +8736,7 @@ TilemapRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 1265711409
-  m_SortingLayer: 1
+  m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
@@ -10348,3 +10420,4 @@ SceneRoots:
   - {fileID: 1237998857}
   - {fileID: 757348951}
   - {fileID: 1192960040}
+  - {fileID: 834821845}

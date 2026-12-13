@@ -9,7 +9,7 @@ public class FlyScript : MonoBehaviour
     {
         if (other.TryGetComponent(out PlayerController player)/* && isTonguePulled*/)
         {
-            ScoreManager.instance.AddScore(player.PlayerIndex, scoreValue);
+            if (ScoreManager.instance != null) ScoreManager.instance.AddScore(player.PlayerIndex, scoreValue);
             Destroy(gameObject);
         }
     }

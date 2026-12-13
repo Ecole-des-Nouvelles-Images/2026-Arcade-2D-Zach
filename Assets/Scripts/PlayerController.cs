@@ -22,7 +22,6 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float jumpBufferTime;
     [Range(0, 1)][SerializeField] private float waterSpeedPenalty;
     [SerializeField] private float wetTime;
-    [SerializeField] private Image stunImage;
     
     [Space(30)] [Header("Ground check parameters")]
     [SerializeField] private LayerMask groundLayer;
@@ -52,12 +51,11 @@ public class PlayerController : MonoBehaviour
     [Space(30)] [Header("Ne touches pas au miel...")] 
     [SerializeField] private TongueController TongueController;
     
-    [Space(30)] [Header("Player index")]
-    [SerializeField] private int playerIndex;
-
+    private int playerIndex;
+    private PlayerInput playerInput;
     private Vector2 Move;
     private int facingDirection = 1;
-    private bool isStunned;
+    public bool isStunned;
     private float coyoteTimer;
     private float jumpBufferTimer;
     private bool isWet;
@@ -73,6 +71,8 @@ public class PlayerController : MonoBehaviour
     public bool particlesCanBeSpawned;
     public bool isInvincible;
     public bool isTonguePulled;
+    private UIFollowPlayer stunImage;
+    private Image stunFillImage;
     
     private Rigidbody2D rb;
     private Animator anim;
@@ -102,11 +102,13 @@ public class PlayerController : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
         sr = GetComponent<SpriteRenderer>();
+        playerInput = GetComponent<PlayerInput>();
     }
 
     private void Start()
     {
         rb.gravityScale = gravity;
+        playerIndex = playerInput.playerIndex;
     }
     
     private void Update()
@@ -303,10 +305,10 @@ public class PlayerController : MonoBehaviour
 
     private void UpdateStunUI()
     {
-        if (stunImage == null || stunTime <= 0f) return;
+        if (stunFillImage == null || stunTime <= 0f) return;
 
         float fillAmount = isStunned ? stunRemaining / stunTime : stunCharge / stunTime;
-        stunImage.fillAmount = Mathf.Clamp01(fillAmount);
+        stunFillImage.fillAmount = Mathf.Clamp01(fillAmount);
     }
 
     private void TryRegisterHit()
@@ -372,11 +374,13 @@ public class PlayerController : MonoBehaviour
         currentBuff = null;
     }
 
-    private void OnPause(InputValue value)
+    public void AssignStunBar(UIFollowPlayer bar)
     {
-        if (value.isPressed)
+        stunImage = bar;
+    
+        if (stunImage != null)
         {
-            GameManager.instance.AttemptPause();
+            stunFillImage = stunImage.FillImage;
         }
     }
     

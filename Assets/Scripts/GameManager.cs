@@ -6,17 +6,26 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager instance;
     
+    
     [SerializeField] private float gameTime;
     [SerializeField] private TextMeshProUGUI gameTimeText;
     [SerializeField] private GameObject gameOverText;
+    [SerializeField] private CharacterData[] selectedCharacters = new CharacterData[2];
+
+    public CharacterData[] SelectedCharacters => selectedCharacters;
     private bool isPaused = false;
     private float gameTimer;
 
     private void Awake()
     {
+        if (instance != null && instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        instance = this;
+        DontDestroyOnLoad(gameObject);
         Time.timeScale = 1;
-        gameOverText.SetActive(false);
-        if (instance == null) instance = this;
     }
     private void Start()
     {
@@ -35,8 +44,6 @@ public class GameManager : MonoBehaviour
             gameOverText.SetActive(true);
             Time.timeScale = 0;
         }
-        
-        if (Input.GetKeyDown(KeyCode.R)) SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
     public void AttemptPause()
@@ -46,8 +53,7 @@ public class GameManager : MonoBehaviour
             isPaused = true;
             Time.timeScale = 0;
         }
-        
-        if (isPaused)
+        else
         {
             isPaused = false;
             Time.timeScale = 1;

@@ -6,6 +6,8 @@ using Random = UnityEngine.Random;
 
 public class FlyManager : MonoBehaviour
 {
+    private Rigidbody2D rb;
+    private bool isGrabbed;
     private Vector3 _currentPosition;
     private Vector3 _lastPosition;
     private SpriteRenderer _spriteRenderer;
@@ -18,6 +20,11 @@ public class FlyManager : MonoBehaviour
     [SerializeField] private List<SplineContainer>  _splineList;
     [SerializeField] private SplineContainer _currentSpline;
 
+    void Awake()
+    {
+        rb = GetComponent<Rigidbody2D>();
+    }
+    
     void Start()
     {
         //_currentSpline = _splineList[Random.Range(0, _splineList.Count)];
@@ -57,6 +64,33 @@ public class FlyManager : MonoBehaviour
         _splineAnimate.Play();
     }
 
+    public void SetGrabbed(bool grabbed)
+    {
+        isGrabbed = grabbed;
+
+        if (grabbed)
+        {
+            _splineAnimate.Pause();
+            if (rb != null)
+            {
+                rb.bodyType = RigidbodyType2D.Dynamic;
+                rb.gravityScale = 0f;
+            }
+        }
+        else
+        {
+            if (rb != null)
+            {
+                rb.linearVelocity = Vector2.zero;
+                rb.bodyType = RigidbodyType2D.Kinematic; 
+            }
+            if (!_flyIsResting)
+            {
+                _splineAnimate.Play();
+            }
+        }
+    }
+    
     private void OnTriggerEnter2D (Collider2D other)
     {
         Debug.Log("Contact with : "  + other.gameObject.tag);
