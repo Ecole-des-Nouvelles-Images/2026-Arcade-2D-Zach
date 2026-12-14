@@ -5,6 +5,8 @@ using UnityEngine.UI;
 
 public class PlayerController : MonoBehaviour
 {
+    private PauseMenuController _pauseMenuController;
+    private bool _isPaused;
     [Header("Movement parameters")] 
     [SerializeField] private float moveSpeed;
     [SerializeField] private float jumpForce;
@@ -22,6 +24,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float jumpBufferTime;
     [Range(0, 1)][SerializeField] private float waterSpeedPenalty;
     [SerializeField] private float wetTime;
+    [SerializeField] private Image stunImage;
     
     [Space(30)] [Header("Ground check parameters")]
     [SerializeField] private LayerMask groundLayer;
@@ -40,8 +43,6 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private ParticleSystem walkingParticles;
     [SerializeField] private ParticleSystem jumpParticles;
     [SerializeField] private ParticleSystem landingParticles;
-    [SerializeField] private ParticleSystem stunParticles;
-    
 
     [Space(30)] [Header("Mosquito Settings")] 
     [SerializeField] private float buffDebuffTime;
@@ -51,11 +52,12 @@ public class PlayerController : MonoBehaviour
     [Space(30)] [Header("Ne touches pas au miel...")] 
     [SerializeField] private TongueController TongueController;
     
-    private int playerIndex;
-    private PlayerInput playerInput;
+    [Space(30)] [Header("Player index")]
+    [SerializeField] private int playerIndex;
+
     private Vector2 Move;
     private int facingDirection = 1;
-    public bool isStunned;
+    private bool isStunned;
     private float coyoteTimer;
     private float jumpBufferTimer;
     private bool isWet;
@@ -68,11 +70,8 @@ public class PlayerController : MonoBehaviour
     private float buffDebuffTimer;
     private string currentBuff;
     private bool isBuffed;
-    public bool particlesCanBeSpawned;
     public bool isInvincible;
     public bool isTonguePulled;
-    private UIFollowPlayer stunImage;
-    private Image stunFillImage;
     
     private Rigidbody2D rb;
     private Animator anim;
@@ -102,13 +101,12 @@ public class PlayerController : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
         sr = GetComponent<SpriteRenderer>();
-        playerInput = GetComponent<PlayerInput>();
+        _pauseMenuController = FindObjectOfType<PauseMenuController>();
     }
 
     private void Start()
     {
         rb.gravityScale = gravity;
-        playerIndex = playerInput.playerIndex;
     }
     
     private void Update()
@@ -125,7 +123,7 @@ public class PlayerController : MonoBehaviour
         if (Move.x != 0 && (int)Mathf.Sign(Move.x) != facingDirection && !isStunned && isGrounded) 
             Flip();
         
-        if (isGrounded && !wasGrounded && rb.linearVelocity.y <= 0.01f && particlesCanBeSpawned)
+        if (isGrounded && !wasGrounded && rb.linearVelocity.y <= 0.01f)
         {
             landingParticles.Play();
             anim.SetTrigger("HasLanded");
@@ -172,7 +170,7 @@ public class PlayerController : MonoBehaviour
     
     private void UpdateWalkingParticles()
     {
-        bool shouldPlay = Mathf.Abs(rb.linearVelocity.x) > 0.01f && isGrounded && particlesCanBeSpawned;
+        bool shouldPlay = Mathf.Abs(rb.linearVelocity.x) > 0.01f && isGrounded;
 
         if (shouldPlay && !walkingParticles.isPlaying)
             walkingParticles.Play();
@@ -214,7 +212,7 @@ public class PlayerController : MonoBehaviour
     
     private void Flip()
     {
-        if (isGrounded && particlesCanBeSpawned) flipParticles.Play();
+        if (isGrounded) flipParticles.Play();
         Vector3 scale = transform.localScale;
         scale.x *= -1;
         transform.localScale = scale;
@@ -237,7 +235,7 @@ public class PlayerController : MonoBehaviour
     
     private void Jump()
     {
-        if (particlesCanBeSpawned) jumpParticles.Play();
+        jumpParticles.Play();
         jumpBufferTimer = 0f;
         coyoteTimer = 0f;
         rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
@@ -246,7 +244,7 @@ public class PlayerController : MonoBehaviour
 
     private void WallJump()
     {
-        if (particlesCanBeSpawned) wallJumpParticles.Play();
+        wallJumpParticles.Play();
         jumpBufferTimer = 0f;
         coyoteTimer = 0f;
         rb.linearVelocity = Vector2.zero;
@@ -292,7 +290,6 @@ public class PlayerController : MonoBehaviour
     private void StartStun()
     {
         isStunned = true;
-        stunParticles.Play();
         stunRemaining = stunTime;
         stunCharge = 0f;
     }
@@ -305,10 +302,10 @@ public class PlayerController : MonoBehaviour
 
     private void UpdateStunUI()
     {
-        if (stunFillImage == null || stunTime <= 0f) return;
+        if (stunImage == null || stunTime <= 0f) return;
 
         float fillAmount = isStunned ? stunRemaining / stunTime : stunCharge / stunTime;
-        stunFillImage.fillAmount = Mathf.Clamp01(fillAmount);
+        stunImage.fillAmount = Mathf.Clamp01(fillAmount);
     }
 
     private void TryRegisterHit()
@@ -319,7 +316,7 @@ public class PlayerController : MonoBehaviour
 
     private IEnumerator HitCoroutine()
     {
-        AddStunCharge(Mathf.Lerp(stunCharge, stunTime, 0.2f))/*((stunTime / 3f) + 0.01f)*/;
+        AddStunCharge((stunTime / 3f) + 0.01f);
         yield return new WaitForSeconds(hitTimer);
         hitCoroutine = null;
     }
@@ -373,19 +370,15 @@ public class PlayerController : MonoBehaviour
         isBuffed = false;
         currentBuff = null;
     }
-
-    public void AssignStunBar(UIFollowPlayer bar)
-    {
-        stunImage = bar;
-    
-        if (stunImage != null)
-        {
-            stunFillImage = stunImage.FillImage;
-        }
-    }
     
     public void SetTonguePulled(bool pulled)
     {
         isTonguePulled = pulled;
     }
+    
+    private void OnPause(InputValue value)
+    {
+        PauseMenuController.instance.AttemptPause();
+    }
+    
 }

@@ -17,12 +17,10 @@ public class MainMenuManager : MonoBehaviour
     public GameObject displaySettingsPanel;
     public GameObject inputSettingsPanel;
     public GameObject audioAndLanguageSettingsPanel;
-    public GameObject characterSelectPanel;
    
     [Header("Main Panel Buttons")]
     public Button startButton;
     public Button openSettingsButton;
-    public Button closeCharacterSelectButton;
     
     [Header("Main Settings Buttons")]
     public Button openDisplayButton;
@@ -36,7 +34,6 @@ public class MainMenuManager : MonoBehaviour
     public Button returnDisplayButton;
     
     [Header("Input Settings Buttons")]
-
     public Button returnInputButton;
     
     [Header("Audio And Language Settings")]
@@ -55,8 +52,7 @@ public class MainMenuManager : MonoBehaviour
 
     public void Start()
     {
-        startButton?.onClick.AddListener(OpenCharacterSelect);
-        closeCharacterSelectButton?.onClick.AddListener(CloseCharacterSelect);
+        startButton?.onClick.AddListener(LoadLevel);
         
         openSettingsButton?.onClick.AddListener(OpenSettings);
         closeSettingsButton?.onClick.AddListener(CloseSettings);
@@ -78,18 +74,6 @@ public class MainMenuManager : MonoBehaviour
     }
     //Open🚀🚀🚀🚀🚀🚀🚀🚀
     private void OpenSettings() => settingsPanel.SetActive(true);
-
-    private void OpenCharacterSelect()
-    {
-        mainPanel.SetActive(false);
-        characterSelectPanel.SetActive(true);
-    }
-
-    private void CloseCharacterSelect()
-    {
-        characterSelectPanel.SetActive(false);
-        mainPanel.SetActive(true);
-    }
     private void OpenCredits() => creditsPanel.SetActive(true);
     private void OpenDisplay() => displaySettingsPanel.SetActive(true);
     private void OpenInput() => inputSettingsPanel.SetActive(true);

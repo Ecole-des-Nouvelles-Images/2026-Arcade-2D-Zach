@@ -20,29 +20,22 @@ public class TongueController : MonoBehaviour
     [SerializeField] private float stickTimeLimit;
     [SerializeField] private bool canStickToWalls = true;
 
-    [Space(30)] [Header("Grappling parameters")]
+    [Header("Grappling parameters")]
     [SerializeField] private float grappleDistance;
     [SerializeField] private float grappleFrequency;
     [SerializeField] private float grappleDamping;
     [SerializeField] private float lotusGrappleFrequencyBonus;
     [SerializeField] private float mosquitoPullDistance;
 
-    [Space(30)] [Header("Arrow parameters")]
+    [Header("Arrow parameters")]
     [SerializeField] private Transform aimArrow;
     [SerializeField] private SpriteRenderer aimArrowRenderer;
     [SerializeField] private float arrowRadius;
-    
-    [Space(30)] [Header("Head parameters")]
-    [SerializeField] private Transform frogHead;
-    [SerializeField] private SpriteRenderer frogHeadRenderer;
-    [SerializeField] private Animator frogHeadAnimator;
-    [SerializeField, Range(0f, 180f)] private float maxHeadAngle;
 
     private float desiredGrappleFrequency;
     private SpringJoint2D grappleJoint;
     private SpringJoint2D victimJoint;
     private PlayerController grabbedPlayer;
-    private PlayerController parentPlayer;
     private MosquitoBetaImplementation grabbedMosquito;
     private FlyScript grabbedFly;
     private GameObject grabbedLotus;
@@ -88,7 +81,6 @@ public class TongueController : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         playerInput = GetComponent<PlayerInput>();
-        parentPlayer = GetComponent<PlayerController>();
 
         tongueAction = playerInput.actions["Tongue"];
         aimAction = playerInput.actions["Move"];
@@ -107,10 +99,12 @@ public class TongueController : MonoBehaviour
     {
         if (isPressed)
         {
-            if (tongueState != TongueState.Idle || parentPlayer.isStunned)
+            if (tongueState != TongueState.Idle)
                 return;
 
-            tongueDirection = aimInput.magnitude >= aimDeadzone ? aimInput.normalized : lastAimDirection;
+            tongueDirection = aimInput.magnitude >= aimDeadzone
+                ? aimInput.normalized
+                : (transform.lossyScale.x < 0f ? Vector2.left : Vector2.right);
 
             tongueEndPosition = (Vector2)tongueOrigin.position + tongueDirection * tongueStartOffset;
 
@@ -164,23 +158,6 @@ public class TongueController : MonoBehaviour
             aimArrow.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(lastAimDirection.y, lastAimDirection.x) * Mathf.Rad2Deg);
             aimArrowRenderer.flipX = transform.lossyScale.x < 0f;
         }
-        
-        if (frogHead != null)
-        {
-            bool isParentFlipped = transform.lossyScale.x < 0f;
-            Vector2 localAim = isParentFlipped ? new Vector2(-lastAimDirection.x, lastAimDirection.y) : lastAimDirection;
-            float localAngle = Mathf.Atan2(localAim.y, localAim.x) * Mathf.Rad2Deg;
-            float clampedAngle = Mathf.Clamp(localAngle, -maxHeadAngle, maxHeadAngle);
-            frogHead.localRotation = Quaternion.Euler(0f, 0f, clampedAngle);
-            frogHead.localScale = Vector3.one;
-        }
-
-        if (frogHeadAnimator != null)
-        {
-            bool isTongueActive = tongueState != TongueState.Idle;
-            frogHeadAnimator.SetBool("HasMouthOpen", isTongueActive);
-        }
-
     }
 
     private void ExtendTongue()
@@ -258,9 +235,6 @@ public class TongueController : MonoBehaviour
 
                 if (victimRb != null)
                 {
-                    if (targetFly.TryGetComponent(out FlyManager flyManager))
-                        flyManager.SetGrabbed(true);
-
                     CreateVictimJoint(victimRb, hit.point, mosquitoPullDistance);
                     grabbedFly = targetFly;
                     grabbedFly.isTonguePulled = true;
@@ -348,9 +322,6 @@ public class TongueController : MonoBehaviour
 
         if (grabbedFly != null)
         {
-            if (grabbedFly.TryGetComponent(out FlyManager flyManager))
-                flyManager.SetGrabbed(false);
-
             grabbedFly.isTonguePulled = false;
             grabbedFly = null;
         }
