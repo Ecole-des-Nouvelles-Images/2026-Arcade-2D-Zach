@@ -1,12 +1,17 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class CharacterSelectManager : MonoBehaviour
 {
     public GameObject menuPlayerPrefab;
     public CharacterData[] characters;
     public string sceneToLoad;
+
+    public GameObject confirmPanel; 
+    public Button cancelButton;
+    public Button confirmButton;
 
     // stores the selected characters and input devices for both players. static so the data persists when changing scenes 🚀🚀🚀🚀🚀
     public static CharacterData[] Picked = new CharacterData[2];
@@ -36,8 +41,12 @@ public class CharacterSelectManager : MonoBehaviour
     }
 
     // selects a character for whichever player is currently active 🚀🚀🚀🚀🚀
-    public void SelectCurrent(int character) => Select(ActivePlayer, character);
-    
+    public void SelectCurrent(int character)
+    {
+        Select(ActivePlayer, character);
+        Debug.Log("CharacterSelectManager.SelectCurrent: " + character);
+    }
+
     // confirms the selection of whichever player is currently active 🚀🚀🚀🚀🚀
     public void ConfirmCurrent() => Confirm(ActivePlayer);
 
