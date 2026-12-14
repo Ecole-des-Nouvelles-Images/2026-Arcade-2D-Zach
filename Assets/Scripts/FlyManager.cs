@@ -59,7 +59,6 @@ public class FlyManager : MonoBehaviour
 
     private void OnTriggerEnter2D (Collider2D other)
     {
-        Debug.Log("Contact with : "  + other.gameObject.tag);
         if (other.gameObject.CompareTag("FlyRestingPoint") && _contactCooldown <= 0 && !_flyIsResting)
         {
             //_contactCooldown = 2;

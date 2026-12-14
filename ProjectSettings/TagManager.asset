@@ -8,6 +8,7 @@ TagManager:
   - Lotus
   - P2Image
   - FlyRestingPoint
+  - MosquitoRestingPoint
   layers:
   - Default
   - TransparentFX
