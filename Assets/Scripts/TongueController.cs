@@ -132,7 +132,7 @@ public class TongueController : MonoBehaviour
             StartRetracting();
         else if (tongueState == TongueState.Attached && grabbedLotus != null && Vector2.Distance(rb.position, grabbedLotus.transform.position) <= lotusPullInDistance)
             StartRetracting();
-
+        
         if (tongueState == TongueState.Attached && stickTimer > 0)
             stickTimer -= Time.deltaTime;
 
@@ -226,7 +226,6 @@ public class TongueController : MonoBehaviour
             if (targetPlayer != null && targetPlayer != GetComponent<PlayerController>())
             {
                 Rigidbody2D victimRb = targetPlayer.GetComponent<Rigidbody2D>();
-
                 if (victimRb != null)
                 {
                     if (targetPlayer.isInvincible)

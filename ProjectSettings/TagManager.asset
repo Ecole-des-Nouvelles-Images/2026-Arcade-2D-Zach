@@ -7,6 +7,7 @@ TagManager:
   - Ground
   - Lotus
   - P2Image
+  - FlyRestingPoint
   layers:
   - Default
   - TransparentFX
@@ -19,7 +20,7 @@ TagManager:
   - Lotus
   - Mosquito
   - Fly
-  - 
+  - Root
   - 
   - 
   - 

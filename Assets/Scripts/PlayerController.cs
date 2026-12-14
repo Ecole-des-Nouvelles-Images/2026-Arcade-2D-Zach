@@ -22,6 +22,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float jumpBufferTime;
     [Range(0, 1)][SerializeField] private float waterSpeedPenalty;
     [SerializeField] private float wetTime;
+    [SerializeField] private SpriteRenderer[] srs;
     
     [Space(30)] [Header("Ground check parameters")]
     [SerializeField] private LayerMask groundLayer;
@@ -68,15 +69,15 @@ public class PlayerController : MonoBehaviour
     private float buffDebuffTimer;
     private string currentBuff;
     private bool isBuffed;
-    public bool particlesCanBeSpawned;
+    public bool particlesCanBeSpawned = true;
     public bool isInvincible;
     public bool isTonguePulled;
     private UIFollowPlayer stunImage;
     private Image stunFillImage;
+    public bool hasBeenHit;
     
     private Rigidbody2D rb;
     private Animator anim;
-    private SpriteRenderer sr;
     
     private bool isGrounded
     { 
@@ -101,7 +102,6 @@ public class PlayerController : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
-        sr = GetComponent<SpriteRenderer>();
         playerInput = GetComponent<PlayerInput>();
     }
 
@@ -263,9 +263,11 @@ public class PlayerController : MonoBehaviour
     private IEnumerator Wet()
     {
         isWet = true;
-        sr.material.color = Color.cornflowerBlue;
+        foreach (SpriteRenderer sr in srs)
+            sr.material.color = Color.cornflowerBlue;
         yield return new WaitForSeconds(wetTime);
-        sr.material.color = Color.white;
+        foreach (SpriteRenderer sr in srs)
+            sr.material.color = Color.white;
         isWet = false;
     }
 
@@ -319,8 +321,10 @@ public class PlayerController : MonoBehaviour
 
     private IEnumerator HitCoroutine()
     {
+        hasBeenHit = true;
         AddStunCharge(Mathf.Lerp(stunCharge, stunTime, 0.2f))/*((stunTime / 3f) + 0.01f)*/;
         yield return new WaitForSeconds(hitTimer);
+        hasBeenHit = false;
         hitCoroutine = null;
     }
 

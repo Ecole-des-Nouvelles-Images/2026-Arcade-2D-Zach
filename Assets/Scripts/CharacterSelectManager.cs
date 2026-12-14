@@ -8,19 +8,19 @@ public class CharacterSelectManager : MonoBehaviour
     public CharacterData[] characters;
     public string sceneToLoad;
 
-    // stores the selected characters and input devices for both players. static so the data persists when changing scenes 🚀🚀🚀🚀🚀
+    // stores the selected characters and input devices for both players. static so the data persists when changing scenes 🚀🚀🔥🚀🚀🔥🔥🚀
     public static CharacterData[] Picked = new CharacterData[2];
     public static InputDevice[] Devices = new InputDevice[2];
 
     private readonly int[] index = { -1, -1 };
     private readonly bool[] locked = new bool[2];
 
-    public int ActivePlayer => !locked[0] ? 0 : 1; // returns the first player who hasn't confirmed their selection 🚀🚀🚀🚀🚀
-    public int GetSelection(int player) => index[player]; // returns the currently selected character index for a player 🚀🚀🚀🚀🚀
+    public int ActivePlayer => !locked[0] ? 0 : 1; // returns the first player who hasn't confirmed their selection 🚀🚀🔥🚀🚀🔥🔥🔥🚀
+    public int GetSelection(int player) => index[player]; // returns the currently selected character index for a player 🚀🔥🚀🔥🚀🔥🚀🔥🚀
 
     private void Start()
     {
-        // reset stored selections and input devices when entering the menu 🚀🚀🚀🚀🚀
+        // reset stored selections and input devices when entering the menu 🚀🔥🚀🚀🔥🚀🚀
         Devices = new InputDevice[2];
         Picked = new CharacterData[2];
 

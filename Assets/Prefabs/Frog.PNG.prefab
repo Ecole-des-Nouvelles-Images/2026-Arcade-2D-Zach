@@ -7480,6 +7480,9 @@ MonoBehaviour:
   jumpBufferTime: 0.2
   waterSpeedPenalty: 0.64
   wetTime: 5
+  srs:
+  - {fileID: 9054435403753060929}
+  - {fileID: 6642749186969490963}
   groundLayer:
     serializedVersion: 2
     m_Bits: 136
@@ -7507,6 +7510,7 @@ MonoBehaviour:
   particlesCanBeSpawned: 0
   isInvincible: 0
   isTonguePulled: 0
+  hasBeenHit: 0
 --- !u!61 &5077232684144910000
 BoxCollider2D:
   m_ObjectHideFlags: 0
