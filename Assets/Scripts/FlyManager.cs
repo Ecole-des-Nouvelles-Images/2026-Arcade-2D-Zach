@@ -67,10 +67,9 @@ public class FlyManager : MonoBehaviour
     public void SetGrabbed(bool grabbed)
     {
         isGrabbed = grabbed;
-
         if (grabbed)
         {
-            _splineAnimate.Pause();
+            if (_splineAnimate != null) _splineAnimate.Pause();
             if (rb != null)
             {
                 rb.bodyType = RigidbodyType2D.Dynamic;

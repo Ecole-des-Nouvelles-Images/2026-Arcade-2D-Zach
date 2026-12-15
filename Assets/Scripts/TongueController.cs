@@ -18,7 +18,7 @@ public class TongueController : MonoBehaviour
     [SerializeField] private LayerMask tongueHitLayers;
     [SerializeField] private LayerMask lotusHitLayer;
     [SerializeField] private float stickTimeLimit;
-    [SerializeField] private bool canStickToWalls = true;
+    public bool canStickToWalls = false;
 
     [Space(30)] [Header("Grappling parameters")]
     [SerializeField] private float grappleDistance;
@@ -43,7 +43,7 @@ public class TongueController : MonoBehaviour
     private SpringJoint2D victimJoint;
     private PlayerController grabbedPlayer;
     private PlayerController parentPlayer;
-    private MosquitoBetaImplementation grabbedMosquito;
+    private MosquitoScript grabbedMosquito;
     private FlyScript grabbedFly;
     private GameObject grabbedLotus;
     private PlayerInput playerInput;
@@ -158,29 +158,34 @@ public class TongueController : MonoBehaviour
 
         if (aim.magnitude >= aimDeadzone) lastAimDirection = aim.normalized;
 
-        if (aimArrow != null)
+        if (GameManager.instance.gameMangerState is GameManager.GameState.Playing)
         {
-            aimArrow.position = (Vector2)transform.position + lastAimDirection * arrowRadius;
-            aimArrow.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(lastAimDirection.y, lastAimDirection.x) * Mathf.Rad2Deg);
-            aimArrowRenderer.flipX = transform.lossyScale.x < 0f;
-        }
-        
-        if (frogHead != null)
-        {
-            bool isParentFlipped = transform.lossyScale.x < 0f;
-            Vector2 localAim = isParentFlipped ? new Vector2(-lastAimDirection.x, lastAimDirection.y) : lastAimDirection;
-            float localAngle = Mathf.Atan2(localAim.y, localAim.x) * Mathf.Rad2Deg;
-            float clampedAngle = Mathf.Clamp(localAngle, -maxHeadAngle, maxHeadAngle);
-            frogHead.localRotation = Quaternion.Euler(0f, 0f, clampedAngle);
-            frogHead.localScale = Vector3.one;
-        }
+            if (aimArrow != null)
+            {
+                aimArrow.position = (Vector2)transform.position + lastAimDirection * arrowRadius;
+                aimArrow.rotation = Quaternion.Euler(0f, 0f,
+                    Mathf.Atan2(lastAimDirection.y, lastAimDirection.x) * Mathf.Rad2Deg);
+                aimArrowRenderer.flipX = transform.lossyScale.x < 0f;
+            }
 
-        if (frogHeadAnimator != null)
-        {
-            bool isTongueActive = tongueState != TongueState.Idle;
-            frogHeadAnimator.SetBool("HasMouthOpen", isTongueActive);
-        }
+            if (frogHead != null)
+            {
+                bool isParentFlipped = transform.lossyScale.x < 0f;
+                Vector2 localAim = isParentFlipped
+                    ? new Vector2(-lastAimDirection.x, lastAimDirection.y)
+                    : lastAimDirection;
+                float localAngle = Mathf.Atan2(localAim.y, localAim.x) * Mathf.Rad2Deg;
+                float clampedAngle = Mathf.Clamp(localAngle, -maxHeadAngle, maxHeadAngle);
+                frogHead.localRotation = Quaternion.Euler(0f, 0f, clampedAngle);
+                frogHead.localScale = Vector3.one;
+            }
 
+            if (frogHeadAnimator != null)
+            {
+                bool isTongueActive = tongueState != TongueState.Idle;
+                frogHeadAnimator.SetBool("HasMouthOpen", isTongueActive);
+            }
+        }
     }
 
     private void ExtendTongue()
@@ -202,8 +207,8 @@ public class TongueController : MonoBehaviour
         if (hit.collider != null)
         {
             PlayerController targetPlayer = hit.collider.GetComponentInParent<PlayerController>();
-            MosquitoBetaImplementation targetMosquito = hit.collider.GetComponentInParent<MosquitoBetaImplementation>();
-            FlyScript targetFly =  hit.collider.GetComponentInParent<FlyScript>();
+            MosquitoScript targetMosquito = hit.collider.GetComponentInParent<MosquitoScript>();
+            FlyScript targetFly = hit.collider.GetComponentInParent<FlyScript>();
             bool isLotus = hit.collider.CompareTag("Lotus");
 
             if (!canStickToWalls && !isLotus && targetPlayer == null && targetMosquito == null && targetFly == null)
@@ -221,7 +226,9 @@ public class TongueController : MonoBehaviour
             desiredGrappleFrequency = isLotus ? grappleFrequency + lotusGrappleFrequencyBonus : grappleFrequency;
             tongueEndPosition = hit.point;
             attachedTransform = hit.collider.transform;
-            attachedLocalPoint = attachedTransform.InverseTransformPoint(hit.point);
+            attachedLocalPoint = targetMosquito != null || targetFly != null
+                ? attachedTransform.InverseTransformPoint(hit.transform.position)
+                : attachedTransform.InverseTransformPoint(hit.point);
 
             if (targetPlayer != null && targetPlayer != GetComponent<PlayerController>())
             {
@@ -245,7 +252,7 @@ public class TongueController : MonoBehaviour
 
                 if (victimRb != null)
                 {
-                    CreateVictimJoint(victimRb, hit.point, mosquitoPullDistance);
+                    CreateVictimJoint(victimRb, targetMosquito.transform.position, mosquitoPullDistance);
                     grabbedMosquito = targetMosquito;
                     grabbedMosquito.isTonguePulled = true;
                     isGrabbingMosquito = true;

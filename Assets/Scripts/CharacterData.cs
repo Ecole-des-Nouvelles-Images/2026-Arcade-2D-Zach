@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 [CreateAssetMenu(fileName = "New Character", menuName = "Game/Character")]
 public class CharacterData : ScriptableObject

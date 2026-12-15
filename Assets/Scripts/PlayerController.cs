@@ -42,7 +42,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private ParticleSystem jumpParticles;
     [SerializeField] private ParticleSystem landingParticles;
     [SerializeField] private ParticleSystem stunParticles;
-    
+    [SerializeField] private ParticleSystem[] effectParticles;
 
     [Space(30)] [Header("Mosquito Settings")] 
     [SerializeField] private float buffDebuffTime;
@@ -54,7 +54,7 @@ public class PlayerController : MonoBehaviour
     
     private int playerIndex;
     private PlayerInput playerInput;
-    private Vector2 Move;
+    public Vector2 Move { get; private set; }
     private int facingDirection = 1;
     public bool isStunned;
     private float coyoteTimer;
@@ -76,7 +76,7 @@ public class PlayerController : MonoBehaviour
     private Image stunFillImage;
     public bool hasBeenHit;
     
-    private Rigidbody2D rb;
+    public Rigidbody2D rb { get; private set; }
     private Animator anim;
     
     private bool isGrounded
@@ -214,6 +214,7 @@ public class PlayerController : MonoBehaviour
     
     private void Flip()
     {
+        if (GameManager.instance.gameMangerState is not GameManager.GameState.Playing) return;
         if (isGrounded && particlesCanBeSpawned) flipParticles.Play();
         Vector3 scale = transform.localScale;
         scale.x *= -1;
@@ -328,7 +329,7 @@ public class PlayerController : MonoBehaviour
         hitCoroutine = null;
     }
 
-    public void ApplyBuffs(MosquitoBetaImplementation.EffectType effect)
+    public void ApplyBuffs(MosquitoScript.EffectType effect)
     {
         if (isBuffed) return;
         isBuffed = true;
@@ -336,19 +337,31 @@ public class PlayerController : MonoBehaviour
 
         switch (effect)
         {
-            case MosquitoBetaImplementation.EffectType.Invincibility:
+            case MosquitoScript.EffectType.Invincibility:
                 isInvincible = true;
                 currentBuff = "invincibility";
+                effectParticles[0].Play();
+                foreach (SpriteRenderer sr in srs) sr.material.color = Color.yellow;
                 break;
 
-            case MosquitoBetaImplementation.EffectType.Jump:
+            case MosquitoScript.EffectType.Jump:
                 jumpForce += jumpBoostValue;
                 currentBuff = "jumpboost";
+                effectParticles[1].Play();
+                foreach (SpriteRenderer sr in srs) sr.material.color = Color.lightGreen;
                 break;
 
-            case MosquitoBetaImplementation.EffectType.Poison:
+            case MosquitoScript.EffectType.Poison:
                 moveSpeed -= poisonSlowValue;
                 currentBuff = "poison";
+                effectParticles[2].Play();
+                foreach (SpriteRenderer sr in srs) sr.material.color = Color.mediumPurple;
+                break;
+            case MosquitoScript.EffectType.Sticky:
+                TongueController.canStickToWalls = true;
+                currentBuff = "sticky";
+                effectParticles[3].Play();
+                foreach (SpriteRenderer sr in srs) sr.material.color = Color.darkGreen;
                 break;
         }
     }
@@ -363,17 +376,25 @@ public class PlayerController : MonoBehaviour
         {
             case "invincibility":
                 isInvincible = false;
+                effectParticles[0].Stop();
                 break;
 
             case "jumpboost":
                 jumpForce -= jumpBoostValue;
+                effectParticles[1].Stop();
                 break;
 
             case "poison":
                 moveSpeed += poisonSlowValue;
+                effectParticles[2].Stop();
+                break;
+            case "sticky":
+                TongueController.canStickToWalls = false;
+                effectParticles[3].Stop();
                 break;
         }
 
+        foreach (SpriteRenderer sr in srs) sr.material.color = Color.white;
         isBuffed = false;
         currentBuff = null;
     }

@@ -11,7 +11,7 @@ public class CharacterSelectManager : MonoBehaviour
     // stores the selected characters and input devices for both players. static so the data persists when changing scenes 🚀🚀🔥🚀🚀🔥🔥🚀
     public static CharacterData[] Picked = new CharacterData[2];
     public static InputDevice[] Devices = new InputDevice[2];
-
+    
     private readonly int[] index = { -1, -1 };
     private readonly bool[] locked = new bool[2];
 
@@ -41,11 +41,7 @@ public class CharacterSelectManager : MonoBehaviour
     // confirms the selection of whichever player is currently active 🚀🚀🚀🚀🚀
     public void ConfirmCurrent() => Confirm(ActivePlayer);
 
-    public void CancelCurrent()
-    {
-        if (locked[1]) Cancel(1);
-        else if (locked[0]) Cancel(0); // prioritizes cancelling the second player's confirmation. if they aren't locked, allows the first player to cancel instead 🚀🚀🚀🚀🚀
-    }
+    public void CancelCurrent() => Cancel(ActivePlayer);
 
     public void Select(int player, int character)
     {
@@ -63,8 +59,12 @@ public class CharacterSelectManager : MonoBehaviour
         if (locked[0] && locked[1]) StartGame(); // start the game once both players have confirmed 🚀🚀🚀🚀🚀
     }
 
-    
-    public void Cancel(int player) => locked[player] = false; // unlocks player's selection so they can choose another character 🚀🚀🚀🚀🚀
+
+    public void Cancel(int player)
+    {
+        // panels close
+        if (locked[player]) locked[player] = false; 
+    }
 
     private void StartGame()
     {

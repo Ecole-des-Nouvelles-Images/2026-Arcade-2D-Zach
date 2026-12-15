@@ -19,10 +19,10 @@ public class GameManager : MonoBehaviour
     
     [SerializeField] private float gameTime;
     [SerializeField] private GameObject gameOverText;
+    [SerializeField] private int countDownTime;
 
     private TextMeshProUGUI gameTimeText;
     private TextMeshProUGUI countdownText; 
-    private bool isPaused = false;
     private float gameTimer;
     
     private void Awake()
@@ -41,7 +41,7 @@ public class GameManager : MonoBehaviour
         gameTimeText = GameObject.Find("GameTimeText").GetComponent<TextMeshProUGUI>();
         gameTimer = gameTime;
         StartCoroutine(StartCountdown());
-        gameMangerState = GameState.Starting;
+        ChangeState(GameState.Starting);
         Time.timeScale = 0;
     }
 
@@ -52,7 +52,7 @@ public class GameManager : MonoBehaviour
     
     private void Update()
     {
-        if (gameMangerState != GameState.Playing) return;
+        if (gameMangerState is not GameState.Playing) return;
 
         if (gameTimer > 0)
         {
@@ -67,12 +67,12 @@ public class GameManager : MonoBehaviour
 
     public void AttemptPause()
     {
-        if (gameMangerState == GameState.Playing)
+        if (gameMangerState is GameState.Playing)
         {
             ChangeState(GameState.Paused);
             Time.timeScale = 0;
         }
-        else if (gameMangerState == GameState.Paused)
+        else if (gameMangerState is GameState.Paused)
         {
             ChangeState(GameState.Playing);
             Time.timeScale = 1;
@@ -88,23 +88,15 @@ public class GameManager : MonoBehaviour
     
     private IEnumerator StartCountdown()
     {
-        if (countdownText == null)
-        {
-            Debug.LogError("CountdownText is null");
-            yield break;
-        }
-        countdownText.gameObject.SetActive(true);
-
-        for (int i = 3; i > 0; i--)
+        for (int i = countDownTime; i > 0; i--)
         {
             countdownText.text = i.ToString();
             yield return new WaitForSecondsRealtime(1f);
         }
         countdownText.text = "GO!";
         yield return new WaitForSecondsRealtime(0.75f);
-
         countdownText.gameObject.SetActive(false);
         Time.timeScale = 1;
-        gameMangerState = GameState.Playing;
+        ChangeState(GameState.Playing);
     }
 }
