@@ -5011,6 +5011,7 @@ MonoBehaviour:
   jumpBoostValue: 10
   poisonSlowValue: 5
   TongueController: {fileID: 1336097590188443922}
+  playerIndex: 0
   isInvincible: 0
   isTonguePulled: 0
 --- !u!61 &5077232684144910000

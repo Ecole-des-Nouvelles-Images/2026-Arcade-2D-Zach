@@ -122,7 +122,7 @@ TextureImporter:
         width: 512
         height: 512
       alignment: 9
-      pivot: {x: 0.48178473, y: 0.28672448}
+      pivot: {x: 0.5, y: 0.18}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -144,14 +144,14 @@ TextureImporter:
         width: 512
         height: 512
       alignment: 9
-      pivot: {x: 0.44860923, y: 0.3616857}
+      pivot: {x: 0.5, y: 0.18}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3f379407ee34658e0800000000000000
+      spriteID: 544c457c3382d1d40ba303d8a0720416
       internalID: -1705100717548014605
       vertices: []
       indices: 
@@ -166,14 +166,14 @@ TextureImporter:
         width: 512
         height: 512
       alignment: 9
-      pivot: {x: 0.57691145, y: 0.6168166}
+      pivot: {x: 0.5, y: 0.18}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f0cb0c734cb6a7e00800000000000000
+      spriteID: 9bde1d8d02b57b94abdd10442ecd8d8c
       internalID: 1043264754182831119
       vertices: []
       indices: 
@@ -188,14 +188,14 @@ TextureImporter:
         width: 512
         height: 512
       alignment: 9
-      pivot: {x: 0.57100916, y: 0.64443386}
+      pivot: {x: 0.5, y: 0.18}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 4d2c05d8151660860800000000000000
+      spriteID: 88eca7ed834639a4ca2cc8f9072f7f22
       internalID: 7495785632695894740
       vertices: []
       indices: 
@@ -210,14 +210,14 @@ TextureImporter:
         width: 512
         height: 512
       alignment: 9
-      pivot: {x: 0.550622, y: 0.49319646}
+      pivot: {x: 0.5, y: 0.18}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 0a91bf337fd5281b0800000000000000
+      spriteID: f9897110d65377647bb4ffe76509737f
       internalID: -5655854865713522272
       vertices: []
       indices: 
@@ -237,7 +237,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries:
       - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":5.0,"y":1.0},"gridSpriteSize":{"x":512.0,"y":512.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.0},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":7,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":5.0,"y":1.0},"gridSpriteSize":{"x":512.0,"y":512.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.18000000715255737},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":9,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       frog_jump_0: -5806840172668023785
       frog_jump_1: -1705100717548014605
