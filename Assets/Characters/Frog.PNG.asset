@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CharacterData
   characterName: Frog.PNG
   characterPortrait: {fileID: 5767356198694801404, guid: 4ccd1a263a81e334cbcc39a029713e2f, type: 3}
-  characterPrefab: {fileID: 0}
+  characterPrefab: {fileID: 7617800173033790308, guid: 87ff470e2daeaab45991a1df39273b6b, type: 3}
