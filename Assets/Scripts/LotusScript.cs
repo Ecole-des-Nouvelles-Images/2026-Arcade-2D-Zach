@@ -1,12 +1,20 @@
+using System;
 using UnityEngine;
 
 public class LotusScript : MonoBehaviour
 {
-    public bool hasBeenUsed;
+    public bool isUsed;
     [SerializeField] private float retractTime;
     private float retractTimer;
     private Vector3 originalScale = new Vector3(2, 2, 1);
     [SerializeField] private Vector3 scaleToSwitchTo = new Vector3(0.5f, 0.5f, 0.5f);
+    private bool hasBeenUsed;
+    private ParticleSystem particles;
+
+    private void Awake()
+    {
+        particles = GetComponentInChildren<ParticleSystem>();
+    }
 
     private void Start()
     {
@@ -15,16 +23,26 @@ public class LotusScript : MonoBehaviour
     }
     private void Update()
     {
-        if (hasBeenUsed && retractTimer > 0)
+        if (isUsed && retractTimer > 0)
         {
             retractTimer -= Time.deltaTime;
             transform.localScale = scaleToSwitchTo;
         }
-        if (hasBeenUsed && retractTimer <= 0)
+        if (isUsed && retractTimer <= 0)
         {
-            hasBeenUsed = false;
+            isUsed = false;
             retractTimer = retractTime;
             transform.localScale = originalScale;
         }
+
+        if (hasBeenUsed ^ isUsed)
+        {
+            particles.Play();
+        }
+    }
+
+    private void LateUpdate()
+    {
+        hasBeenUsed = isUsed;
     }
 }
