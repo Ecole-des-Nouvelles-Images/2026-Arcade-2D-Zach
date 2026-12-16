@@ -1,59 +1,73 @@
-using System.Collections.Generic;
+using UnityEditor;
 using UnityEngine;
 
 public class TwoWayPlatform : MonoBehaviour
 {
-    public List<PlayerController> players;
-    private float waitTime = 0.5f;
+    [SerializeField] private float dropDelay = 0.5f;
+
     private EdgeCollider2D col;
+    private PlayerController[] players = new PlayerController[2];
+    private float[] waitTimers = new float[2];
+    private bool[] isDropping = new bool[2];
+
     private void Awake()
     {
         col = GetComponent<EdgeCollider2D>();
     }
-    
+
     private void Update()
     {
-        if (players.Count == 0)
+        for (int i = 0; i < players.Length; i++)
         {
-            col.enabled = true;
-            waitTime = 0.5f;
-            return;
-        }
-        foreach (PlayerController player in players)
-        {
-            if (player.Move.y > -0.01)
+            if (players[i] == null) continue;
+
+            if (players[i].Move.y >= -0.01f)
             {
-                waitTime = 0.5f;
+                waitTimers[i] = dropDelay;
+                continue;
             }
 
-            if (player.Move.y < -0.01)
+            if (isDropping[i]) continue;
+
+            waitTimers[i] -= Time.deltaTime;
+
+            if (waitTimers[i] <= 0f)
             {
-                if (waitTime <= 0)
-                {
-                    col.enabled = false;
-                    waitTime = 0.5f;
-                }
-                else
-                {
-                    waitTime -= Time.deltaTime;
-                }
+                Physics2D.IgnoreCollision(col, players[i].GetComponent<Collider2D>(), true);
+                isDropping[i] = true;
             }
         }
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.TryGetComponent(out PlayerController player))
+        if (!collision.TryGetComponent(out PlayerController player)) return;
+
+        for (int i = 0; i < players.Length; i++)
         {
-            players.Add(player);
+            if (players[i] == null)
+            {
+                players[i] = player;
+                waitTimers[i] = dropDelay;
+                return;
+            }
         }
     }
 
     private void OnTriggerExit2D(Collider2D collision)
     {
-        if  (collision.TryGetComponent(out PlayerController player))
+        if (!collision.TryGetComponent(out PlayerController player)) return;
+
+        for (int i = 0; i < players.Length; i++)
         {
-            players.Remove(player);
+            if (players[i] != player) continue;
+
+            Physics2D.IgnoreCollision(col, player.GetComponent<Collider2D>(), false);
+
+            players[i] = null;
+            waitTimers[i] = 0f;
+            isDropping[i] = false;
+            return;
         }
     }
 }

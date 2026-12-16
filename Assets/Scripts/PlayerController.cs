@@ -14,6 +14,8 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float maxSpeedX;
     [SerializeField] private float maxSpeedY;
     [SerializeField] private float wallStickTime;
+    [SerializeField] private float jumpCutMultiplier;
+    [SerializeField] private float jumpCutGravityMultiplier = 2f;
     
     [Space(30)] [Header("Miscellaneous parameters")]
     [SerializeField] private float gravity;
@@ -75,6 +77,7 @@ public class PlayerController : MonoBehaviour
     private UIFollowPlayer stunImage;
     private Image stunFillImage;
     public bool hasBeenHit;
+    private bool isJumpHeld;
     
     public Rigidbody2D rb { get; private set; }
     private Animator anim;
@@ -156,6 +159,8 @@ public class PlayerController : MonoBehaviour
         float newXVelocity = Mathf.MoveTowards(rb.linearVelocity.x, Move.x * currentSpeed, desiredAcceleration * Time.fixedDeltaTime);
         rb.linearVelocity = new Vector2(newXVelocity, rb.linearVelocity.y);
         HandleJump();
+        if (!isJumpHeld && rb.linearVelocity.y > 0f)
+            rb.AddForce(Vector2.down * gravity * (jumpCutGravityMultiplier - 1f));
     }
 
     private void LimitSpeed()
@@ -208,8 +213,12 @@ public class PlayerController : MonoBehaviour
 
     private void OnJump(InputValue value)
     {
-        if (!value.isPressed || isStunned) return;
-        jumpBufferTimer = jumpBufferTime;
+        if (isStunned) return;
+
+        isJumpHeld = value.isPressed;
+
+        if (value.isPressed)
+            jumpBufferTimer = jumpBufferTime;
     }
     
     private void Flip()
