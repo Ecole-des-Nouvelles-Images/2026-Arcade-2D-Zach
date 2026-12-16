@@ -1,13 +1,13 @@
 fileFormatVersion: 2
-guid: 71d5aed72b492214386e202fc27403ad
+guid: 074a1197b6b234442877546f95b882c2
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 3710629024412005942
-    second: Frogs_Tiles_Bonus_0
+      213: -7493328859865327870
+    second: Frogs_Tiles_Bonus_1_Degradeless_Mirror_Down_0
   - first:
-      213: 1054556408102178775
-    second: Frogs_Tiles_Bonus_1
+      213: -6718805877858241534
+    second: Frogs_Tiles_Bonus_1_Degradeless_Mirror_Down_1
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -105,7 +105,29 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Frogs_Tiles_Bonus_4
+      name: Frogs_Tiles_Bonus_1_Degradeless_Mirror_Down_1
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 172
+        width: 86
+        height: 86
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 204f37fd6a102c2a0800000000000000
+      internalID: -6718805877858241534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frogs_Tiles_Bonus_1_Degradeless_Mirror_Down_4
       rect:
         serializedVersion: 2
         x: 86
@@ -120,30 +142,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1253a5bf974c6ea42ae9d7355e03dfee
-      internalID: -109297589
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Frogs_Tiles_Bonus_7
-      rect:
-        serializedVersion: 2
-        x: 86
-        y: 0
-        width: 86
-        height: 86
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2c608c659c9f5e043a3d94377f2c233d
-      internalID: -504581837
+      spriteID: 0f763c655b54361438f57743f237e4ad
+      internalID: -990233355
       vertices: []
       indices: 
       edges: []
@@ -152,7 +152,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 1dffe7dc89329f749a74aebb6e01aee8
+    spriteID: cb380cb787cdf9a409e100c2d2f115e8
     internalID: 0
     vertices: []
     indices: 
@@ -164,15 +164,15 @@ TextureImporter:
       - key: SpriteEditor.SliceSettings
         value: '{"sliceOnImport":false,"gridCellCount":{"x":3.0,"y":3.0},"gridSpriteSize":{"x":86.0,"y":86.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      Frogs_Tiles_Bonus_0: 3710629024412005942
-      Frogs_Tiles_Bonus_1: 1054556408102178775
-      Frogs_Tiles_Bonus_2: -664441812
-      Frogs_Tiles_Bonus_3: -1061667525
-      Frogs_Tiles_Bonus_4: -109297589
-      Frogs_Tiles_Bonus_5: 1422092533
-      Frogs_Tiles_Bonus_6: -1166194034
-      Frogs_Tiles_Bonus_7: -504581837
-      Frogs_Tiles_Bonus_8: -377795066
+      Frogs_Tiles_Bonus_1_Degradeless_Mirror_Down_0: -7493328859865327870
+      Frogs_Tiles_Bonus_1_Degradeless_Mirror_Down_1: -6718805877858241534
+      Frogs_Tiles_Bonus_1_Degradeless_Mirror_Down_2: 1399343030
+      Frogs_Tiles_Bonus_1_Degradeless_Mirror_Down_3: -1838398074
+      Frogs_Tiles_Bonus_1_Degradeless_Mirror_Down_4: -990233355
+      Frogs_Tiles_Bonus_1_Degradeless_Mirror_Down_5: -629630638
+      Frogs_Tiles_Bonus_1_Degradeless_Mirror_Down_6: -2085582466
+      Frogs_Tiles_Bonus_1_Degradeless_Mirror_Down_7: 881627873
+      Frogs_Tiles_Bonus_1_Degradeless_Mirror_Down_8: -1821199337
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
