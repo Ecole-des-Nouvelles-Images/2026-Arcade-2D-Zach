@@ -1,4 +1,5 @@
 
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -22,6 +23,7 @@ public class TongueController : MonoBehaviour
     public bool canStickToWalls = false;
     [SerializeField] private float forcedPullTime;
     [SerializeField] private float forcedPullSpeed;
+    [SerializeField] private ParticleSystem hitParticlesPrefab;
 
     [Space(30)] [Header("Grappling parameters")]
     [SerializeField] private float grappleDistance;
@@ -58,7 +60,7 @@ public class TongueController : MonoBehaviour
     private bool isGrabbingFly;
     private float playerGrabTimer;
     private float forcedPullTimer;
-
+    private bool hasInstantiatedParticles = false;
     public bool IsGrappling => grappleJoint != null;
 
     private enum TongueState
@@ -237,7 +239,7 @@ public class TongueController : MonoBehaviour
             if (isLotus)
             {
                 var lotusScript = hit.collider.GetComponent<LotusScript>();
-                lotusScript.hasBeenUsed = true;
+                lotusScript.isUsed = true;
             }
 
             desiredGrappleFrequency = isLotus ? grappleFrequency + lotusGrappleFrequencyBonus : grappleFrequency;
@@ -246,6 +248,8 @@ public class TongueController : MonoBehaviour
             attachedLocalPoint = targetMosquito != null || targetFly != null
                 ? attachedTransform.InverseTransformPoint(hit.transform.position)
                 : attachedTransform.InverseTransformPoint(hit.point);
+            var instantiatedParticle = Instantiate(hitParticlesPrefab, hit.point, Quaternion.identity);
+            StartCoroutine(CleanupParticles(instantiatedParticle));
 
             if (targetPlayer != null && targetPlayer != GetComponent<PlayerController>())
             {
@@ -384,6 +388,7 @@ public class TongueController : MonoBehaviour
         grabbedLotus = null;
         forcedPullTimer = forcedPullTime;
         attachedTransform = null;
+        hasInstantiatedParticles = false;
         tongueState = TongueState.Retracting;
     }
 
@@ -432,6 +437,12 @@ public class TongueController : MonoBehaviour
         {
             grabbedLotus = hit.collider.gameObject;
         }
+    }
+
+    private IEnumerator CleanupParticles(ParticleSystem particles)
+    {
+        yield return new WaitForSeconds(particles.main.duration);
+        Destroy(particles.gameObject);
     }
 
     private void OnTonguePressed(InputAction.CallbackContext ctx)
