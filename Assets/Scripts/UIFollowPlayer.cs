@@ -1,6 +1,7 @@
 using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class UIFollowPlayer : MonoBehaviour
@@ -9,6 +10,7 @@ public class UIFollowPlayer : MonoBehaviour
     [SerializeField] private Vector3 worldOffset = new Vector3(-5f, 2.5f, 0f);
     [SerializeField] private Image fillImage;
     [SerializeField] private GameObject[] renders;
+
     
     private PlayerController targetController;
     public Image FillImage => fillImage;
@@ -16,6 +18,7 @@ public class UIFollowPlayer : MonoBehaviour
     private Camera mainCam;
     private RectTransform rectTransform;
     private bool isRendering;
+    private float renderTimer;
 
     private void Awake()
     {
@@ -39,23 +42,37 @@ public class UIFollowPlayer : MonoBehaviour
 
         Vector3 screenPos = mainCam.WorldToScreenPoint(target.position + worldOffset);
         rectTransform.position = screenPos;
-        if (targetController.hasBeenHit)
+        if (targetController.hasBeenHit && !isRendering)
         {
-            StartCoroutine(ActivateRenders());
+            ActivateRenders();
+        }
+        else if (targetController.hasBeenHit && isRendering)
+        {
+            renderTimer = 2f;
+        }
+
+        if (isRendering && renderTimer >= 0f)
+        {
+            renderTimer -= Time.deltaTime;
+        }
+        else if (isRendering && renderTimer <= 0f)
+        {
+            DeactivateRenders();
         }
     }
 
     private void DeactivateRenders()
     {
+        isRendering = false;
         foreach (GameObject go in renders)
             go.SetActive(false);
     }
 
-    private IEnumerator ActivateRenders()
+    private void ActivateRenders()
     {
+        isRendering = true;
         foreach (GameObject go in renders)
             go.SetActive(true);
-        yield return new WaitForSeconds(2f);
-        DeactivateRenders();
+        renderTimer = 2f;
     }
 }

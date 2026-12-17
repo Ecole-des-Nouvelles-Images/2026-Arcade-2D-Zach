@@ -9831,7 +9831,7 @@ MonoBehaviour:
   maxSpeedY: 18
   wallStickTime: 1
   jumpCutMultiplier: 0.5
-  jumpCutGravityMultiplier: 5
+  jumpCutGravityMultiplier: 10
   gravity: 3
   stunTime: 1.5
   coyoteTime: 0.3
@@ -9870,7 +9870,7 @@ MonoBehaviour:
   poisonSlowValue: 5
   TongueController: {fileID: 1336097590188443922}
   isStunned: 0
-  particlesCanBeSpawned: 0
+  particlesCanBeSpawned: 1
   isInvincible: 0
   isTonguePulled: 0
   hasBeenHit: 0

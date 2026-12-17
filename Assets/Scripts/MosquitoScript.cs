@@ -6,6 +6,7 @@ public class MosquitoScript : MonoBehaviour
     private SpriteRenderer sr;
     [SerializeField] private ParticleSystem[] effectParticles = new ParticleSystem[4];
     public bool isRandom = true;
+    private bool hasBeenTaken;
     
     public enum EffectType
     {
@@ -55,6 +56,8 @@ public class MosquitoScript : MonoBehaviour
     {
         if (other.TryGetComponent(out PlayerController player) /* && isTonguePulled */)
         {
+            if (hasBeenTaken) return;
+            hasBeenTaken = true;
             player.ApplyBuffs(effectType);
             Destroy(gameObject);
         }

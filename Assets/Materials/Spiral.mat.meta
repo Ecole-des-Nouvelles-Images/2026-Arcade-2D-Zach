@@ -1,7 +1,8 @@
 fileFormatVersion: 2
-guid: 969dca19e1bf2cc4a90df848df0e516d
-DefaultImporter:
+guid: 1db1456a96c157f4ca279b2c017abf86
+NativeFormatImporter:
   externalObjects: {}
+  mainObjectFileID: 2100000
   userData: 
   assetBundleName: 
   assetBundleVariant: 
@@ -10,5 +11,5 @@ AssetOrigin:
   productId: 346638
   packageName: Interactive Pixel Water
   packageVersion: 1.0.6
-  assetPath: Assets/Cainos/Interactive Pixel Water/Patch - URP Lit - Unity 6.unitypackage
+  assetPath: Assets/Cainos/Interactive Pixel Water/Patch - URP 2D Lit - Unity 2022.unitypackage
   uploadId: 1045062
