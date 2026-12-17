@@ -66,7 +66,7 @@ public class PlayerController : MonoBehaviour
     private float wallStickTimer;
     private float stunCharge;
     private float stunRemaining;
-    private float hitTimer = 0.3f;
+    private float hitTimer = 0.5f;
     private Coroutine hitCoroutine;
     private float buffDebuffTimer;
     private string currentBuff;
@@ -80,8 +80,8 @@ public class PlayerController : MonoBehaviour
     private bool isJumpHeld;
     private float fastFallTimer;
     private bool isFastFalling;
-    
-    public Rigidbody2D rb { get; private set; }
+
+    private Rigidbody2D rb { get; set; }
     private Animator anim;
     
     private bool IsGrounded
@@ -206,7 +206,7 @@ public class PlayerController : MonoBehaviour
     {
         anim.SetFloat("Speed", Mathf.Clamp01(Mathf.Abs(rb.linearVelocity.x) / moveSpeed));
         anim.SetBool("IsWalking", Mathf.Abs(rb.linearVelocity.x) > 0.1f && IsGrounded);
-        anim.SetBool("IsFalling", rb.linearVelocity.y <= -0.01f && !IsGrounded);
+        anim.SetBool("IsFalling", rb.linearVelocity.y <= -0.01f && !IsGrounded && CanWallJump);
         anim.SetBool("IsGrounded", IsGrounded);
         anim.SetBool("IsStunned", isStunned);
         anim.SetBool("IsJumping", rb.linearVelocity.y >= 0.01f && !IsGrounded);
@@ -417,37 +417,28 @@ public class PlayerController : MonoBehaviour
 
     private void HandleFastFallInput()
     {
-        if (Move.y <= -0.5f && !isFastFalling)
+        if (Move.y <= -0.5f && Mathf.Abs(Move.x) <= 0.3 && !isFastFalling)
         {
-            fastFallTimer = 0.1f;
+            fastFallTimer = 0.05f;
             isFastFalling = true;
         }
 
         if (isFastFalling && Move.y > -0.5f) isFastFalling = false;
         
-        if (fastFallTimer > 0f && isFastFalling)
-        {
-            HandleFastFall();
-        }
+        if (fastFallTimer > 0f && isFastFalling) HandleFastFall();
     }
     
     private void HandleFastFall()
     {
         if (isStunned || isTonguePulled || IsGrounded) return;
-        if (rb.linearVelocity.y < -3)
-        {
-            rb.linearVelocity = new Vector2(rb.linearVelocity.x, -fastFallSpeed);
-        }
+        if (rb.linearVelocity.y < -1.5) rb.linearVelocity = new Vector2(rb.linearVelocity.x, -fastFallSpeed);
     }
     
     public void AssignStunBar(UIFollowPlayer bar)
     {
         stunImage = bar;
     
-        if (stunImage != null)
-        {
-            stunFillImage = stunImage.FillImage;
-        }
+        if (stunImage != null) stunFillImage = stunImage.FillImage;
     }
     
     public void SetTonguePulled(bool pulled)
