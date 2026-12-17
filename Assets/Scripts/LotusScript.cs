@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class LotusScript : MonoBehaviour
 {
-    public bool isUsed;
+    public bool isUsed = false;
     [SerializeField] private float retractTime;
     private float retractTimer;
     private Vector3 originalScale = new Vector3(2, 2, 1);
@@ -35,7 +35,7 @@ public class LotusScript : MonoBehaviour
             transform.localScale = originalScale;
         }
 
-        if (hasBeenUsed ^ isUsed)
+        if (isUsed ^ hasBeenUsed)
         {
             particles.Play();
         }

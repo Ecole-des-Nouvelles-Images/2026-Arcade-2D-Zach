@@ -17,6 +17,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float wallStickTime;
     [SerializeField] private float jumpCutMultiplier;
     [SerializeField] private float jumpCutGravityMultiplier = 2f;
+    [SerializeField] private float fastFallSpeed;
     
     [Space(30)] [Header("Miscellaneous parameters")]
     [SerializeField] private float gravity;
@@ -56,8 +57,7 @@ public class PlayerController : MonoBehaviour
 
     [Space(30)] [Header("Ne touches pas au miel...")] 
     [SerializeField] private TongueController TongueController;
-    
-    private int playerIndex;
+
     private PlayerInput playerInput;
     public Vector2 Move { get; private set; }
     private int facingDirection = 1;
@@ -69,7 +69,7 @@ public class PlayerController : MonoBehaviour
     private float wallStickTimer;
     private float stunCharge;
     private float stunRemaining;
-    private float hitTimer = 0.3f;
+    private float hitTimer = 0.5f;
     private Coroutine hitCoroutine;
     private float buffDebuffTimer;
     private string currentBuff;
@@ -81,11 +81,13 @@ public class PlayerController : MonoBehaviour
     private Image stunFillImage;
     public bool hasBeenHit;
     private bool isJumpHeld;
-    
-    public Rigidbody2D rb { get; private set; }
+    private float fastFallTimer;
+    private bool isFastFalling;
+
+    private Rigidbody2D rb { get; set; }
     private Animator anim;
     
-    private bool isGrounded
+    private bool IsGrounded
     { 
         get
         {
@@ -98,11 +100,11 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    private bool canWallJump => Physics2D.OverlapCircle(wallCheckPoint.position, wallCheckRadius, wallLayer) && !isGrounded;
+    private bool CanWallJump => Physics2D.OverlapCircle(wallCheckPoint.position, wallCheckRadius, wallLayer) && !IsGrounded;
 
-    private float currentSpeed => isWet ? moveSpeed * waterSpeedPenalty : moveSpeed;
+    private float CurrentSpeed => isWet ? moveSpeed * waterSpeedPenalty : moveSpeed;
 
-    public int PlayerIndex => playerIndex;
+    public int PlayerIndex { get; private set; }
 
     private void Awake()
     {
@@ -116,24 +118,25 @@ public class PlayerController : MonoBehaviour
     private void Start()
     {
         rb.gravityScale = gravity;
-        playerIndex = playerInput.playerIndex;
+        PlayerIndex = playerInput.playerIndex;
     }
     
     private void Update()
     {
-        if (isGrounded && rb.linearVelocity.y <= 0.01f) coyoteTimer = coyoteTime;
+        if (IsGrounded && rb.linearVelocity.y <= 0.01f) coyoteTimer = coyoteTime;
         else coyoteTimer -= Time.deltaTime;
         jumpBufferTimer -= Time.deltaTime;
+        fastFallTimer -= Time.deltaTime;
 
         UpdateStun();
         UpdateStunUI();
 
         if (isTonguePulled) TryRegisterHit();
 
-        if (Move.x != 0 && (int)Mathf.Sign(Move.x) != facingDirection && !isStunned && isGrounded) 
+        if (Move.x != 0 && (int)Mathf.Sign(Move.x) != facingDirection && !isStunned && IsGrounded) 
             Flip();
         
-        if (isGrounded && !wasGrounded && rb.linearVelocity.y <= 0.01f && particlesCanBeSpawned)
+        if (IsGrounded && !wasGrounded && rb.linearVelocity.y <= 0.01f && particlesCanBeSpawned)
         {
             landingParticles.Play();
             anim.SetTrigger("HasLanded");
@@ -143,11 +146,12 @@ public class PlayerController : MonoBehaviour
         if (anim != null) UpdateAnimator();
         LimitSpeed();
         GetRidOfBuffs(currentBuff);
+        HandleFastFallInput();
     }
 
     private void LateUpdate()
     {
-        wasGrounded = isGrounded;
+        wasGrounded = IsGrounded;
     }
     
     private void FixedUpdate()
@@ -160,8 +164,8 @@ public class PlayerController : MonoBehaviour
 
         if (TongueController != null && TongueController.IsGrappling) return;
         
-        float desiredAcceleration = isGrounded ? acceleration : airborneAcceleration;
-        float newXVelocity = Mathf.MoveTowards(rb.linearVelocity.x, Move.x * currentSpeed, desiredAcceleration * Time.fixedDeltaTime);
+        float desiredAcceleration = IsGrounded ? acceleration : airborneAcceleration;
+        float newXVelocity = Mathf.MoveTowards(rb.linearVelocity.x, Move.x * CurrentSpeed, desiredAcceleration * Time.fixedDeltaTime);
         rb.linearVelocity = new Vector2(newXVelocity, rb.linearVelocity.y);
         HandleJump();
         if (!isJumpHeld && rb.linearVelocity.y > 0f)
@@ -182,7 +186,7 @@ public class PlayerController : MonoBehaviour
     
     private void UpdateWalkingParticles()
     {
-        bool shouldPlay = Mathf.Abs(rb.linearVelocity.x) > 0.01f && isGrounded && particlesCanBeSpawned;
+        bool shouldPlay = Mathf.Abs(rb.linearVelocity.x) > 0.01f && IsGrounded && particlesCanBeSpawned;
 
         if (shouldPlay && !walkingParticles.isPlaying)
             walkingParticles.Play();
@@ -193,22 +197,25 @@ public class PlayerController : MonoBehaviour
     private void StickToWall()
     {
         if (TongueController != null && TongueController.IsGrappling) return;
-        if (canWallJump) wallStickTimer -= Time.deltaTime;
+        if (CanWallJump) wallStickTimer -= Time.deltaTime;
         else wallStickTimer = wallStickTime;
 
-        if (canWallJump && wallStickTimer > 0f && rb.linearVelocity.y < 4f)
-            rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
+        if (CanWallJump && wallStickTimer > 0f && rb.linearVelocity.y < 4f)
+        {
+            if (facingDirection == 1 && Move.x >= 0.01f) rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
+            else if (facingDirection == -1 && Move.x <= -0.01f) rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
+        }
     }
 
     private void UpdateAnimator()
     {
         anim.SetFloat("Speed", Mathf.Clamp01(Mathf.Abs(rb.linearVelocity.x) / moveSpeed));
-        anim.SetBool("IsWalking", Mathf.Abs(rb.linearVelocity.x) > 0.1f && isGrounded);
-        anim.SetBool("IsFalling", rb.linearVelocity.y <= -0.01f && !isGrounded);
-        anim.SetBool("IsGrounded", isGrounded);
+        anim.SetBool("IsWalking", Mathf.Abs(rb.linearVelocity.x) > 0.1f && IsGrounded);
+        anim.SetBool("IsFalling", rb.linearVelocity.y <= -0.01f && !IsGrounded && CanWallJump);
+        anim.SetBool("IsGrounded", IsGrounded);
         anim.SetBool("IsStunned", isStunned);
-        anim.SetBool("IsJumping", rb.linearVelocity.y >= 0.01f && !isGrounded);
-        anim.SetBool("IsStickingToWall", canWallJump);
+        anim.SetBool("IsJumping", rb.linearVelocity.y >= 0.01f && !IsGrounded);
+        anim.SetBool("IsStickingToWall", CanWallJump);
     }
     
     private void OnMove(InputValue value)
@@ -229,7 +236,7 @@ public class PlayerController : MonoBehaviour
     private void Flip()
     {
         if (GameManager.instance.gameMangerState is not GameManager.GameState.Playing) return;
-        if (isGrounded && particlesCanBeSpawned) flipParticles.Play();
+        if (IsGrounded && particlesCanBeSpawned) flipParticles.Play();
         Vector3 scale = transform.localScale;
         scale.x *= -1;
         transform.localScale = scale;
@@ -240,7 +247,7 @@ public class PlayerController : MonoBehaviour
     {
         if (jumpBufferTimer <= 0f) return;
 
-        if (canWallJump)
+        if (CanWallJump)
         {
             WallJump();
         }
@@ -413,14 +420,30 @@ public class PlayerController : MonoBehaviour
         currentBuff = null;
     }
 
+    private void HandleFastFallInput()
+    {
+        if (Move.y <= -0.5f && Mathf.Abs(Move.x) <= 0.3 && !isFastFalling)
+        {
+            fastFallTimer = 0.05f;
+            isFastFalling = true;
+        }
+
+        if (isFastFalling && Move.y > -0.5f) isFastFalling = false;
+        
+        if (fastFallTimer > 0f && isFastFalling) HandleFastFall();
+    }
+    
+    private void HandleFastFall()
+    {
+        if (isStunned || isTonguePulled || IsGrounded) return;
+        if (rb.linearVelocity.y < -1.5) rb.linearVelocity = new Vector2(rb.linearVelocity.x, -fastFallSpeed);
+    }
+    
     public void AssignStunBar(UIFollowPlayer bar)
     {
         stunImage = bar;
     
-        if (stunImage != null)
-        {
-            stunFillImage = stunImage.FillImage;
-        }
+        if (stunImage != null) stunFillImage = stunImage.FillImage;
     }
     
     public void SetTonguePulled(bool pulled)
