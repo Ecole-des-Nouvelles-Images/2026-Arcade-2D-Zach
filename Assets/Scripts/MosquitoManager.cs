@@ -72,6 +72,20 @@ public class MosquitoManager : MonoBehaviour
         _splineAnimate.Play();
     }
 
+    public void SetGrabbed(bool grabbed)
+    {
+        if (grabbed)
+        {
+            _splineAnimate.Pause();
+            _mosquitoSequence.Pause();
+        }
+        else
+        {
+            if (!_restingState)
+                _splineAnimate.Play();
+        }
+    }
+    
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("MosquitoRestingPoint") && !_restingState && _spriteRenderer.sortingLayerName == "Gameplay")
