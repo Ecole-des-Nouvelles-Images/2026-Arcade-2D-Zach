@@ -39,6 +39,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private LayerMask wallLayer;
     [SerializeField] private float wallCheckRadius;
     [SerializeField] private Transform wallCheckPoint;
+    [SerializeField] private float wallCheckCooldown;
     
     [Space(30)] [Header("Particles parameters")]
     [SerializeField] private ParticleSystem flipParticles;
@@ -69,7 +70,7 @@ public class PlayerController : MonoBehaviour
     private float wallStickTimer;
     private float stunCharge;
     private float stunRemaining;
-    private float hitTimer = 0.5f;
+    private float hitTimer = 0.3f;
     private Coroutine hitCoroutine;
     private float buffDebuffTimer;
     private string currentBuff;
@@ -91,10 +92,12 @@ public class PlayerController : MonoBehaviour
     { 
         get
         {
-            foreach (Transform point in groundCheckPoints)
             {
-                if (Physics2D.OverlapCircle(point.position, groundCheckRadius, groundLayer))
-                    return true;
+                foreach (Transform point in groundCheckPoints)
+                {
+                    if (Physics2D.OverlapCircle(point.position, groundCheckRadius, groundLayer) && !anim.GetBool("IsStickingToWall"))
+                        return true;
+                }
             }
             return false;
         }
@@ -123,6 +126,8 @@ public class PlayerController : MonoBehaviour
     
     private void Update()
     {
+        if (anim.GetBool("IsStickingToWall") && wallCheckCooldown <= 0) wallCheckCooldown = 0.5f;
+        if (wallCheckCooldown > 0 && anim.GetBool("IsStickingToWall")) wallCheckCooldown -= Time.deltaTime;
         if (IsGrounded && rb.linearVelocity.y <= 0.01f) coyoteTimer = coyoteTime;
         else coyoteTimer -= Time.deltaTime;
         jumpBufferTimer -= Time.deltaTime;
@@ -443,7 +448,10 @@ public class PlayerController : MonoBehaviour
     {
         stunImage = bar;
     
-        if (stunImage != null) stunFillImage = stunImage.FillImage;
+        if (stunImage != null)
+        {
+            stunFillImage = stunImage.FillImage;
+        }
     }
     
     public void SetTonguePulled(bool pulled)

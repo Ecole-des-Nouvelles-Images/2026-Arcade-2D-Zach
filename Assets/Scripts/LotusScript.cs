@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 public class LotusScript : MonoBehaviour
@@ -16,21 +15,31 @@ public class LotusScript : MonoBehaviour
         particles = GetComponentInChildren<ParticleSystem>();
     }
 
+    private Animator anim;
+    private CircleCollider2D circleCollider;
+    
     private void Start()
     {
+        anim = GetComponent<Animator>();
+        circleCollider = GetComponent<CircleCollider2D>();    
         transform.localScale = originalScale;
         retractTimer = retractTime;
     }
     private void Update()
     {
-        if (isUsed && retractTimer > 0)
+        if (retractTimer > 0) retractTimer -= Time.deltaTime;
+
+        if (hasBeenUsed && retractTimer > 0)
         {
-            retractTimer -= Time.deltaTime;
+            anim.SetBool("HasBeenUsed", true);
+            circleCollider.enabled = false;
             transform.localScale = scaleToSwitchTo;
         }
-        if (isUsed && retractTimer <= 0)
+        if (hasBeenUsed && retractTimer <= 0)
         {
-            isUsed = false;
+            circleCollider.enabled = true;
+            anim.SetBool("HasBeenUsed", false);
+            hasBeenUsed = false;
             retractTimer = retractTime;
             transform.localScale = originalScale;
         }
