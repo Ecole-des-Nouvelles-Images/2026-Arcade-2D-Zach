@@ -1,24 +1,44 @@
+using System.Collections.Generic;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
 
 public class CharacterSelectManager : MonoBehaviour
 {
+    [Header("Character Information")]
     public GameObject menuPlayerPrefab;
     public CharacterData[] characters;
+    
+    [Header("Scene To Load")]
     public string sceneToLoad;
-
+    
     public GameObject charactersPanel;
     public GameObject confirmPanel;
 
+    [Header("Player One")]
     public GameObject playerOneTurn;
     public GameObject playerOneWait;
+    public GameObject playerOneReady;
     
+    [Header("Player Two")]
     public GameObject playerTwoTurn;
     public GameObject playerTwoWait;
+    public GameObject playerTwoReady;
+
+    [SerializeField] private Selectable defaultSelected;
+    
+    [Header("Timer Before Start Infos")]
+    [SerializeField] private float timerBeforeStart;
+    [SerializeField] private TMP_Text textTimerBeforeStart;
+    [SerializeField] private GameObject panelTimerBeforeStart;
+    private bool TimerOn;
+    public List<PlayerInput> pi;
+    [SerializeField] private GameObject invisiblePanel;
+    [SerializeField] private Button[] buttons;
     
     [SerializeField] private TMP_Text[] nameText = new TMP_Text[2];
     [SerializeField] private Image[] profileImage = new Image[2];
@@ -26,33 +46,41 @@ public class CharacterSelectManager : MonoBehaviour
     // stores the selected characters and input devices for both players. static so the data persists when changing scenes 🚀🚀🚀🚀🚀
     public static CharacterData[] Picked = new CharacterData[2];
     public static InputDevice[] Devices = new InputDevice[2];
+    private float currentTimer;
 
     private readonly int[] index = { -1, -1 };
     private readonly bool[] locked = new bool[2];
 
     public int ActivePlayer => !locked[0] ? 0 : 1; // returns the first player who hasn't confirmed their selection 🚀🚀🚀🚀🚀
-    public int GetSelection(int player) => index[player]; // returns the currently selected character index for a player 🚀🚀🚀🚀🚀
+    public int GetSelection(int player) => index[player]; // returns the currently selected character index for a player 🚀🚀🚀🚀
 
     private void Start()
     {
-        // reset stored selections and input devices when entering the menu 🚀🚀🚀🚀🚀
+        // reset stored selections and input devices when entering the menu 🚀🚀🚀🚀🚀🚀🚀🚀
         Devices = new InputDevice[2];
         Picked = new CharacterData[2];
 
         int i = 0;
-        foreach (Gamepad g in Gamepad.all) // automatically assign available gamepads to the first two players 🚀🚀🚀🚀🚀
+        foreach (Gamepad g in Gamepad.all) // automatically assign available gamepads to the first two players 🚀🚀🚀🚀🚀🚀
         {
             if (i >= 2) break;
             PlayerInput.Instantiate(menuPlayerPrefab, i++, "Gamepad", -1, g);
         }
 
-        if (i < 2 && Keyboard.current != null) // if fewer than two gamepads are connected, use the keyboard for another player 🚀🚀🚀🚀🚀
+        if (i < 2 && Keyboard.current != null) // if fewer than two gamepads are connected, use the keyboard for another player 🚀🚀
             PlayerInput.Instantiate(menuPlayerPrefab, i, "Keyboard&Mouse", -1, Keyboard.current);
+
+        foreach (PlayerInput input in PlayerInput.all)
+        {
+            pi.Add(input);
+        }
+        // set up timer
+        currentTimer = timerBeforeStart;
     }
     
     private void Update()
     {
-        Debug.Log(ActivePlayer);
+        //Debug.Log(ActivePlayer);
         if (ActivePlayer == 0)
         {
             playerOneTurn.SetActive(true);
@@ -70,23 +98,45 @@ public class CharacterSelectManager : MonoBehaviour
         
         if (GetSelection(ActivePlayer) < 0) return;
         UpdateProfile(ActivePlayer, characters[GetSelection(ActivePlayer)]);
+
+        if(TimerOn)
+        {
+            if (currentTimer > 0)
+            {
+                currentTimer -= Time.deltaTime;
+                textTimerBeforeStart.text = currentTimer.ToString("F0");
+                Debug.Log("timerBeforeStart: " + currentTimer.ToString("F"));
+            }
+        }
+        if (currentTimer <= 0)
+        {
+            SceneManager.LoadScene(sceneToLoad);
+            TimerOn = false;
+        }
     }
 
-    // selects a character for whichever player is currently active 🚀🚀🚀🚀🚀
+    // selects a character for whichever player is currently active 🚀🚀🚀🚀🚀🚀
     public void SelectCurrent(int character)
     {
         Select(ActivePlayer, character);
-        Debug.Log("CharacterSelectManager.SelectCurrent: " + character);
+        //Debug.Log("CharacterSelectManager.SelectCurrent: " + character);
     }
 
-    // confirms the selection of whichever player is currently active 🚀🚀🚀🚀🚀
+    // confirms the selection of whichever player is currently active 🚀🚀🚀🚀
     public void ConfirmCurrent() => Confirm(ActivePlayer);
 
     public void CancelCurrent()
     {
-        if (locked[1]) Cancel(1);
-        else if (locked[0]) Cancel(0); // prioritizes cancelling the second player's confirmation. if they aren't locked, allows the first player to cancel instead 🚀🚀🚀🚀🚀
+        Debug.Log("Cancel Current");
+        foreach (Button button in buttons)
+            button.interactable = true;
+        EventSystem.current.SetSelectedGameObject(null);
+        EventSystem.current.SetSelectedGameObject(defaultSelected.gameObject);
+        invisiblePanel.SetActive(false);
+        Cancel(1);
+        Cancel(0); // prioritizes cancelling the second player's confirmation. if they aren't locked, allows the first player to cancel instead 🚀🚀🚀🚀🚀
         confirmPanel.SetActive(false);
+        panelTimerBeforeStart.SetActive(false);
         charactersPanel.SetActive(true);
     }
 
@@ -101,13 +151,35 @@ public class CharacterSelectManager : MonoBehaviour
 
     public void Confirm(int player)
     {
-        // a player cannot confirm without selecting a character or if both players have selected the same character 🚀🚀🚀🚀🚀
+        // a player cannot confirm without selecting a character or if both players have selected the same character 🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀
         locked[player] = true;
-
+        
+        if(locked[0])
+        {
+            playerOneReady.SetActive(true);
+            
+            //pi[0].actions.Disable();
+        }
+        if(locked[1])
+        {
+            playerTwoReady.SetActive(true);
+            
+            //pi[1].actions.RemoveAction("Navigate");
+        }
+        // start the game once both players have confirmed 🚀🚀🚀🚀🚀🚀
         if (locked[0] && locked[1])
         {
-            
-        } // start the game once both players have confirmed 🚀🚀🚀🚀🚀
+            panelTimerBeforeStart.SetActive(true);
+            foreach (Button button in buttons)
+                button.interactable = false;
+            invisiblePanel.SetActive(true);
+            TimerOn = true;
+        } 
+        else if (!(locked[0] && locked[1]))
+        {
+            TimerOn = false;
+        }
+        
         confirmPanel.SetActive(false);
         charactersPanel.SetActive(true);
     }
@@ -115,32 +187,39 @@ public class CharacterSelectManager : MonoBehaviour
 
     public void Cancel(int player)
     {
+        locked[player] = false;
         confirmPanel.SetActive(false);
         charactersPanel.SetActive(true);
+        playerOneReady.SetActive(false);
+        playerTwoReady.SetActive(false);
         //locked[player] = false; // unlocks player's selection so they can choose another character 🚀🚀🚀🚀🚀
     } 
 
     private void StartGame()
     {
-        foreach (PlayerInput input in PlayerInput.all) // save the input device assigned to each player before changing scenes 🚀🚀🚀🚀🚀
+        foreach (PlayerInput input in PlayerInput.all) // save the input device assigned to each player before changing scenes 🚀🚀🚀🚀🚀🚀
             if (input.playerIndex >= 0 && input.playerIndex < 2)
                 Devices[input.playerIndex] = input.devices.Count > 0 ? input.devices[0] : null;
 
         for (int i = 0; i < 2; i++) 
-            Picked[i] = characters[index[i]]; // store the selected CharacterData (character prefab) for each player 🚀🚀🚀🚀🚀
-
-        
-        SceneManager.LoadScene(sceneToLoad);
+            Picked[i] = characters[index[i]]; // store the selected CharacterData (character prefab) for each player 🚀🚀🚀
     }
+    
     public void UpdateProfile(int activeplayer, CharacterData character)
     {
-        /*if (character == null)
-        {
-            nameText[activeplayer].text = "Choisissez un personnage";
-            profileImage[activeplayer].sprite = null;
-            return;
-        }*/
         nameText[activeplayer].text = character.characterName;
         profileImage[activeplayer].sprite = character.characterPortrait;
+    }
+
+    public void InvisibleButton()
+    {
+        // cancel timer 
+        if (TimerOn)
+        {
+            Debug.Log("Cancel");
+            CancelCurrent();
+            currentTimer = timerBeforeStart;
+            TimerOn = false;
+        }
     }
 }
