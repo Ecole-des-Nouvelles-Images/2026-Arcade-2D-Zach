@@ -38,6 +38,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private LayerMask wallLayer;
     [SerializeField] private float wallCheckRadius;
     [SerializeField] private Transform wallCheckPoint;
+    [SerializeField] private float wallCheckCooldown;
     
     [Space(30)] [Header("Particles parameters")]
     [SerializeField] private ParticleSystem flipParticles;
@@ -87,13 +88,17 @@ public class PlayerController : MonoBehaviour
     
     private bool isGrounded
     { 
+        
         get
         {
-            foreach (Transform point in groundCheckPoints)
             {
-                if (Physics2D.OverlapCircle(point.position, groundCheckRadius, groundLayer))
-                    return true;
+                foreach (Transform point in groundCheckPoints)
+                {
+                    if (Physics2D.OverlapCircle(point.position, groundCheckRadius, groundLayer) && !anim.GetBool("IsStickingToWall"))
+                        return true;
+                }
             }
+
             return false;
         }
     }
@@ -121,10 +126,11 @@ public class PlayerController : MonoBehaviour
     
     private void Update()
     {
+        if (anim.GetBool("IsStickingToWall") && wallCheckCooldown <= 0) wallCheckCooldown = 0.5f;
+        if (wallCheckCooldown > 0 && anim.GetBool("IsStickingToWall")) wallCheckCooldown -= Time.deltaTime;
         if (isGrounded && rb.linearVelocity.y <= 0.01f) coyoteTimer = coyoteTime;
         else coyoteTimer -= Time.deltaTime;
         jumpBufferTimer -= Time.deltaTime;
-
         UpdateStun();
         UpdateStunUI();
 
@@ -204,7 +210,7 @@ public class PlayerController : MonoBehaviour
     {
         anim.SetFloat("Speed", Mathf.Clamp01(Mathf.Abs(rb.linearVelocity.x) / moveSpeed));
         anim.SetBool("IsWalking", Mathf.Abs(rb.linearVelocity.x) > 0.1f && isGrounded);
-        anim.SetBool("IsFalling", rb.linearVelocity.y <= -0.01f && !isGrounded);
+        anim.SetBool("IsFalling", rb.linearVelocity.y <= -0.01f && !isGrounded && wallCheckCooldown <= 0);
         anim.SetBool("IsGrounded", isGrounded);
         anim.SetBool("IsStunned", isStunned);
         anim.SetBool("IsJumping", rb.linearVelocity.y >= 0.01f && !isGrounded);
