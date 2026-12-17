@@ -58,6 +58,7 @@ public class MosquitoScript : MonoBehaviour
         {
             if (hasBeenTaken) return;
             hasBeenTaken = true;
+
             player.ApplyBuffs(effectType);
             Destroy(gameObject);
         }

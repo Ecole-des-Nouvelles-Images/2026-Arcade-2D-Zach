@@ -24,7 +24,8 @@ public class MosquitoManager : MonoBehaviour
     [SerializeField] private SplineContainer _currentSpline;
     [SerializeField] private float _restingCooldown;
     [SerializeField] private float _restingTime;
-
+    private Rigidbody2D rb;
+    private bool isGrabbed = false;
     void Awake()
     {
         transform.localScale = _spawnScale;
@@ -33,6 +34,7 @@ public class MosquitoManager : MonoBehaviour
         _spriteRenderer.sortingLayerName = "Background";
         _mosquitoSequence = DOTween.Sequence();
         _splineAnimate = GetComponent<SplineAnimate>();
+        rb = GetComponent<Rigidbody2D>();
     }
 
     private void Start()
@@ -71,7 +73,7 @@ public class MosquitoManager : MonoBehaviour
         _splineAnimate.Container = spline;
         _splineAnimate.Play();
     }
-
+    
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("MosquitoRestingPoint") && !_restingState && _spriteRenderer.sortingLayerName == "Gameplay")
