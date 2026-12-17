@@ -26,6 +26,8 @@ public class PlayerController : MonoBehaviour
     [Range(0, 1)][SerializeField] private float waterSpeedPenalty;
     [SerializeField] private float wetTime;
     [SerializeField] private SpriteRenderer[] srs;
+    private BoxCollider2D boxCollider2D;
+    private SpriteRenderer spriteRenderer;
     
     [Space(30)] [Header("Ground check parameters")]
     [SerializeField] private LayerMask groundLayer;
@@ -107,6 +109,8 @@ public class PlayerController : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
         playerInput = GetComponent<PlayerInput>();
+        boxCollider2D = GetComponent<BoxCollider2D>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
     private void Start()
