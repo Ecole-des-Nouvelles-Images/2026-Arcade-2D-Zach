@@ -266,6 +266,10 @@ MonoBehaviour:
   target: {fileID: 0}
   worldOffset: {x: -5, y: 2.5, z: 0}
   fillImage: {fileID: 4993990400279857902}
+  renders:
+  - {fileID: 6184544650277730373}
+  - {fileID: 3888592397759854339}
+  - {fileID: 1725344046104506939}
 --- !u!1 &6184544650277730373
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,4 +1,5 @@
 
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -18,25 +19,36 @@ public class TongueController : MonoBehaviour
     [SerializeField] private LayerMask tongueHitLayers;
     [SerializeField] private LayerMask lotusHitLayer;
     [SerializeField] private float stickTimeLimit;
-    [SerializeField] private bool canStickToWalls = true;
+    [SerializeField] private float minimumPlayerGrabTime = 0.15f;
+    public bool canStickToWalls = false;
+    [SerializeField] private float forcedPullTime;
+    [SerializeField] private float forcedPullSpeed;
+    [SerializeField] private ParticleSystem hitParticlesPrefab;
 
-    [Header("Grappling parameters")]
+    [Space(30)] [Header("Grappling parameters")]
     [SerializeField] private float grappleDistance;
     [SerializeField] private float grappleFrequency;
     [SerializeField] private float grappleDamping;
     [SerializeField] private float lotusGrappleFrequencyBonus;
     [SerializeField] private float mosquitoPullDistance;
 
-    [Header("Arrow parameters")]
+    [Space(30)] [Header("Arrow parameters")]
     [SerializeField] private Transform aimArrow;
     [SerializeField] private SpriteRenderer aimArrowRenderer;
     [SerializeField] private float arrowRadius;
+    
+    [Space(30)] [Header("Head parameters")]
+    [SerializeField] private Transform frogHead;
+    [SerializeField] private SpriteRenderer frogHeadRenderer;
+    [SerializeField] private Animator frogHeadAnimator;
+    [SerializeField, Range(0f, 180f)] private float maxHeadAngle;
 
     private float desiredGrappleFrequency;
     private SpringJoint2D grappleJoint;
     private SpringJoint2D victimJoint;
     private PlayerController grabbedPlayer;
-    private MosquitoBetaImplementation grabbedMosquito;
+    private PlayerController parentPlayer;
+    private MosquitoScript grabbedMosquito;
     private FlyScript grabbedFly;
     private GameObject grabbedLotus;
     private PlayerInput playerInput;
@@ -46,7 +58,9 @@ public class TongueController : MonoBehaviour
     private float stickTimer;
     private bool isGrabbingMosquito;
     private bool isGrabbingFly;
-
+    private float playerGrabTimer;
+    private float forcedPullTimer;
+    private bool hasInstantiatedParticles = false;
     public bool IsGrappling => grappleJoint != null;
 
     private enum TongueState
@@ -81,6 +95,7 @@ public class TongueController : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         playerInput = GetComponent<PlayerInput>();
+        parentPlayer = GetComponent<PlayerController>();
 
         tongueAction = playerInput.actions["Tongue"];
         aimAction = playerInput.actions["Move"];
@@ -99,15 +114,9 @@ public class TongueController : MonoBehaviour
     {
         if (isPressed)
         {
-            if (tongueState != TongueState.Idle)
-                return;
-
-            tongueDirection = aimInput.magnitude >= aimDeadzone
-                ? aimInput.normalized
-                : (transform.lossyScale.x < 0f ? Vector2.left : Vector2.right);
-
+            if (tongueState != TongueState.Idle || parentPlayer.isStunned) return;
+            tongueDirection = aimInput.magnitude >= aimDeadzone ? aimInput.normalized : lastAimDirection;
             tongueEndPosition = (Vector2)tongueOrigin.position + tongueDirection * tongueStartOffset;
-
             tongueRenderer.enabled = true;
             tongueState = TongueState.Extending;
         }
@@ -122,11 +131,11 @@ public class TongueController : MonoBehaviour
     {
         if (tongueState == TongueState.Attached && (isGrabbingMosquito || isGrabbingFly) && attachedTransform == null)
             StartRetracting();
-        if (tongueState == TongueState.Attached && grabbedPlayer != null && Vector2.Distance(rb.position, grabbedPlayer.transform.position) <= playerPullInDistance)
+        if (tongueState == TongueState.Attached && grabbedPlayer != null && playerGrabTimer <= 0f && Vector2.Distance(rb.position, grabbedPlayer.transform.position) <= playerPullInDistance)
             StartRetracting();
         else if (tongueState == TongueState.Attached && grabbedLotus != null && Vector2.Distance(rb.position, grabbedLotus.transform.position) <= lotusPullInDistance)
             StartRetracting();
-
+        
         if (tongueState == TongueState.Attached && stickTimer > 0)
             stickTimer -= Time.deltaTime;
 
@@ -149,14 +158,52 @@ public class TongueController : MonoBehaviour
         }
 
         Vector2 aim = aimAction.ReadValue<Vector2>();
-
         if (aim.magnitude >= aimDeadzone) lastAimDirection = aim.normalized;
 
-        if (aimArrow != null)
+        if (playerGrabTimer > 0f) playerGrabTimer -= Time.deltaTime;
+        
+        if (GameManager.instance.gameMangerState is GameManager.GameState.Playing)
         {
-            aimArrow.position = (Vector2)transform.position + lastAimDirection * arrowRadius;
-            aimArrow.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(lastAimDirection.y, lastAimDirection.x) * Mathf.Rad2Deg);
-            aimArrowRenderer.flipX = transform.lossyScale.x < 0f;
+            if (aimArrow != null)
+            {
+                aimArrow.position = (Vector2)transform.position + lastAimDirection * arrowRadius;
+                aimArrow.rotation = Quaternion.Euler(0f, 0f,
+                    Mathf.Atan2(lastAimDirection.y, lastAimDirection.x) * Mathf.Rad2Deg);
+                aimArrowRenderer.flipX = transform.lossyScale.x < 0f;
+            }
+
+            if (frogHead != null)
+            {
+                bool isParentFlipped = transform.lossyScale.x < 0f;
+                Vector2 localAim = isParentFlipped
+                    ? new Vector2(-lastAimDirection.x, lastAimDirection.y)
+                    : lastAimDirection;
+                float localAngle = Mathf.Atan2(localAim.y, localAim.x) * Mathf.Rad2Deg;
+                float clampedAngle = Mathf.Clamp(localAngle, -maxHeadAngle, maxHeadAngle);
+                frogHead.localRotation = Quaternion.Euler(0f, 0f, clampedAngle);
+                frogHead.localScale = Vector3.one;
+            }
+
+            if (frogHeadAnimator != null)
+            {
+                bool isTongueActive = tongueState != TongueState.Idle;
+                frogHeadAnimator.SetBool("HasMouthOpen", isTongueActive);
+            }
+        }
+        
+        if ((isGrabbingMosquito || isGrabbingFly) && attachedTransform != null)
+        {
+            forcedPullTimer -= Time.deltaTime;
+
+            if (forcedPullTimer <= 0f)
+            {
+                Rigidbody2D targetRb = isGrabbingMosquito
+                    ? grabbedMosquito.GetComponent<Rigidbody2D>()
+                    : grabbedFly.GetComponent<Rigidbody2D>();
+
+                if (targetRb != null)
+                    targetRb.position = Vector2.MoveTowards( targetRb.position, tongueOrigin.position, forcedPullSpeed * Time.deltaTime);
+            }
         }
     }
 
@@ -165,7 +212,7 @@ public class TongueController : MonoBehaviour
         float remainingRange = tongueRange - Vector2.Distance(tongueOrigin.position, tongueEndPosition);
 
         float stepDistance = Mathf.Min(extensionSpeed * Time.deltaTime, remainingRange);
-
+        
         if (stepDistance <= 0f)
         {
             StartRetracting();
@@ -179,8 +226,8 @@ public class TongueController : MonoBehaviour
         if (hit.collider != null)
         {
             PlayerController targetPlayer = hit.collider.GetComponentInParent<PlayerController>();
-            MosquitoBetaImplementation targetMosquito = hit.collider.GetComponentInParent<MosquitoBetaImplementation>();
-            FlyScript targetFly =  hit.collider.GetComponentInParent<FlyScript>();
+            MosquitoScript targetMosquito = hit.collider.GetComponentInParent<MosquitoScript>();
+            FlyScript targetFly = hit.collider.GetComponentInParent<FlyScript>();
             bool isLotus = hit.collider.CompareTag("Lotus");
 
             if (!canStickToWalls && !isLotus && targetPlayer == null && targetMosquito == null && targetFly == null)
@@ -192,18 +239,21 @@ public class TongueController : MonoBehaviour
             if (isLotus)
             {
                 var lotusScript = hit.collider.GetComponent<LotusScript>();
-                lotusScript.hasBeenUsed = true;
+                lotusScript.isUsed = true;
             }
 
             desiredGrappleFrequency = isLotus ? grappleFrequency + lotusGrappleFrequencyBonus : grappleFrequency;
             tongueEndPosition = hit.point;
             attachedTransform = hit.collider.transform;
-            attachedLocalPoint = attachedTransform.InverseTransformPoint(hit.point);
+            attachedLocalPoint = targetMosquito != null || targetFly != null
+                ? attachedTransform.InverseTransformPoint(hit.transform.position)
+                : attachedTransform.InverseTransformPoint(hit.point);
+            var instantiatedParticle = Instantiate(hitParticlesPrefab, hit.point, Quaternion.identity);
+            StartCoroutine(CleanupParticles(instantiatedParticle));
 
             if (targetPlayer != null && targetPlayer != GetComponent<PlayerController>())
             {
                 Rigidbody2D victimRb = targetPlayer.GetComponent<Rigidbody2D>();
-
                 if (victimRb != null)
                 {
                     if (targetPlayer.isInvincible)
@@ -211,7 +261,7 @@ public class TongueController : MonoBehaviour
                         StartRetracting();
                         return;
                     }
-
+                    playerGrabTimer = minimumPlayerGrabTime;
                     CreateVictimJoint(victimRb, hit.point, grappleDistance);
                     grabbedPlayer = targetPlayer;
                     grabbedPlayer.SetTonguePulled(true);
@@ -223,7 +273,8 @@ public class TongueController : MonoBehaviour
 
                 if (victimRb != null)
                 {
-                    CreateVictimJoint(victimRb, hit.point, mosquitoPullDistance);
+                    forcedPullTimer = forcedPullTime;
+                    CreateVictimJoint(victimRb, targetMosquito.transform.position, mosquitoPullDistance);
                     grabbedMosquito = targetMosquito;
                     grabbedMosquito.isTonguePulled = true;
                     isGrabbingMosquito = true;
@@ -235,6 +286,9 @@ public class TongueController : MonoBehaviour
 
                 if (victimRb != null)
                 {
+                    if (targetFly.TryGetComponent(out FlyManager flyManager))
+                        flyManager.SetGrabbed(true);
+                    forcedPullTimer = forcedPullTime;
                     CreateVictimJoint(victimRb, hit.point, mosquitoPullDistance);
                     grabbedFly = targetFly;
                     grabbedFly.isTonguePulled = true;
@@ -322,6 +376,9 @@ public class TongueController : MonoBehaviour
 
         if (grabbedFly != null)
         {
+            if (grabbedFly.TryGetComponent(out FlyManager flyManager))
+                flyManager.SetGrabbed(false);
+
             grabbedFly.isTonguePulled = false;
             grabbedFly = null;
         }
@@ -329,8 +386,9 @@ public class TongueController : MonoBehaviour
         isGrabbingMosquito = false;
         isGrabbingFly = false;
         grabbedLotus = null;
-
+        forcedPullTimer = forcedPullTime;
         attachedTransform = null;
+        hasInstantiatedParticles = false;
         tongueState = TongueState.Retracting;
     }
 
@@ -379,6 +437,12 @@ public class TongueController : MonoBehaviour
         {
             grabbedLotus = hit.collider.gameObject;
         }
+    }
+
+    private IEnumerator CleanupParticles(ParticleSystem particles)
+    {
+        yield return new WaitForSeconds(particles.main.duration);
+        Destroy(particles.gameObject);
     }
 
     private void OnTonguePressed(InputAction.CallbackContext ctx)

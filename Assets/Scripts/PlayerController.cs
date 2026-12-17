@@ -2,6 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+[SelectionBase]
 
 public class PlayerController : MonoBehaviour
 {
@@ -14,6 +15,8 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float maxSpeedX;
     [SerializeField] private float maxSpeedY;
     [SerializeField] private float wallStickTime;
+    [SerializeField] private float jumpCutMultiplier;
+    [SerializeField] private float jumpCutGravityMultiplier = 2f;
     
     [Space(30)] [Header("Miscellaneous parameters")]
     [SerializeField] private float gravity;
@@ -23,6 +26,8 @@ public class PlayerController : MonoBehaviour
     [Range(0, 1)][SerializeField] private float waterSpeedPenalty;
     [SerializeField] private float wetTime;
     [SerializeField] private SpriteRenderer[] srs;
+    private BoxCollider2D boxCollider2D;
+    private SpriteRenderer spriteRenderer;
     
     [Space(30)] [Header("Ground check parameters")]
     [SerializeField] private LayerMask groundLayer;
@@ -42,7 +47,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private ParticleSystem jumpParticles;
     [SerializeField] private ParticleSystem landingParticles;
     [SerializeField] private ParticleSystem stunParticles;
-    
+    [SerializeField] private ParticleSystem[] effectParticles;
 
     [Space(30)] [Header("Mosquito Settings")] 
     [SerializeField] private float buffDebuffTime;
@@ -54,7 +59,7 @@ public class PlayerController : MonoBehaviour
     
     private int playerIndex;
     private PlayerInput playerInput;
-    private Vector2 Move;
+    public Vector2 Move { get; private set; }
     private int facingDirection = 1;
     public bool isStunned;
     private float coyoteTimer;
@@ -75,8 +80,9 @@ public class PlayerController : MonoBehaviour
     private UIFollowPlayer stunImage;
     private Image stunFillImage;
     public bool hasBeenHit;
+    private bool isJumpHeld;
     
-    private Rigidbody2D rb;
+    public Rigidbody2D rb { get; private set; }
     private Animator anim;
     
     private bool isGrounded
@@ -103,6 +109,8 @@ public class PlayerController : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
         playerInput = GetComponent<PlayerInput>();
+        boxCollider2D = GetComponent<BoxCollider2D>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
     private void Start()
@@ -156,6 +164,8 @@ public class PlayerController : MonoBehaviour
         float newXVelocity = Mathf.MoveTowards(rb.linearVelocity.x, Move.x * currentSpeed, desiredAcceleration * Time.fixedDeltaTime);
         rb.linearVelocity = new Vector2(newXVelocity, rb.linearVelocity.y);
         HandleJump();
+        if (!isJumpHeld && rb.linearVelocity.y > 0f)
+            rb.AddForce(Vector2.down * gravity * (jumpCutGravityMultiplier - 1f));
     }
 
     private void LimitSpeed()
@@ -208,12 +218,17 @@ public class PlayerController : MonoBehaviour
 
     private void OnJump(InputValue value)
     {
-        if (!value.isPressed || isStunned) return;
-        jumpBufferTimer = jumpBufferTime;
+        if (isStunned) return;
+
+        isJumpHeld = value.isPressed;
+
+        if (value.isPressed)
+            jumpBufferTimer = jumpBufferTime;
     }
     
     private void Flip()
     {
+        if (GameManager.instance.gameMangerState is not GameManager.GameState.Playing) return;
         if (isGrounded && particlesCanBeSpawned) flipParticles.Play();
         Vector3 scale = transform.localScale;
         scale.x *= -1;
@@ -328,7 +343,7 @@ public class PlayerController : MonoBehaviour
         hitCoroutine = null;
     }
 
-    public void ApplyBuffs(MosquitoBetaImplementation.EffectType effect)
+    public void ApplyBuffs(MosquitoScript.EffectType effect)
     {
         if (isBuffed) return;
         isBuffed = true;
@@ -336,19 +351,31 @@ public class PlayerController : MonoBehaviour
 
         switch (effect)
         {
-            case MosquitoBetaImplementation.EffectType.Invincibility:
+            case MosquitoScript.EffectType.Invincibility:
                 isInvincible = true;
                 currentBuff = "invincibility";
+                effectParticles[0].Play();
+                foreach (SpriteRenderer sr in srs) sr.material.color = Color.yellow;
                 break;
 
-            case MosquitoBetaImplementation.EffectType.Jump:
+            case MosquitoScript.EffectType.Jump:
                 jumpForce += jumpBoostValue;
                 currentBuff = "jumpboost";
+                effectParticles[1].Play();
+                foreach (SpriteRenderer sr in srs) sr.material.color = Color.lightGreen;
                 break;
 
-            case MosquitoBetaImplementation.EffectType.Poison:
+            case MosquitoScript.EffectType.Poison:
                 moveSpeed -= poisonSlowValue;
                 currentBuff = "poison";
+                effectParticles[2].Play();
+                foreach (SpriteRenderer sr in srs) sr.material.color = Color.mediumPurple;
+                break;
+            case MosquitoScript.EffectType.Sticky:
+                TongueController.canStickToWalls = true;
+                currentBuff = "sticky";
+                effectParticles[3].Play();
+                foreach (SpriteRenderer sr in srs) sr.material.color = Color.darkGreen;
                 break;
         }
     }
@@ -363,17 +390,25 @@ public class PlayerController : MonoBehaviour
         {
             case "invincibility":
                 isInvincible = false;
+                effectParticles[0].Stop();
                 break;
 
             case "jumpboost":
                 jumpForce -= jumpBoostValue;
+                effectParticles[1].Stop();
                 break;
 
             case "poison":
                 moveSpeed += poisonSlowValue;
+                effectParticles[2].Stop();
+                break;
+            case "sticky":
+                TongueController.canStickToWalls = false;
+                effectParticles[3].Stop();
                 break;
         }
 
+        foreach (SpriteRenderer sr in srs) sr.material.color = Color.white;
         isBuffed = false;
         currentBuff = null;
     }
@@ -391,9 +426,5 @@ public class PlayerController : MonoBehaviour
     public void SetTonguePulled(bool pulled)
     {
         isTonguePulled = pulled;
-    }
-    private void OnPause(InputValue value)
-    {
-        PauseMenuController.instance.AttemptPause();
     }
 }

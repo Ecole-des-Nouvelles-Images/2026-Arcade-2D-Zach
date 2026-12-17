@@ -7,6 +7,8 @@ TagManager:
   - Ground
   - Lotus
   - P2Image
+  - FlyRestingPoint
+  - MosquitoRestingPoint
   layers:
   - Default
   - TransparentFX
@@ -19,7 +21,7 @@ TagManager:
   - Lotus
   - Mosquito
   - Fly
-  - 
+  - Root
   - 
   - 
   - 
@@ -43,6 +45,18 @@ TagManager:
   m_SortingLayers:
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: Background
+    uniqueID: 1294123879
+    locked: 0
+  - name: Terrain Background
+    uniqueID: 68305791
+    locked: 0
+  - name: Gameplay
+    uniqueID: 2417470517
+    locked: 0
+  - name: Foreground
+    uniqueID: 1289225539
     locked: 0
   m_RenderingLayers:
   - Default
