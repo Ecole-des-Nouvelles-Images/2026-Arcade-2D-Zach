@@ -2039,7 +2039,8 @@ MonoBehaviour:
   timerBeforeStart: 7
   textTimerBeforeStart: {fileID: 57205056}
   panelTimerBeforeStart: {fileID: 236799519}
-  pi: []
+  playerInputTaGrandMere: []
+  players: []
   invisiblePanel: {fileID: 1886069602}
   buttons:
   - {fileID: 1773119228}

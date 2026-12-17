@@ -33,12 +33,15 @@ public class CharacterSelectManager : MonoBehaviour
     
     [Header("Timer Before Start Infos")]
     [SerializeField] private float timerBeforeStart;
+    private float currentTimer;
     [SerializeField] private TMP_Text textTimerBeforeStart;
     [SerializeField] private GameObject panelTimerBeforeStart;
     private bool TimerOn;
-    public List<PlayerInput> pi;
+    public List<PlayerInput> playerInputTaGrandMere;
+    public List<GameObject> players;
     [SerializeField] private GameObject invisiblePanel;
     [SerializeField] private Button[] buttons;
+    
     
     [SerializeField] private TMP_Text[] nameText = new TMP_Text[2];
     [SerializeField] private Image[] profileImage = new Image[2];
@@ -46,12 +49,12 @@ public class CharacterSelectManager : MonoBehaviour
     // stores the selected characters and input devices for both players. static so the data persists when changing scenes 🚀🚀🚀🚀🚀
     public static CharacterData[] Picked = new CharacterData[2];
     public static InputDevice[] Devices = new InputDevice[2];
-    private float currentTimer;
 
     private readonly int[] index = { -1, -1 };
     private readonly bool[] locked = new bool[2];
 
     public int ActivePlayer => !locked[0] ? 0 : 1; // returns the first player who hasn't confirmed their selection 🚀🚀🚀🚀🚀
+    public int InactivePlayer => locked[0] ? 0 : 1;
     public int GetSelection(int player) => index[player]; // returns the currently selected character index for a player 🚀🚀🚀🚀
 
     private void Start()
@@ -70,9 +73,11 @@ public class CharacterSelectManager : MonoBehaviour
         if (i < 2 && Keyboard.current != null) // if fewer than two gamepads are connected, use the keyboard for another player 🚀🚀
             PlayerInput.Instantiate(menuPlayerPrefab, i, "Keyboard&Mouse", -1, Keyboard.current);
 
+        // set up inputs
         foreach (PlayerInput input in PlayerInput.all)
         {
-            pi.Add(input);
+            if (playerInputTaGrandMere.Count > 2 || playerInputTaGrandMere.Contains(input)) return;
+            playerInputTaGrandMere.Add(input);
         }
         // set up timer
         currentTimer = timerBeforeStart;
@@ -80,14 +85,14 @@ public class CharacterSelectManager : MonoBehaviour
     
     private void Update()
     {
+        //Debug.Log(InactivePlayer);
         //Debug.Log(ActivePlayer);
         if (ActivePlayer == 0)
         {
             playerOneTurn.SetActive(true);
             playerOneWait.SetActive(false);
             playerTwoTurn.SetActive(false);
-            playerTwoWait.SetActive(true);
-        }
+            playerTwoWait.SetActive(true); }
         else if (ActivePlayer == 1)
         {
             playerOneTurn.SetActive(false);
@@ -112,6 +117,17 @@ public class CharacterSelectManager : MonoBehaviour
         {
             SceneManager.LoadScene(sceneToLoad);
             TimerOn = false;
+        }
+
+        foreach (PlayerInput input in playerInputTaGrandMere)
+        {
+            if (input.playerIndex == ActivePlayer)
+            {
+                input.ActivateInput();
+                Debug.Log("trying to activate input for " + input.playerIndex);
+            }
+            
+            else input.DeactivateInput();
         }
     }
 
@@ -173,10 +189,13 @@ public class CharacterSelectManager : MonoBehaviour
             foreach (Button button in buttons)
                 button.interactable = false;
             invisiblePanel.SetActive(true);
+            
+            // start timer
             TimerOn = true;
         } 
         else if (!(locked[0] && locked[1]))
         {
+            // stop timer
             TimerOn = false;
         }
         
