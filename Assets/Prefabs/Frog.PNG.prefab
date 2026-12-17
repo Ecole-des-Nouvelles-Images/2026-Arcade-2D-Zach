@@ -9827,11 +9827,12 @@ MonoBehaviour:
   acceleration: 75
   airborneAcceleration: 20
   wallJumpForce: 10
-  maxSpeedX: 22
-  maxSpeedY: 18
+  maxSpeedX: 25
+  maxSpeedY: 25
   wallStickTime: 1
   jumpCutMultiplier: 0.5
   jumpCutGravityMultiplier: 10
+  fastFallSpeed: 18
   gravity: 3
   stunTime: 1.5
   coyoteTime: 0.3
@@ -9866,7 +9867,7 @@ MonoBehaviour:
   - {fileID: 4329399528817950888}
   - {fileID: 6132102154472086752}
   buffDebuffTime: 5
-  jumpBoostValue: 10
+  jumpBoostValue: 5
   poisonSlowValue: 5
   TongueController: {fileID: 1336097590188443922}
   isStunned: 0
@@ -9957,13 +9958,13 @@ MonoBehaviour:
   tongueOrigin: {fileID: 3659180996768309494}
   tongueRenderer: {fileID: 3166214227216092306}
   tongueRange: 8
-  extensionSpeed: 30
+  extensionSpeed: 45
   retractionSpeed: 35
   tongueRadius: 0.1
   aimDeadzone: 0.25
   tongueStartOffset: 0
   playerPullInDistance: 3
-  lotusPullInDistance: 3
+  lotusPullInDistance: 3.5
   tongueHitLayers:
     serializedVersion: 2
     m_Bits: 1864
@@ -9979,7 +9980,7 @@ MonoBehaviour:
   grappleDistance: 1
   grappleFrequency: 2
   grappleDamping: 0.7
-  lotusGrappleFrequencyBonus: 2
+  lotusGrappleFrequencyBonus: 4
   mosquitoPullDistance: 0
   aimArrow: {fileID: 8729773379613927525}
   aimArrowRenderer: {fileID: 2424333341824813575}
