@@ -17,6 +17,8 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float wallStickTime;
     [SerializeField] private float jumpCutMultiplier;
     [SerializeField] private float jumpCutGravityMultiplier = 2f;
+    [SerializeField] private float fallingCooldown;
+    [SerializeField] private float fallingTime;
     
     [Space(30)] [Header("Miscellaneous parameters")]
     [SerializeField] private float gravity;
@@ -39,7 +41,9 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float wallCheckRadius;
     [SerializeField] private Transform wallCheckPoint;
     [SerializeField] private float wallCheckCooldown;
-    
+    [SerializeField] private float wallCheckTime;
+    [SerializeField] private bool wallSnapped;
+
     [Space(30)] [Header("Particles parameters")]
     [SerializeField] private ParticleSystem flipParticles;
     [SerializeField] private ParticleSystem wallJumpParticles;
@@ -126,8 +130,11 @@ public class PlayerController : MonoBehaviour
     
     private void Update()
     {
-        if (anim.GetBool("IsStickingToWall") && wallCheckCooldown <= 0) wallCheckCooldown = 0.5f;
-        if (wallCheckCooldown > 0 && anim.GetBool("IsStickingToWall")) wallCheckCooldown -= Time.deltaTime;
+        if (anim.GetBool("IsStickingToWall") && wallCheckCooldown <= 0) SnapToWall();
+        if (anim.GetBool("IsStickingToWall") && wallCheckCooldown <= 0) wallCheckCooldown = wallCheckTime;
+        if (anim.GetBool("IsFalling") && fallingCooldown <= 0) fallingCooldown = fallingTime;
+        if (fallingCooldown > 0) fallingCooldown -= Time.deltaTime;
+        if (wallCheckCooldown > 0) wallCheckCooldown -= Time.deltaTime;
         if (isGrounded && rb.linearVelocity.y <= 0.01f) coyoteTimer = coyoteTime;
         else coyoteTimer -= Time.deltaTime;
         jumpBufferTimer -= Time.deltaTime;
@@ -206,15 +213,22 @@ public class PlayerController : MonoBehaviour
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
     }
 
+    private void SnapToWall()
+    {
+        transform.Translate(Vector3.forward);
+        wallSnapped = true;
+    }
+
     private void UpdateAnimator()
     {
         anim.SetFloat("Speed", Mathf.Clamp01(Mathf.Abs(rb.linearVelocity.x) / moveSpeed));
         anim.SetBool("IsWalking", Mathf.Abs(rb.linearVelocity.x) > 0.1f && isGrounded);
-        anim.SetBool("IsFalling", rb.linearVelocity.y <= -0.01f && !isGrounded && wallCheckCooldown <= 0);
+        anim.SetBool("IsFalling", rb.linearVelocity.y <= -0.01f && !isGrounded && wallCheckCooldown <= 0 && fallingCooldown <= 0);
         anim.SetBool("IsGrounded", isGrounded);
         anim.SetBool("IsStunned", isStunned);
-        anim.SetBool("IsJumping", rb.linearVelocity.y >= 0.01f && !isGrounded);
+        anim.SetBool("IsJumping", rb.linearVelocity.y >= 0.01f);
         anim.SetBool("IsStickingToWall", canWallJump);
+        anim.SetBool("IsIdle", rb.linearVelocity == Vector2.zero && isGrounded);
     }
     
     private void OnMove(InputValue value)
