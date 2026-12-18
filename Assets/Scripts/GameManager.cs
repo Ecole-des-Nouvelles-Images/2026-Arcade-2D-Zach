@@ -24,6 +24,12 @@ public class GameManager : MonoBehaviour
     private TextMeshProUGUI gameTimeText;
     private TextMeshProUGUI countdownText; 
     private float gameTimer;
+    private float currentMosquitoSpawnTimer;
+    [SerializeField] private float mosquitoSpawnTimer;
+    [SerializeField] private GameObject flyPrefab;
+    [SerializeField] private Transform[] flySpawnPoints;
+    [SerializeField] private GameObject mosquitoPrefab;
+    [SerializeField] private Transform[] mosquitoSpawnPoints;
     
     private void Awake()
     {
@@ -33,6 +39,7 @@ public class GameManager : MonoBehaviour
             return;
         }
         instance = this;
+
     }
     private void Start()
     {
@@ -61,6 +68,17 @@ public class GameManager : MonoBehaviour
         else
         {
             EndGame();
+        }
+
+        if (currentMosquitoSpawnTimer <= 0)
+        {
+            SpawnMosquito();
+            currentMosquitoSpawnTimer = mosquitoSpawnTimer;
+        }
+
+        if (currentMosquitoSpawnTimer > 0)
+        {
+            currentMosquitoSpawnTimer -= Time.deltaTime;
         }
     }
 
@@ -97,5 +115,18 @@ public class GameManager : MonoBehaviour
         countdownText.gameObject.SetActive(false);
         Time.timeScale = 1;
         ChangeState(GameState.Playing);
+        SpawnFly();
+    }
+
+    public void SpawnFly()
+    {
+        int randomSpawn = Random.Range(0, flySpawnPoints.Length);
+        Instantiate(flyPrefab, flySpawnPoints[randomSpawn].position, Quaternion.identity);
+    }
+
+    public void SpawnMosquito()
+    {
+        int randomSpawn = Random.Range(0, mosquitoSpawnPoints.Length);
+        Instantiate(mosquitoPrefab, mosquitoSpawnPoints[randomSpawn].position, Quaternion.identity);
     }
 }

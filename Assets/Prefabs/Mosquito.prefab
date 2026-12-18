@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 23398534517629164}
   - component: {fileID: 3962107402447122720}
   - component: {fileID: 4410900289520363048}
+  - component: {fileID: 3018515319755794841}
   m_Layer: 9
   m_Name: Mosquito
   m_TagString: Untagged
@@ -32,7 +33,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 14.99, y: 2.36, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.1064336, y: 1.1064336, z: 1.1064336}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7435211229171655986}
@@ -86,8 +87,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: -900530957
-  m_SortingLayer: 0
+  m_SortingLayerID: -1877496779
+  m_SortingLayer: 3
   m_SortingOrder: 2
   m_MaskInteraction: 0
   m_Sprite: {fileID: -7335345776834287784, guid: 62b44b9a3216a7842a3fdfe9d27948c1, type: 3}
@@ -190,8 +191,8 @@ MonoBehaviour:
   m_PlayOnAwake: 0
   m_LoopMode: 0
   m_Method: 0
-  m_Duration: 5
-  m_MaxSpeed: 25.664143
+  m_Duration: 4
+  m_MaxSpeed: 7.5
   m_EasingMode: 3
   m_AlignmentMode: 0
   m_ObjectForwardAxis: 2
@@ -336,6 +337,33 @@ MonoBehaviour:
   - {fileID: 1484600076693221354}
   isRandom: 1
   effectType: 0
+--- !u!114 &3018515319755794841
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1440454105468366300}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d2addb085bd5864eaa07bfa8b1fe61c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MosquitoManager
+  _spawnPosition: {fileID: 0}
+  _spawnScale: {x: 0.5, y: 0.5, z: 0.5}
+  _spawnColor: {r: 0.6037736, g: 0.6037736, b: 0.6037736, a: 1}
+  _spawnToInit: 3
+  _midSpawnPosition: {fileID: 0}
+  _initPosition: {fileID: 0}
+  _initScale: {x: 1.1064336, y: 1.1064336, z: 1.1064336}
+  _initColor: {r: 1, g: 1, b: 1, a: 1}
+  _currentPosition: {x: 0, y: 0, z: 0}
+  _lastPosition: {x: 0, y: 0, z: 0}
+  _restingState: 0
+  _splineAnimate: {fileID: 0}
+  _currentSpline: {fileID: 0}
+  _restingCooldown: 0
+  _restingTime: 2
 --- !u!1 &2960488927764258267
 GameObject:
   m_ObjectHideFlags: 0

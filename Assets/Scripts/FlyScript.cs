@@ -13,4 +13,9 @@ public class FlyScript : MonoBehaviour
             Destroy(gameObject);
         }
     }
+
+    private void OnDestroy()
+    {
+        GameManager.instance.SpawnFly();
+    }
 }
