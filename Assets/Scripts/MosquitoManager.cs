@@ -24,6 +24,7 @@ public class MosquitoManager : MonoBehaviour
     [SerializeField] private SplineContainer _currentSpline;
     [SerializeField] private float _restingCooldown;
     [SerializeField] private float _restingTime;
+    private Rigidbody2D rb;
 
     void Awake()
     {
@@ -33,6 +34,7 @@ public class MosquitoManager : MonoBehaviour
         _spriteRenderer.sortingLayerName = "Background";
         _mosquitoSequence = DOTween.Sequence();
         _splineAnimate = GetComponent<SplineAnimate>();
+        rb = GetComponent<Rigidbody2D>();
     }
 
     private void Start()
@@ -78,9 +80,19 @@ public class MosquitoManager : MonoBehaviour
         {
             _splineAnimate.Pause();
             _mosquitoSequence.Pause();
+            if (rb != null)
+            {
+                rb.bodyType = RigidbodyType2D.Dynamic;
+                rb.gravityScale = 0f;
+            }
         }
         else
         {
+            if (rb != null)
+            {
+                rb.linearVelocity = Vector2.zero;
+                rb.bodyType = RigidbodyType2D.Kinematic; 
+            }
             if (!_restingState)
                 _splineAnimate.Play();
         }

@@ -34,6 +34,7 @@ public class PlayerAssignmentTool : MonoBehaviour
 
     public void AddTarget(GameObject[] targets)
     {
+        if (targetGroup == null) return;
         foreach (GameObject g in targets)
         {
             targetGroup.RemoveMember(g.transform);
