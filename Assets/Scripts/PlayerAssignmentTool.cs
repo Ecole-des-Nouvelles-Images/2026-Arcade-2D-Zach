@@ -7,6 +7,7 @@ public class PlayerAssignmentTool : MonoBehaviour
 {
     public CinemachineTargetGroup targetGroup;
     public GameObject[] cinemachineTargets;
+    [SerializeField] private Transform[] playerSpawnPoints = new Transform[2];
     [SerializeField] private UIFollowPlayer[] playerStunBars;
 
     public void Awake()
@@ -19,6 +20,8 @@ public class PlayerAssignmentTool : MonoBehaviour
         cinemachineTargets = GameObject.FindGameObjectsWithTag("Player");
         AddTarget(cinemachineTargets);
         int index = playerInput.playerIndex;
+
+        playerInput.transform.position = playerSpawnPoints[index].position;
 
         if (index >= 0 && index < playerStunBars.Length)
         {

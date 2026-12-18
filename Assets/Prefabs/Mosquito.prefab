@@ -349,21 +349,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d2addb085bd5864eaa07bfa8b1fe61c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MosquitoManager
-  _spawnPosition: {fileID: 0}
-  _spawnScale: {x: 0.5, y: 0.5, z: 0.5}
-  _spawnColor: {r: 0.6037736, g: 0.6037736, b: 0.6037736, a: 1}
-  _spawnToInit: 3
-  _midSpawnPosition: {fileID: 0}
-  _initPosition: {fileID: 0}
-  _initScale: {x: 1.1064336, y: 1.1064336, z: 1.1064336}
-  _initColor: {r: 1, g: 1, b: 1, a: 1}
-  _currentPosition: {x: 0, y: 0, z: 0}
-  _lastPosition: {x: 0, y: 0, z: 0}
-  _restingState: 0
-  _splineAnimate: {fileID: 0}
+  _contactCooldown: 0
+  _onRestingPoint: 0
+  _mosquitoIsResting: 0
+  _mosquitoRestCooldown: 0
+  _mosquitoRestDuration: 2
+  _splineList:
+  - {fileID: 0}
   _currentSpline: {fileID: 0}
-  _restingCooldown: 0
-  _restingTime: 2
 --- !u!1 &2960488927764258267
 GameObject:
   m_ObjectHideFlags: 0
