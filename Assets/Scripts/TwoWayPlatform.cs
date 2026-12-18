@@ -38,7 +38,26 @@ public class TwoWayPlatform : MonoBehaviour
             }
         }
     }
-
+    
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (!collision.gameObject.TryGetComponent(out PlayerController player)) return;
+        for (int i = 0; i < collision.contactCount; i++)
+        {
+            if (Vector3.Angle(collision.contacts[i].normal, Vector2.right) <= 180f)
+            {
+                Physics2D.IgnoreCollision(col, player.GetComponent<Collider2D>(), true);
+                return;
+            }
+        }
+    }
+    
+    private void OnCollisionExit2D(Collision2D collision)
+    {
+        if (!collision.gameObject.TryGetComponent(out PlayerController player)) return;
+        Physics2D.IgnoreCollision(col, player.GetComponent<Collider2D>(), false);
+    }
+    
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (!collision.TryGetComponent(out PlayerController player)) return;

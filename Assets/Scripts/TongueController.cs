@@ -98,7 +98,7 @@ public class TongueController : MonoBehaviour
         parentPlayer = GetComponent<PlayerController>();
 
         tongueAction = playerInput.actions["Tongue"];
-        aimAction = playerInput.actions["Move"];
+        aimAction = playerInput.actions["Aim"];
 
         tongueRenderer.useWorldSpace = true;
         tongueRenderer.positionCount = 2;

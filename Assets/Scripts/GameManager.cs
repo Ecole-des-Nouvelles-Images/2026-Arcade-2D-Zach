@@ -120,12 +120,14 @@ public class GameManager : MonoBehaviour
 
     public void SpawnFly()
     {
+        if (flySpawnPoints.Length <= 0) return;
         int randomSpawn = Random.Range(0, flySpawnPoints.Length);
         Instantiate(flyPrefab, flySpawnPoints[randomSpawn].position, Quaternion.identity);
     }
 
     public void SpawnMosquito()
     {
+        if (mosquitoSpawnPoints.Length <= 0) return; 
         int randomSpawn = Random.Range(0, mosquitoSpawnPoints.Length);
         Instantiate(mosquitoPrefab, mosquitoSpawnPoints[randomSpawn].position, Quaternion.identity);
     }
