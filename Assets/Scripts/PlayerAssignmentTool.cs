@@ -46,7 +46,7 @@ public class PlayerAssignmentTool : MonoBehaviour
     {
         int index = playerInput.playerIndex;
 
-        targetGroup.RemoveMember(playerInput.transform);
+        if (targetGroup != null) targetGroup.RemoveMember(playerInput.transform);
         if (index >= 0 && index < playerStunBars.Length)
         {
             playerStunBars[index].SetTarget(null);
