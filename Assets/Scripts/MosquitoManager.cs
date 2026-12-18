@@ -25,7 +25,7 @@ public class MosquitoManager : MonoBehaviour
     [SerializeField] private float _restingCooldown;
     [SerializeField] private float _restingTime;
     private Rigidbody2D rb;
-    private bool isGrabbed = false;
+
     void Awake()
     {
         transform.localScale = _spawnScale;
@@ -72,6 +72,30 @@ public class MosquitoManager : MonoBehaviour
         _splineAnimate.Restart(true);
         _splineAnimate.Container = spline;
         _splineAnimate.Play();
+    }
+
+    public void SetGrabbed(bool grabbed)
+    {
+        if (grabbed)
+        {
+            _splineAnimate.Pause();
+            _mosquitoSequence.Pause();
+            if (rb != null)
+            {
+                rb.bodyType = RigidbodyType2D.Dynamic;
+                rb.gravityScale = 0f;
+            }
+        }
+        else
+        {
+            if (rb != null)
+            {
+                rb.linearVelocity = Vector2.zero;
+                rb.bodyType = RigidbodyType2D.Kinematic; 
+            }
+            if (!_restingState)
+                _splineAnimate.Play();
+        }
     }
     
     private void OnTriggerEnter2D(Collider2D other)

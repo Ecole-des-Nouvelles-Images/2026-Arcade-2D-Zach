@@ -34,6 +34,7 @@ public class PlayerAssignmentTool : MonoBehaviour
 
     public void AddTarget(GameObject[] targets)
     {
+        if (targetGroup == null) return;
         foreach (GameObject g in targets)
         {
             targetGroup.RemoveMember(g.transform);
@@ -45,7 +46,7 @@ public class PlayerAssignmentTool : MonoBehaviour
     {
         int index = playerInput.playerIndex;
 
-        targetGroup.RemoveMember(playerInput.transform);
+        if (targetGroup != null) targetGroup.RemoveMember(playerInput.transform);
         if (index >= 0 && index < playerStunBars.Length)
         {
             playerStunBars[index].SetTarget(null);

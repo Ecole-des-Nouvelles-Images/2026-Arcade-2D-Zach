@@ -277,6 +277,7 @@ public class TongueController : MonoBehaviour
                     CreateVictimJoint(victimRb, targetMosquito.transform.position, mosquitoPullDistance);
                     grabbedMosquito = targetMosquito;
                     grabbedMosquito.isTonguePulled = true;
+                    if (targetMosquito.TryGetComponent(out MosquitoManager mosquitoManager)) mosquitoManager.SetGrabbed(true);
                     isGrabbingMosquito = true;
                 }
             }
