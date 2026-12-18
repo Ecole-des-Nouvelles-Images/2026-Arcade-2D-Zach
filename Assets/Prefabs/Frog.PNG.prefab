@@ -12144,7 +12144,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   moveSpeed: 7
-  jumpForce: 15
+  jumpForce: 17
   acceleration: 75
   airborneAcceleration: 20
   wallJumpForce: 10

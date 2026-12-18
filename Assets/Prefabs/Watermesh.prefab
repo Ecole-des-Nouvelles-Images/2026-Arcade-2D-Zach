@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &1120673672434146919
+--- !u!1 &8619169597540729012
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,42 +8,41 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 4100251706981689972}
-  - component: {fileID: 8127481601305876460}
-  - component: {fileID: 293416732665176202}
-  - component: {fileID: 2138343369068997848}
-  - component: {fileID: 7983152434003495476}
-  - component: {fileID: 7105397682150349996}
-  - component: {fileID: 6938913532075723840}
+  - component: {fileID: 6169735193629508814}
+  - component: {fileID: 5947708998499986839}
+  - component: {fileID: 5559438915717726307}
+  - component: {fileID: 2257454166555578418}
+  - component: {fileID: 7770491902971741622}
+  - component: {fileID: 8786851898859794675}
   m_Layer: 0
-  m_Name: Watermesh
+  m_Name: watermesh
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4100251706981689972
+--- !u!4 &6169735193629508814
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1120673672434146919}
+  m_GameObject: {fileID: 8619169597540729012}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -10, y: -1.36, z: -2.67}
-  m_LocalScale: {x: 0.43130925, y: 1.05, z: 0.95581}
+  m_LocalPosition: {x: -5.34, y: -9.81, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!23 &8127481601305876460
+--- !u!23 &5947708998499986839
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1120673672434146919}
+  m_GameObject: {fileID: 8619169597540729012}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
@@ -59,7 +58,7 @@ MeshRenderer:
   m_SmallMeshCulling: 1
   m_ForceMeshLod: -1
   m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 4294967295
+  m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
   - {fileID: 0}
@@ -86,21 +85,21 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!33 &293416732665176202
+--- !u!33 &5559438915717726307
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1120673672434146919}
+  m_GameObject: {fileID: 8619169597540729012}
   m_Mesh: {fileID: 0}
---- !u!114 &2138343369068997848
+--- !u!114 &2257454166555578418
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1120673672434146919}
+  m_GameObject: {fileID: 8619169597540729012}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 57cc7f1044f7a7a4fbcd835e0f9ee684, type: 3}
@@ -108,10 +107,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Cainos.InteractivePixelWater.PixelWater
   interactionLayerMask:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 0
   interactionTriggerLayerMask:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 0
   waterColorEnabled: 1
   waterColorShallow: {r: 0.74, g: 0.93, b: 0.82, a: 0}
   waterColorDeep: {r: 0.44, g: 0.61, b: 0.52, a: 0.38}
@@ -121,7 +120,7 @@ MonoBehaviour:
   surfaceEnabled: 1
   surfaceColorUpper: {r: 0.9, g: 1, b: 1, a: 0.2}
   surfaceColorLower: {r: 0.2, g: 0.35, b: 0.28, a: 0.2}
-  surfaceThicknessUpper: 2
+  surfaceThicknessUpper: 1
   surfaceThicknessLower: 1
   surfaceDistorionMul: 5
   distortionEnabled: 1
@@ -176,15 +175,15 @@ MonoBehaviour:
   onSplash:
     m_PersistentCalls:
       m_Calls: []
-  size: {x: 10, y: 0.9}
+  size: {x: 10, y: 4}
   fill: 1
---- !u!61 &7983152434003495476
+--- !u!61 &7770491902971741622
 BoxCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1120673672434146919}
+  m_GameObject: {fileID: 8619169597540729012}
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
@@ -212,7 +211,7 @@ BoxCollider2D:
   m_UsedByEffector: 1
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0.45}
+  m_Offset: {x: 0, y: 2}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -222,34 +221,22 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 10, y: 0.9}
+  m_Size: {x: 10, y: 4}
   m_EdgeRadius: 0
---- !u!114 &7105397682150349996
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1120673672434146919}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 39c47796b0136344e96a6b6d45ae0ab6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WaterScript
---- !u!253 &6938913532075723840
+--- !u!253 &8786851898859794675
 BuoyancyEffector2D:
   serializedVersion: 2
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1120673672434146919}
-  m_Enabled: 0
+  m_GameObject: {fileID: 8619169597540729012}
+  m_Enabled: 1
   m_UseColliderMask: 1
   m_ColliderMask:
     serializedVersion: 2
-    m_Bits: 64
-  m_SurfaceLevel: 0.9
+    m_Bits: 0
+  m_SurfaceLevel: 4
   m_Density: 2
   m_LinearDamping: 5
   m_AngularDamping: 5
