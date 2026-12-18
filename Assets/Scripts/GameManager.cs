@@ -51,7 +51,7 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 0;
     }
 
-    private void ChangeState(GameState newState)
+    public void ChangeState(GameState newState)
     {
         gameMangerState = newState;
     }

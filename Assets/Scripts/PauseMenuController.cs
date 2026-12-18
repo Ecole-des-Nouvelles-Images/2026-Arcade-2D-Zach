@@ -79,6 +79,8 @@ public class PauseMenuController : MonoBehaviour
     //Open🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀
     public void OpenPause()
     {
+        if (GameManager.instance.gameMangerState != GameManager.GameState.Playing) return;
+        GameManager.instance.ChangeState(GameManager.GameState.Paused);
         pausePanel.SetActive(true);
         darkPausePanel.SetActive(true);
         Time.timeScale = 0f;
@@ -117,6 +119,7 @@ public class PauseMenuController : MonoBehaviour
     //Close🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀
     public void ClosePause()
     {
+        GameManager.instance.ChangeState(GameManager.GameState.Playing);
         pausePanel.SetActive(false);
         darkPausePanel.SetActive(false);
         Time.timeScale = 1f;

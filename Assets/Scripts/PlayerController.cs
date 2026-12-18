@@ -58,6 +58,8 @@ public class PlayerController : MonoBehaviour
 
     [Space(30)] [Header("Ne touches pas au miel...")] 
     [SerializeField] private TongueController TongueController;
+    
+    private PauseMenuController pauseMenuController;
 
     private PlayerInput playerInput;
     public Vector2 Move { get; private set; }
@@ -116,6 +118,7 @@ public class PlayerController : MonoBehaviour
         playerInput = GetComponent<PlayerInput>();
         boxCollider2D = GetComponent<BoxCollider2D>();
         spriteRenderer = GetComponent<SpriteRenderer>();
+        pauseMenuController =  FindObjectOfType<PauseMenuController>();
     }
 
     private void Start()
@@ -452,6 +455,11 @@ public class PlayerController : MonoBehaviour
         {
             stunFillImage = stunImage.FillImage;
         }
+    }
+
+    private void OnPause(InputValue value)
+    {
+        if (value.isPressed) pauseMenuController.AttemptPause();
     }
     
     public void SetTonguePulled(bool pulled)
