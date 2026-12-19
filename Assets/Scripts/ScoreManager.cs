@@ -54,4 +54,9 @@ public class ScoreManager : MonoBehaviour
         scoreTexts[playerIndex].text = targetScore.ToString();
         scoreCoroutines[playerIndex] = null;
     }
+    
+    public int GetScore(int playerIndex)
+    {
+        return playerScores[playerIndex];
+    }
 }

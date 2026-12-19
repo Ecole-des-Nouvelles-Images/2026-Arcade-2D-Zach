@@ -17,6 +17,7 @@ public class GameManager : MonoBehaviour
     
     public GameState gameMangerState { get; private set; }
     
+    [SerializeField] private SaveData saveData;
     [SerializeField] private float gameTime;
     [SerializeField] private GameObject gameOverText;
     [SerializeField] private int countDownTime;
@@ -99,6 +100,8 @@ public class GameManager : MonoBehaviour
     private void EndGame()
     {
         ChangeState(GameState.Finished);
+        int highestScore = Mathf.Max(ScoreManager.instance.GetScore(0), ScoreManager.instance.GetScore(1));
+        saveData.UpdateHighScore(highestScore);
         gameOverText.SetActive(true);
         Time.timeScale = 0;
     }

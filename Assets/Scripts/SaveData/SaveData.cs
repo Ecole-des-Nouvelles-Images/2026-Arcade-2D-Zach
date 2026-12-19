@@ -1,32 +1,63 @@
-﻿using UnityEngine;
+﻿using System.IO;
+using UnityEngine;
 
 public class SaveData : MonoBehaviour
 {
-    [SerializeField] private HighScore highScore = new HighScore();
+    [SerializeField] private int frogPNGThreshold = 500;
+    [SerializeField] private int zebiLaNouilleThreshold = 1500;
 
-    public void SaveIntoJson()
+    private SaveDataFile data = new SaveDataFile();
+    private string savePath;
+
+    private void Awake()
     {
-        string json = JsonUtility.ToJson(highScore);
-        System.IO.File.WriteAllText(Application.persistentDataPath + "/highscore.json", json);
+        savePath = Path.Combine(Application.persistentDataPath, "save.json");
+        LoadFromJson();
     }
+
+    private void SaveIntoJson()
+    {
+        string json = JsonUtility.ToJson(data, true);
+        File.WriteAllText(savePath, json);
+    }
+
+    private void LoadFromJson()
+    {
+        if (!File.Exists(savePath))
+        {
+            SaveIntoJson();
+            return;
+        }
+        string json = File.ReadAllText(savePath);
+        data = JsonUtility.FromJson<SaveDataFile>(json);
+    }
+
+    public void UpdateHighScore(int score)
+    {
+        data.highScore = Mathf.Max(data.highScore, score);
+
+        CheckUnlocks();
+        SaveIntoJson();
+    }
+
+    private void CheckUnlocks()
+    {
+        if (data.highScore >= frogPNGThreshold)
+            data.frogPNGUnlocked = true;
+
+        if (data.highScore >= zebiLaNouilleThreshold)
+            data.zebiLaNouilleUnlocked = true;
+    }
+
+    public int GetHighScore() => data.highScore;
+    public bool IsFrogPNGUnlocked() => data.frogPNGUnlocked;
+    public bool IsZebiLaNouilleUnlocked() => data.zebiLaNouilleUnlocked;
 }
 
 [System.Serializable]
-public class HighScore
+public class SaveDataFile
 {
-    public int score = 99999;
-}
-
-[System.Serializable]
-public class hasUnlockedFrogPNG
-{
-    public string achievementName;
-    public bool isUnlocked;
-}
-
-[System.Serializable]
-public class hasUnlockedZebiLaNouille
-{
-    public string achievementName;
-    public bool isUnlocked;
+    public int highScore;
+    public bool frogPNGUnlocked;
+    public bool zebiLaNouilleUnlocked;
 }

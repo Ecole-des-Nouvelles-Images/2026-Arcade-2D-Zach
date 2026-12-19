@@ -7,6 +7,7 @@ using Random = UnityEngine.Random;
 public class FlyManager : MonoBehaviour
 {
     private Rigidbody2D rb;
+    private FlyScript flyScript;
     private bool isGrabbed;
     private Vector3 _currentPosition;
     private Vector3 _lastPosition;
@@ -23,6 +24,7 @@ public class FlyManager : MonoBehaviour
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        flyScript = GetComponent<FlyScript>();
     }
     
     void Start()
@@ -40,6 +42,7 @@ public class FlyManager : MonoBehaviour
 
     void Update()
     {
+        if (flyScript != null && flyScript.IsChewing) return;
         _currentPosition = transform.position;
         if (_contactCooldown > 0) _contactCooldown -= Time.deltaTime;
         if (_lastPosition != _currentPosition)
@@ -81,12 +84,22 @@ public class FlyManager : MonoBehaviour
             if (rb != null)
             {
                 rb.linearVelocity = Vector2.zero;
-                rb.bodyType = RigidbodyType2D.Kinematic; 
+                rb.bodyType = RigidbodyType2D.Kinematic;
             }
-            if (!_flyIsResting)
-            {
+
+            if (!_flyIsResting && (flyScript == null || !flyScript.IsChewing))
                 _splineAnimate.Play();
-            }
+        }
+    }
+    
+    public void SetChewing()
+    {
+        if (_splineAnimate != null) _splineAnimate.Pause();
+
+        if (rb != null)
+        {
+            rb.linearVelocity = Vector2.zero;
+            rb.bodyType = RigidbodyType2D.Kinematic;
         }
     }
     
