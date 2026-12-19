@@ -25,7 +25,7 @@ public class FlyScript : MonoBehaviour
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
         flyCollider = GetComponent<Collider2D>();
-        flyManager = FindObjectOfType<FlyManager>();
+        flyManager = FindAnyObjectByType<FlyManager>();
     }
     
     private void OnEnable()

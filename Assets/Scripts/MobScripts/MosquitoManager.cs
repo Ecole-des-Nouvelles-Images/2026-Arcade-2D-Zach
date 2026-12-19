@@ -18,7 +18,7 @@ public class MosquitoManager : MonoBehaviour
     [SerializeField] private Color _initColor;
     [SerializeField] private Vector3 _currentPosition;
     [SerializeField] private Vector3 _lastPosition;
-    [SerializeField] private Sequence _mosquitoSequence;
+    private Sequence _mosquitoSequence;
     [SerializeField] private bool _restingState;
     [SerializeField] private SplineAnimate _splineAnimate;
     [SerializeField] private SplineContainer _currentSpline;

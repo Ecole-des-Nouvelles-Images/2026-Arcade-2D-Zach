@@ -59,7 +59,6 @@ public class TongueController : MonoBehaviour
     private bool isGrabbingFly;
     private float playerGrabTimer;
     private float forcedPullTimer;
-    private bool hasInstantiatedParticles = false;
     public bool IsGrappling => grappleJoint != null;
 
     private enum TongueState
@@ -414,7 +413,6 @@ public class TongueController : MonoBehaviour
         grabbedLotus = null;
         forcedPullTimer = forcedPullTime;
         attachedTransform = null;
-        hasInstantiatedParticles = false;
         tongueState = TongueState.Retracting;
     }
 
