@@ -102,7 +102,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1629654471119225665}
   - component: {fileID: 6642749186969490963}
-  - component: {fileID: 8460496532970999102}
   m_Layer: 6
   m_Name: Head
   m_TagString: Untagged
@@ -185,28 +184,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!95 &8460496532970999102
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 343750152156411600}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 35d6446b65e5897d3a41b0727645a16f, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1363787076053658410
 GameObject:
   m_ObjectHideFlags: 0
@@ -12309,7 +12286,7 @@ MonoBehaviour:
   arrowRadius: 2
   frogHead: {fileID: 1629654471119225665}
   frogHeadRenderer: {fileID: 6642749186969490963}
-  frogHeadAnimator: {fileID: 8460496532970999102}
+  frogHeadAnimator: {fileID: 0}
   maxHeadAngle: 0
 --- !u!1 &4165071616664973904
 GameObject:
