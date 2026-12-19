@@ -3,6 +3,8 @@ using UnityEngine;
 
 public class SaveData : MonoBehaviour
 {
+    public static SaveData instance;
+    
     [SerializeField] private int frogPNGThreshold = 500;
     [SerializeField] private int zebiLaNouilleThreshold = 1500;
 
@@ -11,6 +13,13 @@ public class SaveData : MonoBehaviour
 
     private void Awake()
     {
+        if (instance != null && instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        instance = this;
+        DontDestroyOnLoad(gameObject);
         savePath = Path.Combine(Application.persistentDataPath, "save.json");
         LoadFromJson();
     }

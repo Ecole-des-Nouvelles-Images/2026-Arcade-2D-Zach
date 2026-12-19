@@ -2,7 +2,6 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
-[SelectionBase]
 
 public class PlayerController : MonoBehaviour
 {
@@ -25,6 +24,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float coyoteTime;
     [SerializeField] private float jumpBufferTime;
     [Range(0, 1)][SerializeField] private float waterSpeedPenalty;
+    [Range(0, 1)][SerializeField] private float chewingSpeedPenalty;
     [SerializeField] private float wetTime;
     [SerializeField] private SpriteRenderer[] srs;
     private BoxCollider2D boxCollider2D;
@@ -84,6 +84,7 @@ public class PlayerController : MonoBehaviour
     private bool isJumpHeld;
     private float fastFallTimer;
     private bool isFastFalling;
+    private bool isChewingFly;
 
     private Rigidbody2D rb { get; set; }
     private Animator anim;
@@ -105,7 +106,7 @@ public class PlayerController : MonoBehaviour
 
     private bool CanWallJump => Physics2D.OverlapCircle(wallCheckPoint.position, wallCheckRadius, wallLayer) && !IsGrounded;
 
-    private float CurrentSpeed => isWet ? moveSpeed * waterSpeedPenalty : moveSpeed;
+    private float CurrentSpeed=> moveSpeed * (isWet ? waterSpeedPenalty : 1f) * (isChewingFly ? chewingSpeedPenalty : 1f);
 
     public int PlayerIndex { get; private set; }
 
@@ -457,5 +458,10 @@ public class PlayerController : MonoBehaviour
     public void SetTonguePulled(bool pulled)
     {
         isTonguePulled = pulled;
+    }
+    
+    public void SetChewingFly(bool chewing)
+    {
+        isChewingFly = chewing;
     }
 }

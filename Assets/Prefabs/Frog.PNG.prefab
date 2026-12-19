@@ -12121,7 +12121,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   moveSpeed: 7
-  jumpForce: 15
+  jumpForce: 17
   acceleration: 75
   airborneAcceleration: 20
   wallJumpForce: 10
@@ -12136,6 +12136,7 @@ MonoBehaviour:
   coyoteTime: 0.3
   jumpBufferTime: 0.2
   waterSpeedPenalty: 0.64
+  chewingSpeedPenalty: 0.513
   wetTime: 5
   srs:
   - {fileID: 9054435403753060929}

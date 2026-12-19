@@ -8,6 +8,9 @@ public class FlyScript : MonoBehaviour
     [SerializeField] private float scoreInterval = 1f;
     [SerializeField] private int pointsPerInterval = 10;
     [SerializeField] private int swallowingBonus = 50;
+    private SpriteRenderer spriteRenderer;
+    private Collider2D flyCollider;
+    private FlyManager flyManager;
 
     private static readonly List<FlyScript> activeFlies = new List<FlyScript>();
 
@@ -18,6 +21,13 @@ public class FlyScript : MonoBehaviour
 
     public bool IsChewing => isChewing;
 
+    private void Awake()
+    {
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        flyCollider = GetComponent<Collider2D>();
+        flyManager = FindObjectOfType<FlyManager>();
+    }
+    
     private void OnEnable()
     {
         activeFlies.Add(this);
@@ -58,20 +68,14 @@ public class FlyScript : MonoBehaviour
         chewingPlayer = player;
         chewingTimer = 0f;
         nextScoreTime = Mathf.Max(0.01f, scoreInterval);
-
-        if (TryGetComponent(out FlyManager flyManager))
-            flyManager.SetChewing();
-
-        if (TryGetComponent(out SpriteRenderer spriteRenderer))
-            spriteRenderer.enabled = false;
-
-        if (TryGetComponent(out Collider2D flyCollider))
-            flyCollider.enabled = false;
-
+        player.SetChewingFly(true);
+        flyManager?.SetChewing();
+        spriteRenderer.enabled = false;
+        flyCollider.enabled = false;
         player.GetComponent<TongueController>()?.OnFlySwallowed(this);
     }
 
-    public static void TrySteal(PlayerController victim, PlayerController thief)
+    public static FlyScript TrySteal(PlayerController victim, PlayerController thief)
     {
         for (int i = activeFlies.Count - 1; i >= 0; i--)
         {
@@ -80,14 +84,31 @@ public class FlyScript : MonoBehaviour
             if (fly == null || !fly.isChewing || fly.chewingPlayer != victim)
                 continue;
 
+            victim.SetChewingFly(false);
+            thief.SetChewingFly(true);
             fly.chewingPlayer = thief;
-            Debug.Log("fly stolen");
-            return;
+
+            return fly;
         }
+        return null;
     }
 
+    public void ShowOnTongue(Vector2 position)
+    {
+        transform.position = position;
+        spriteRenderer.enabled = true;
+        flyManager?.SetGrabbed(true);
+    }
+
+    public void HideAfterRetrieval()
+    {
+        spriteRenderer.enabled = false;
+        flyManager?.SetChewing();
+    }
+    
     private void FinishChewing()
     {
+        chewingPlayer.SetChewingFly(false);
         ScoreManager.instance.AddScore(chewingPlayer.PlayerIndex, swallowingBonus);
         Destroy(gameObject);
     }

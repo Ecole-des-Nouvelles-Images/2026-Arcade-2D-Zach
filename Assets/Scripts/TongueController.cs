@@ -1,4 +1,3 @@
-
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -135,6 +134,8 @@ public class TongueController : MonoBehaviour
             StartRetracting();
         else if (tongueState == TongueState.Attached && grabbedLotus != null && Vector2.Distance(rb.position, grabbedLotus.transform.position) <= lotusPullInDistance)
             StartRetracting();
+        if (tongueState == TongueState.Attached && isGrabbingFly && grabbedFly != null && Vector2.Distance(grabbedFly.transform.position, tongueOrigin.position) <= 0.15f)
+            StartRetracting();
         
         if (tongueState == TongueState.Attached && stickTimer > 0)
             stickTimer -= Time.deltaTime;
@@ -261,11 +262,34 @@ public class TongueController : MonoBehaviour
                         StartRetracting();
                         return;
                     }
-                    FlyScript.TrySteal(targetPlayer, parentPlayer);
-                    playerGrabTimer = minimumPlayerGrabTime;
-                    CreateVictimJoint(victimRb, hit.point, grappleDistance);
-                    grabbedPlayer = targetPlayer;
-                    grabbedPlayer.SetTonguePulled(true);
+                    FlyScript stolenFly = FlyScript.TrySteal(targetPlayer, parentPlayer);
+
+                    if (stolenFly != null)
+                    {
+                        Rigidbody2D flyRb = stolenFly.GetComponent<Rigidbody2D>();
+
+                        if (flyRb != null)
+                        {
+                            stolenFly.ShowOnTongue(hit.point);
+
+                            CreateVictimJoint(flyRb, hit.point, mosquitoPullDistance);
+
+                            grabbedFly = stolenFly;
+                            isGrabbingFly = true;
+                            forcedPullTimer = forcedPullTime;
+
+                            attachedTransform = stolenFly.transform;
+                            attachedLocalPoint = Vector3.zero;
+                            tongueEndPosition = hit.point;
+                        }
+                    }
+                    else
+                    {
+                        playerGrabTimer = minimumPlayerGrabTime;
+                        CreateVictimJoint(victimRb, hit.point, grappleDistance);
+                        grabbedPlayer = targetPlayer;
+                        grabbedPlayer.SetTonguePulled(true);
+                    }
                 }
             }
             else if (targetMosquito != null)
@@ -377,8 +401,11 @@ public class TongueController : MonoBehaviour
 
         if (grabbedFly != null)
         {
-            if (grabbedFly.TryGetComponent(out FlyManager flyManager))
+            if (grabbedFly.IsChewing)
+                grabbedFly.HideAfterRetrieval();
+            else if (grabbedFly.TryGetComponent(out FlyManager flyManager))
                 flyManager.SetGrabbed(false);
+
             grabbedFly = null;
         }
 

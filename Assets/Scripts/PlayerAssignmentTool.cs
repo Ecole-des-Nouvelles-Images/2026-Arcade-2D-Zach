@@ -1,23 +1,28 @@
+using System.Collections.Generic;
 using UnityEngine;
 using Unity.Cinemachine;
 using UnityEngine.InputSystem;
 
-
 public class PlayerAssignmentTool : MonoBehaviour
 {
     public CinemachineTargetGroup targetGroup;
-    public GameObject[] cinemachineTargets;
+    public static List<GameObject> players = new List<GameObject>();
     [SerializeField] private UIFollowPlayer[] playerStunBars;
 
     public void Awake()
     {
         targetGroup = FindAnyObjectByType<CinemachineTargetGroup>();
+        players.Clear();
     }
 
     public void OnPlayerJoined(PlayerInput playerInput)
     {
-        cinemachineTargets = GameObject.FindGameObjectsWithTag("Player");
-        AddTarget(cinemachineTargets);
+        if (!players.Contains(playerInput.gameObject))
+        {
+            players.Add(playerInput.gameObject);
+        }
+
+        AddTarget(players);
         int index = playerInput.playerIndex;
 
         if (index >= 0 && index < playerStunBars.Length)
@@ -32,7 +37,7 @@ public class PlayerAssignmentTool : MonoBehaviour
         }
     }
 
-    public void AddTarget(GameObject[] targets)
+    public void AddTarget(List<GameObject> targets)
     {
         if (targetGroup == null) return;
         foreach (GameObject g in targets)
@@ -40,10 +45,11 @@ public class PlayerAssignmentTool : MonoBehaviour
             targetGroup.RemoveMember(g.transform);
             targetGroup.AddMember(g.transform, 1, 3);
         }
-        
     }
+
     public void OnPlayerLeft(PlayerInput playerInput)
     {
+        players.Remove(playerInput.gameObject);
         int index = playerInput.playerIndex;
 
         if (targetGroup != null) targetGroup.RemoveMember(playerInput.transform);
@@ -51,5 +57,10 @@ public class PlayerAssignmentTool : MonoBehaviour
         {
             playerStunBars[index].SetTarget(null);
         }
+    }
+
+    private void OnDestroy()
+    {
+        players.Clear();
     }
 }

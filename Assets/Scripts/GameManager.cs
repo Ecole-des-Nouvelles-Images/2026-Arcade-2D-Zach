@@ -1,6 +1,5 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using TMPro;
 
 public class GameManager : MonoBehaviour
@@ -9,6 +8,7 @@ public class GameManager : MonoBehaviour
    
     public enum GameState
     {
+        Prestart,
         Starting,
         Playing,
         Paused,
@@ -17,11 +17,11 @@ public class GameManager : MonoBehaviour
     
     public GameState gameMangerState { get; private set; }
     
-    [SerializeField] private SaveData saveData;
     [SerializeField] private float gameTime;
     [SerializeField] private GameObject gameOverText;
     [SerializeField] private int countDownTime;
 
+    private TextMeshProUGUI haltText;
     private TextMeshProUGUI gameTimeText;
     private TextMeshProUGUI countdownText; 
     private float gameTimer;
@@ -32,6 +32,9 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject mosquitoPrefab;
     [SerializeField] private Transform[] mosquitoSpawnPoints;
     
+    private int playerCount => PlayerAssignmentTool.players.Count;
+    
+    
     private void Awake()
     {
         if (instance != null && instance != this)
@@ -40,16 +43,23 @@ public class GameManager : MonoBehaviour
             return;
         }
         instance = this;
-
     }
+    
     private void Start()
     {
+        haltText = GameObject.Find("HaltText").GetComponent<TextMeshProUGUI>();
+        haltText.enabled = false;
         countdownText = GameObject.Find("CountdownText").GetComponent<TextMeshProUGUI>();
         gameTimeText = GameObject.Find("GameTimeText").GetComponent<TextMeshProUGUI>();
-        gameTimer = gameTime;
-        StartCoroutine(StartCountdown());
-        ChangeState(GameState.Starting);
         Time.timeScale = 0;
+        gameTimer = gameTime;
+        if (playerCount < 2)
+        {
+            ChangeState(GameState.Prestart);
+            Time.timeScale = 0;
+            haltText.enabled = true;
+        }
+        else StartGame();
     }
 
     private void ChangeState(GameState newState)
@@ -59,6 +69,7 @@ public class GameManager : MonoBehaviour
     
     private void Update()
     {
+        if (gameMangerState is GameState.Prestart) WaitFor2Players();
         if (gameMangerState is not GameState.Playing) return;
 
         if (gameTimer > 0)
@@ -96,15 +107,24 @@ public class GameManager : MonoBehaviour
             Time.timeScale = 1;
         }
     }
+
+    private void StartGame()
+    {
+        gameTimeText.enabled = true;
+        countdownText.enabled = true;
+        ChangeState(GameState.Starting);
+        StartCoroutine(StartCountdown());
+    }
     
     private void EndGame()
     {
         ChangeState(GameState.Finished);
         int highestScore = Mathf.Max(ScoreManager.instance.GetScore(0), ScoreManager.instance.GetScore(1));
-        saveData.UpdateHighScore(highestScore);
+        SaveData.instance.UpdateHighScore(highestScore);
         gameOverText.SetActive(true);
         Time.timeScale = 0;
     }
+    
     
     private IEnumerator StartCountdown()
     {
@@ -121,6 +141,18 @@ public class GameManager : MonoBehaviour
         SpawnFly();
     }
 
+    private void WaitFor2Players()
+    {
+        if (playerCount > 1)
+        {
+            countdownText.enabled = false;
+            gameTimeText.enabled = false;
+            return;
+        }
+        haltText.enabled = false;
+        StartGame();
+    }
+    
     public void SpawnFly()
     {
         if (flySpawnPoints.Length <= 0) return;

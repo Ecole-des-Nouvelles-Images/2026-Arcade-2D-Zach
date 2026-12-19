@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 3259782233988281179}
   - component: {fileID: 1731710880623717563}
   - component: {fileID: 4716045316635090152}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Fly
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -345,5 +345,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 27ebda481d6846fba5160883cb4e96ae, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlyScript
-  scoreValue: 50
-  isTonguePulled: 0
+  chewingDuration: 5
+  scoreInterval: 1
+  pointsPerInterval: 10
+  swallowingBonus: 50

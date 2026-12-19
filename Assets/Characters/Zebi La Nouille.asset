@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CharacterData
   characterName: Zebi La Nouille
   characterPortrait: {fileID: 2428506101154078157, guid: cb05391e2ed070a40aaee01f91e643b3, type: 3}
-  characterPrefab: {fileID: 7617800173033790308, guid: 87ff470e2daeaab45991a1df39273b6b, type: 3}
+  characterPrefab: {fileID: 3624117261217013516, guid: dc49d6b9fd63999448392152badf6ee7, type: 3}

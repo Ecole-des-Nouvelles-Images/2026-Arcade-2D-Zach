@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -76,11 +75,15 @@ public class CharacterSelectManager : MonoBehaviour
         // set up inputs
         foreach (PlayerInput input in PlayerInput.all)
         {
-            if (playerInputTaGrandMere.Count > 2 || playerInputTaGrandMere.Contains(input)) return;
+            if (playerInputTaGrandMere.Count > 2 || playerInputTaGrandMere.Contains(input)) continue;
             playerInputTaGrandMere.Add(input);
         }
         // set up timer
         currentTimer = timerBeforeStart;
+        
+        // disables the 5th and 6th button depending on if Frog.PNG and Zebi la Nouille are unlocked
+        buttons[4].interactable = SaveData.instance.IsFrogPNGUnlocked();
+        buttons[5].interactable = SaveData.instance.IsZebiLaNouilleUnlocked();
     }
     
     private void Update()
@@ -92,7 +95,8 @@ public class CharacterSelectManager : MonoBehaviour
             playerOneTurn.SetActive(true);
             playerOneWait.SetActive(false);
             playerTwoTurn.SetActive(false);
-            playerTwoWait.SetActive(true); }
+            playerTwoWait.SetActive(true);
+        }
         else if (ActivePlayer == 1)
         {
             playerOneTurn.SetActive(false);
@@ -101,10 +105,12 @@ public class CharacterSelectManager : MonoBehaviour
             playerTwoWait.SetActive(false);
         }
         
-        if (GetSelection(ActivePlayer) < 0) return;
-        UpdateProfile(ActivePlayer, characters[GetSelection(ActivePlayer)]);
+        if (GetSelection(ActivePlayer) >= 0)
+        {
+            UpdateProfile(ActivePlayer, characters[GetSelection(ActivePlayer)]);
+        }
 
-        if(TimerOn)
+        if (TimerOn)
         {
             if (currentTimer > 0)
             {
@@ -112,11 +118,12 @@ public class CharacterSelectManager : MonoBehaviour
                 textTimerBeforeStart.text = currentTimer.ToString("F0");
                 Debug.Log("timerBeforeStart: " + currentTimer.ToString("F"));
             }
-        }
-        if (currentTimer <= 0)
-        {
-            SceneManager.LoadScene(sceneToLoad);
-            TimerOn = false;
+            else
+            {
+                TimerOn = false;
+                StartGame();
+                SceneManager.LoadScene(sceneToLoad);
+            }
         }
 
         foreach (PlayerInput input in playerInputTaGrandMere)
@@ -126,8 +133,10 @@ public class CharacterSelectManager : MonoBehaviour
                 input.ActivateInput();
                 Debug.Log("trying to activate input for " + input.playerIndex);
             }
-            
-            else input.DeactivateInput();
+            else
+            {
+                input.DeactivateInput();
+            }
         }
     }
 
@@ -146,6 +155,10 @@ public class CharacterSelectManager : MonoBehaviour
         Debug.Log("Cancel Current");
         foreach (Button button in buttons)
             button.interactable = true;
+
+        buttons[4].interactable = SaveData.instance.IsFrogPNGUnlocked();
+        buttons[5].interactable = SaveData.instance.IsZebiLaNouilleUnlocked();
+
         EventSystem.current.SetSelectedGameObject(null);
         EventSystem.current.SetSelectedGameObject(defaultSelected.gameObject);
         invisiblePanel.SetActive(false);
@@ -158,13 +171,14 @@ public class CharacterSelectManager : MonoBehaviour
 
     public void Select(int player, int character)
     {
-        if (character < 0 || character >= characters.Length) return; // ignore invalid character index 🚀🚀🚀🚀🚀
-        // if (locked[player] || character == index[1 - player]) return; // prevent changing a confirmed selection or selecting the other player's character 🚀🚀🚀🚀🚀
+        if (character < 0 || character >= characters.Length) return;
+        if (!IsCharacterUnlocked(character)) return;
+
         index[player] = character;
         confirmPanel.SetActive(true);
         charactersPanel.SetActive(false);
     }
-
+    
     public void Confirm(int player)
     {
         // a player cannot confirm without selecting a character or if both players have selected the same character 🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀
@@ -240,5 +254,16 @@ public class CharacterSelectManager : MonoBehaviour
             currentTimer = timerBeforeStart;
             TimerOn = false;
         }
+    }
+    
+    private bool IsCharacterUnlocked(int character)
+    {
+        if (character == 4)
+            return SaveData.instance.IsFrogPNGUnlocked();
+
+        if (character == 5)
+            return SaveData.instance.IsZebiLaNouilleUnlocked();
+
+        return true;
     }
 }
