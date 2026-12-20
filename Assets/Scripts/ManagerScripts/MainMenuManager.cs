@@ -17,6 +17,7 @@ public class MainMenuManager : MonoBehaviour
     public GameObject displaySettingsPanel;
     public GameObject inputSettingsPanel;
     public GameObject audioAndLanguageSettingsPanel;
+    public GameObject characterSelectScreenPanel;
    
     [Header("Main Panel Buttons")]
     public Button startButton;
@@ -52,7 +53,7 @@ public class MainMenuManager : MonoBehaviour
 
     public void Start()
     {
-        startButton?.onClick.AddListener(LoadLevel);
+        startButton?.onClick.AddListener(OpenCharacterSelect);
         
         openSettingsButton?.onClick.AddListener(OpenSettings);
         closeSettingsButton?.onClick.AddListener(CloseSettings);
@@ -78,6 +79,7 @@ public class MainMenuManager : MonoBehaviour
     private void OpenDisplay() => displaySettingsPanel.SetActive(true);
     private void OpenInput() => inputSettingsPanel.SetActive(true);
     private void AudioAndLanguage() => audioAndLanguageSettingsPanel.SetActive(true);
+    private void OpenCharacterSelect() => characterSelectScreenPanel.SetActive(true);
 
     //Close🚀🔥🔥🔥🔥🔥🔥🔥
     private void CloseSettings()
@@ -112,7 +114,7 @@ public class MainMenuManager : MonoBehaviour
 
     //Other Actions🚀🔥🔥🔥🚀
     
-    private void LoadLevel() => SceneManager.LoadScene(SceneToLoad);
+    // private void LoadLevel() => SceneManager.LoadScene(SceneToLoad);
     private void QuitGame() => Application.Quit();
     private void SetFullscreen(bool isFullscreen) => Screen.fullScreen = isFullscreen;
 

@@ -436,10 +436,10 @@ public class PlayerController : MonoBehaviour
 
         if (isFastFalling && Move.y > -0.5f) isFastFalling = false;
         
-        if (fastFallTimer > 0f && isFastFalling) HandleFastFall();
+        if (fastFallTimer > 0f && isFastFalling) FastFall();
     }
     
-    private void HandleFastFall()
+    private void FastFall()
     {
         if (isStunned || isTonguePulled || IsGrounded) return;
         if (rb.linearVelocity.y < -1.5) rb.linearVelocity = new Vector2(rb.linearVelocity.x, -fastFallSpeed);
