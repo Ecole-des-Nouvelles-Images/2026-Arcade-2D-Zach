@@ -905,7 +905,7 @@
                 {
                     "name": "",
                     "id": "e0b9d018-f980-46bf-a3c4-f1e4aa4426e1",
-                    "path": "<Keyboard>/0",
+                    "path": "<Keyboard>/escape",
                     "interactions": "",
                     "processors": "",
                     "groups": "Keyboard&Mouse",
