@@ -43,7 +43,7 @@ public class PlayerAssignmentTool : MonoBehaviour
         foreach (GameObject g in targets)
         {
             targetGroup.RemoveMember(g.transform);
-            targetGroup.AddMember(g.transform, 1, 3);
+            targetGroup.AddMember(g.transform, 1, 1.5f);
         }
     }
 

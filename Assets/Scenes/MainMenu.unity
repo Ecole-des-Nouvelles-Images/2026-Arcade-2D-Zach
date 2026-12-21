@@ -5258,7 +5258,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fef2dd1e412f4b4e95b55858985c8e1d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TranslatedText
-  translationIndex: 0
+  translationIndex: 25
 --- !u!1 &608804692
 GameObject:
   m_ObjectHideFlags: 0
@@ -14898,13 +14898,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c7e98551cfa35440bf596aeaf7d31e8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  SceneToLoad: SampleScene
+  SceneToLoad: 1 Level Design
   mainPanel: {fileID: 1500339579}
   settingsPanel: {fileID: 1716846}
   creditsPanel: {fileID: 1097503175}
   displaySettingsPanel: {fileID: 1921342141}
   inputSettingsPanel: {fileID: 1581365511}
   audioAndLanguageSettingsPanel: {fileID: 267710031}
+  characterSelectScreenPanel: {fileID: 440219672}
   startButton: {fileID: 135395515}
   openSettingsButton: {fileID: 296150497}
   openDisplayButton: {fileID: 502810583}
