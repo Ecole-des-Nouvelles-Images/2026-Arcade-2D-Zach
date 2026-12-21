@@ -1927,7 +1927,7 @@ MonoBehaviour:
   playerTwoWait: {fileID: 1391297968}
   playerTwoReady: {fileID: 1023203759}
   defaultSelected: {fileID: 1773119228}
-  timerBeforeStart: 7
+  timerBeforeStart: 3
   textTimerBeforeStart: {fileID: 57205056}
   panelTimerBeforeStart: {fileID: 236799519}
   playerInputTaGrandMere: []
