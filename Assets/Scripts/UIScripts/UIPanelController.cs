@@ -53,13 +53,29 @@ public class UIPanelController : MonoBehaviour
     {
         yield return null;
 
-        if (EventSystem.current == null || defaultSelected == null)
+        if (EventSystem.current == null)
             yield break;
 
-        if (!defaultSelected.gameObject.activeInHierarchy || !defaultSelected.IsInteractable())
+        Selectable target = defaultSelected;
+
+        // if defaultSelected is uninteractable, find the first available selectable thing in this panel
+        if (target == null || !target.gameObject.activeInHierarchy || !target.IsInteractable())
+        {
+            target = null;
+            foreach (Selectable s in GetComponentsInChildren<Selectable>())
+            {
+                if (s.gameObject.activeInHierarchy && s.IsInteractable())
+                {
+                    target = s;
+                    break;
+                }
+            }
+        }
+
+        if (target == null)
             yield break;
 
         EventSystem.current.SetSelectedGameObject(null);
-        EventSystem.current.SetSelectedGameObject(defaultSelected.gameObject);
+        EventSystem.current.SetSelectedGameObject(target.gameObject);
     }
 }

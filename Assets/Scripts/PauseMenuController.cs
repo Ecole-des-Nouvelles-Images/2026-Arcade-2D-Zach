@@ -74,6 +74,7 @@ public class PauseMenuController : MonoBehaviour
         returnInputButton.onClick.AddListener(CloseInput);
         
         returnAudioAndLanguageButton.onClick.AddListener(CloseAudioAndLanguage);
+
     }
 
     //Open🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀

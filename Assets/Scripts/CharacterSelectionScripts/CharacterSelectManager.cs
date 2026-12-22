@@ -120,7 +120,7 @@ public class CharacterSelectManager : MonoBehaviour
             if (currentTimer > 0)
             {
                 currentTimer -= Time.deltaTime;
-                textTimerBeforeStart.text = currentTimer.ToString("F0");
+                textTimerBeforeStart.text = Mathf.CeilToInt(Mathf.Max(0f, currentTimer)).ToString();
                 Debug.Log("timerBeforeStart: " + currentTimer.ToString("F"));
             }
             else
@@ -174,6 +174,15 @@ public class CharacterSelectManager : MonoBehaviour
 
     public void CancelCurrent()
     {
+        if (confirmPanel.activeSelf)
+        {
+            confirmPanel.SetActive(false);
+            charactersPanel.SetActive(true);
+            EventSystem.current.SetSelectedGameObject(null);
+            EventSystem.current.SetSelectedGameObject(defaultSelected.gameObject);
+            return;
+        }
+
         Debug.Log("Cancel Current");
         foreach (Button button in buttons) button.interactable = true;
         buttons[4].interactable = SaveData.instance.IsFrogPNGUnlocked();
@@ -181,13 +190,15 @@ public class CharacterSelectManager : MonoBehaviour
         EventSystem.current.SetSelectedGameObject(null);
         EventSystem.current.SetSelectedGameObject(defaultSelected.gameObject);
         invisiblePanel.SetActive(false);
-        Cancel(1);
-        Cancel(0); // prioritizes cancelling the second player's confirmation. if they aren't locked, allows the first player to cancel instead 🚀🚀🚀🚀🚀
+
+        if (locked[1]) Cancel(1);
+        else Cancel(0);
+
         confirmPanel.SetActive(false);
         panelTimerBeforeStart.SetActive(false);
         charactersPanel.SetActive(true);
     }
-
+    
     public void Select(int player, int character)
     {
         if (character < 0 || character >= characters.Length) return;
@@ -200,8 +211,14 @@ public class CharacterSelectManager : MonoBehaviour
 
     public void Confirm(int player)
     {
-        // a player cannot confirm without selecting a character or if both players have selected the same character 🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀
+        // a player cannot confirm without selecting a character or if both players have selected the same character 🚀🚀🚀
+        
+        if (index[player] < 0) return;
+        int otherPlayer = 1 - player;
+        if (locked[otherPlayer] && index[otherPlayer] == index[player]) return;
+        
         locked[player] = true;
+        buttons[index[player]].interactable = false;
         if (locked[0])
         {
             playerOneReady.SetActive(true);
@@ -219,6 +236,7 @@ public class CharacterSelectManager : MonoBehaviour
             invisiblePanel.SetActive(true);
 
             // start timer
+            currentTimer = timerBeforeStart;
             TimerOn = true;
         }
         else if (!(locked[0] && locked[1]))
@@ -234,10 +252,13 @@ public class CharacterSelectManager : MonoBehaviour
     public void Cancel(int player)
     {
         locked[player] = false;
+        if (index[player] >= 0 && IsCharacterUnlocked(index[player]))
+            buttons[index[player]].interactable = true;
         confirmPanel.SetActive(false);
         charactersPanel.SetActive(true);
-        playerOneReady.SetActive(false);
-        playerTwoReady.SetActive(false);
+        TimerOn = false;
+        playerOneReady.SetActive(locked[0]);
+        playerTwoReady.SetActive(locked[1]);
         //locked[player] = false; // unlocks player's selection so they can choose another character 🚀🚀🚀🚀🚀
     }
 
@@ -263,10 +284,19 @@ public class CharacterSelectManager : MonoBehaviour
         if (TimerOn)
         {
             Debug.Log("Cancel");
-            CancelCurrent();
+            Cancel(1);
+            Cancel(0);
+            foreach (Button button in buttons) button.interactable = true;
+            buttons[4].interactable = SaveData.instance.IsFrogPNGUnlocked();
+            buttons[5].interactable = SaveData.instance.IsZebiLaNouilleUnlocked();
+            EventSystem.current.SetSelectedGameObject(null);
+            EventSystem.current.SetSelectedGameObject(defaultSelected.gameObject);
+            invisiblePanel.SetActive(false);
+            panelTimerBeforeStart.SetActive(false);
             currentTimer = timerBeforeStart;
             TimerOn = false;
         }
+
     }
 
     private bool IsCharacterUnlocked(int character)
